@@ -2,6 +2,131 @@
   "stories": [
     {
       "schema": 3,
+      "id": "2026-11-28-college-board-mots-de-passe",
+      "title": "College Board : une faille de la page d'inscription exploitée pour changer des mots de passe d'étudiants",
+      "created": "2026-11-28T18:20:00+00:00",
+      "updated": "2026-11-28T18:20:00+00:00",
+      "version": 1,
+      "resume": "College Board confirme une intrusion dans ses systèmes de création de comptes et de demande d'aide financière, qui a permis de lancer des réinitialisations de mots de passe et d'accéder à des noms et adresses email [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Exploitation d'une faille de la page d'inscription des comptes professionnels → accès aux systèmes de création de comptes et de demande d'aide financière [1]."
+        },
+        {
+          "etape": "Prise de contrôle",
+          "texte": "Réinitialisations de mots de passe lancées pour certains utilisateurs ; des étudiants ne pouvaient plus se connecter avec leur mot de passe d'origine [1]."
+        },
+        {
+          "etape": "Accès aux données",
+          "texte": "Accès aux informations saisies à l'inscription, comme les noms et adresses email [1]."
+        },
+        {
+          "etape": "Atteinte d'un prestataire",
+          "texte": "Brèche distincte, jugée liée, chez un prestataire stockant les informations d'aide financière → données consultées encore en cours d'examen [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": ""
+          },
+          {
+            "id": "insc",
+            "type": "application",
+            "zone": "victime",
+            "nom": "Page d'inscription professionnelle",
+            "note": "Faille exploitée"
+          },
+          {
+            "id": "sys",
+            "type": "application",
+            "zone": "victime",
+            "nom": "Systèmes de comptes et d'aide",
+            "note": ""
+          },
+          {
+            "id": "cpt",
+            "type": "utilisateur",
+            "zone": "victime",
+            "nom": "Comptes d'étudiants",
+            "note": "Mots de passe réinitialisés"
+          },
+          {
+            "id": "don",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Noms et adresses email",
+            "note": "Accessibles"
+          },
+          {
+            "id": "pre",
+            "type": "serveur",
+            "zone": "victime",
+            "nom": "Prestataire tiers",
+            "note": "Données d'aide financière"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "insc",
+            "etape": 1,
+            "texte": "Exploitation d'une faille"
+          },
+          {
+            "de": "insc",
+            "vers": "sys",
+            "etape": 1,
+            "texte": "Accès aux systèmes"
+          },
+          {
+            "de": "sys",
+            "vers": "cpt",
+            "etape": 2,
+            "texte": "Réinitialisation des mots de passe"
+          },
+          {
+            "de": "sys",
+            "vers": "don",
+            "etape": 3,
+            "texte": "Accès aux données d'inscription"
+          },
+          {
+            "de": "att",
+            "vers": "pre",
+            "etape": 4,
+            "texte": "Brèche distincte jugée liée"
+          }
+        ]
+      },
+      "limites": "College Board n'a pas indiqué combien de comptes sont touchés, seulement une petite partie des utilisateurs ; la source ne nomme pas la faille ni depuis quand l'accès existait [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Non identifié, aucune revendication ; selon College Board, la faille aurait été découverte avec des outils d'intelligence artificielle [1]"
+      ],
+      "cibles": [
+        "Étudiants utilisant les services de College Board ; réinitialisations prévues aussi pour les surveillants d'examen et autres professionnels de la plateforme [1]",
+        "Services d'aide financière utilisés par les universités pour évaluer l'éligibilité des étudiants [1]"
+      ],
+      "abreviations": [],
+      "sources": [
+        {
+          "titre": "College Board confirms data breach after unauthorized password changes",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/",
+          "date": "2026-11-28",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/11/28/0_college-board-attack.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
       "id": "2026-11-27-pcloud-pass-adresses-exposees",
       "title": "pCloud Pass : cyberattaque, adresses email exposées et tentatives de connexion",
       "created": "2026-11-27T20:20:00+00:00",
@@ -58224,101 +58349,6 @@
           "url": "https://therecord.media/asos-says-hackers-tricked-employee-access-push-notification",
           "date": "2026-10-08",
           "image": "https://cms.therecord.media/uploads/clothing_apparel_fd2b2bef29.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-08-uac-0099-ashvein",
-      "title": "UAC-0099 : le malware ASHVEIN vise le personnel du gouvernement ukrainien",
-      "created": "2026-10-08T16:30:00+00:00",
-      "updated": "2026-10-08T16:30:00+00:00",
-      "version": 1,
-      "resume": "Le groupe UAC-0099, aligné sur la Russie, utilise un voleur d'informations et outil d'accès à distance inédit, ASHVEIN, contre du personnel du gouvernement ukrainien [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Le canal de diffusion n'est pas mentionné [1]. L'article cite chargement latéral de DLL, conteneurs VHD et droppers avec document Word leurre [1]."
-        },
-        {
-          "etape": "Vol d'informations",
-          "texte": "ASHVEIN vole les identifiants de Chrome et Firefox, capture l'écran, énumère et récupère des fichiers → données de la machine collectées [1]."
-        },
-        {
-          "etape": "Contrôle à distance",
-          "texte": "Shell PowerShell distant et canal chiffré vers le serveur de commande → exécution de commandes par les attaquants [1]."
-        },
-        {
-          "etape": "Dissimulation des ordres",
-          "texte": "Tâches cachées dans des éléments HTML invisibles ; certaines variantes utilisent un dépôt GitHub comme solution de secours [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant (UAC-0099)",
-            "note": ""
-          },
-          {
-            "id": "pc",
-            "type": "postes",
-            "zone": "victime",
-            "nom": "Postes du personnel gouvernemental",
-            "note": "ASHVEIN"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "pc",
-            "etape": 1,
-            "texte": "Livraison d'ASHVEIN, canal non précisé"
-          },
-          {
-            "de": "pc",
-            "vers": "att",
-            "etape": 3,
-            "texte": "Données volées, commandes via canal chiffré"
-          }
-        ]
-      },
-      "limites": "L'article ne précise pas le canal de diffusion ni le lien exact entre les techniques d'accès citées et ASHVEIN [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "UAC-0099, aligné sur la Russie, suivi par TrendAI sous le nom Earth Sirrush [1]"
-      ],
-      "cibles": [
-        "Personnel du gouvernement ukrainien [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "DLL",
-          "definition": "Bibliothèque de code Windows chargée par des programmes"
-        },
-        {
-          "sigle": "VHD",
-          "definition": "Fichier image de disque virtuel"
-        },
-        {
-          "sigle": "HTML",
-          "definition": "Langage de description des pages web"
-        },
-        {
-          "sigle": "ASHVEIN",
-          "definition": "Nom du logiciel malveillant voleur d'informations utilisé par UAC-0099"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "UAC-0099 Targets Ukrainian Government Personnel With ASHVEIN RAT Hiding Commands in HTML",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/10/uac-0099-targets-ukrainian-government.html",
-          "date": "2026-10-08",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjZWPW7zD0DZUCKyeRcD-sBZtZ28n4PPaJDPjiskf9ghOI7b3aYbYCEbNvITxaYjCkejq8Vfuc0xeZtJ7p2R4j4dEqGXwfb1JLqQVHrgE4uxdSCq-JJgAeLA0WZbz5Fi98LQbxr3ncRXodrBd83xaX2UpXtDb-Q55ryWBPeXGAQlDBykN_BYecleld5rxJM/s1700-nu-rw-lo-l85-e365/uk.jpg"
         }
       ]
     }

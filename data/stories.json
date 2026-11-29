@@ -2,6 +2,81 @@
   "stories": [
     {
       "schema": 3,
+      "id": "2026-11-29-new-balance-japon-fuite-clients",
+      "title": "New Balance Japon : une fuite chez un tiers expose 3,74 millions de fiches clients de la boutique en ligne",
+      "created": "2026-11-29T16:20:00+00:00",
+      "updated": "2026-11-29T16:20:00+00:00",
+      "version": 1,
+      "resume": "New Balance Japon annonce une fuite de données survenue chez un tiers, qui a exposé 3,74 millions de fiches clients de sa boutique en ligne [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1]."
+        },
+        {
+          "etape": "Exposition de données",
+          "texte": "Fuite chez un tiers → 3,74 millions de fiches clients de la boutique en ligne exposées [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": ""
+          },
+          {
+            "id": "tiers",
+            "type": "inconnu",
+            "zone": "victime",
+            "nom": "Tiers non nommé",
+            "note": ""
+          },
+          {
+            "id": "clients",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Fiches clients boutique en ligne",
+            "note": "3,74 millions"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "tiers",
+            "etape": 1,
+            "texte": "Accès non précisé"
+          },
+          {
+            "de": "tiers",
+            "vers": "clients",
+            "etape": 2,
+            "texte": "Fiches clients exposées"
+          }
+        ]
+      },
+      "limites": "La source disponible ne nomme pas le tiers, ne décrit pas la méthode d'accès et ne détaille pas les données contenues dans les fiches [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [],
+      "cibles": [
+        "Clients de la boutique en ligne de New Balance Japon [1]"
+      ],
+      "abreviations": [],
+      "sources": [
+        {
+          "titre": "New Balance Japan suffers breach exposing 3.7 million customer records",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/new-balance-japan-suffers-breach-exposing-37-million-customer-records/",
+          "date": "2026-11-29",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/11/27/newbalance.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
       "id": "2026-11-28-college-board-mots-de-passe",
       "title": "College Board : une faille de la page d'inscription exploitée pour changer des mots de passe d'étudiants",
       "created": "2026-11-28T18:20:00+00:00",
@@ -58254,112 +58329,6 @@
           "url": "https://thehackernews.com/2026/10/japan-sees-sharp-rise-in-web-data-leaks.html",
           "date": "2026-10-08",
           "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgCKjRUY0kVdYD5knK69g1IBPPL21WViperTcXNtjnWiYjNuL6GsohD9A6Q_SpyDpAT6mNMjLTZGOJ_eB1FIMUllxUVEnkUXA1zTWGU1aw5LYJrVZu5gNxH1zSpxX5elSBB-f2OG4LjdhzWTX97lT16uAdvKClT_gP4ucRJjKAXKU4a-3KxbbNLU5RdwKc/s1700-nu-rw-lo-l85-e365/japan.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-08-asos-notification-push",
-      "title": "ASOS : compte d'employé piraté et fausse notification push aux clients",
-      "created": "2026-10-08T17:20:00+00:00",
-      "updated": "2026-10-08T17:20:00+00:00",
-      "version": 1,
-      "resume": "Des pirates ont pris le contrôle du compte d'un employé d'ASOS et envoyé aux clients une fausse notification annonçant un piratage [1]. ASOS indique que des noms et coordonnées ont été consultés [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Usurpation d'un contact de confiance → accès au compte d'un employé [1]."
-        },
-        {
-          "etape": "Notification aux clients",
-          "texte": "Envoi depuis l'application ASOS d'une notification non autorisée annonçant un piratage → lien vers une chaîne Telegram du groupe Xuanye [1]."
-        },
-        {
-          "etape": "Accès à des données",
-          "texte": "Identifiants obtenus via le compte de l'employé → accès à des informations sur certaines plateformes tierces [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant (Xuanye Group)",
-            "note": ""
-          },
-          {
-            "id": "emp",
-            "type": "utilisateur",
-            "zone": "victime",
-            "nom": "Compte d'un employé",
-            "note": "Identifiants obtenus"
-          },
-          {
-            "id": "app",
-            "type": "application",
-            "zone": "victime",
-            "nom": "Application ASOS",
-            "note": "Notification push"
-          },
-          {
-            "id": "cli",
-            "type": "utilisateur",
-            "zone": "victime",
-            "nom": "Clients ASOS",
-            "note": ""
-          },
-          {
-            "id": "plat",
-            "type": "inconnu",
-            "zone": "victime",
-            "nom": "Plateformes tierces",
-            "note": "Informations consultées"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "emp",
-            "etape": 1,
-            "texte": "Usurpation d'un contact de confiance"
-          },
-          {
-            "de": "app",
-            "vers": "cli",
-            "etape": 2,
-            "texte": "Fausse notification annonçant un piratage"
-          },
-          {
-            "de": "emp",
-            "vers": "plat",
-            "etape": 3,
-            "texte": "Identifiants utilisés, informations consultées"
-          }
-        ]
-      },
-      "limites": "L'ordre entre la notification et l'usage des identifiants n'est pas précisé [1]. Les revendications du groupe sur Snowflake ne sont pas vérifiées et Snowflake nie toute intrusion [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Xuanye Group, nom inconnu jusqu'ici des chercheurs suivant les gangs d'extorsion [1]"
-      ],
-      "cibles": [
-        "ASOS, détaillant britannique de mode en ligne [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "ASOS",
-          "definition": "As Seen On Screen : détaillant britannique de mode en ligne"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "ASOS: Hackers tricked way into employee account before sending rogue push notification",
-          "site": "The Record",
-          "url": "https://therecord.media/asos-says-hackers-tricked-employee-access-push-notification",
-          "date": "2026-10-08",
-          "image": "https://cms.therecord.media/uploads/clothing_apparel_fd2b2bef29.jpg"
         }
       ]
     }

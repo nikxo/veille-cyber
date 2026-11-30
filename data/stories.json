@@ -6261,19 +6261,27 @@
     {
       "schema": 3,
       "id": "2026-11-24-turnitin-systemes-clients",
-      "title": "Turnitin : une activité non autorisée détectée sur des systèmes en contact avec les clients",
+      "title": "Turnitin : accès non autorisé du 1er octobre au 23 novembre, noms et adresses email d'utilisateurs potentiellement exposés",
       "created": "2026-11-24T19:10:00+00:00",
-      "updated": "2026-11-25T11:30:00+00:00",
-      "version": 2,
-      "resume": "Turnitin, éditeur de logiciels éducatifs utilisés par plus de 16 000 établissements, a détecté une activité non autorisée sur certains de ses systèmes en contact avec les clients [1, 2]. L'entreprise ne confirme aucun accès à des données [2].",
+      "updated": "2026-11-30T22:20:00+00:00",
+      "version": 3,
+      "resume": "Turnitin, éditeur de logiciels éducatifs utilisés par plus de 16 000 établissements, confirme un accès non autorisé à certains systèmes entre le 1er octobre et le 23 novembre [1, 3]. Des noms et adresses email d'utilisateurs ont pu être exposés [3].",
       "chaine": [
         {
           "etape": "Accès initial",
-          "texte": "Non précisé par les sources [1]."
+          "texte": "Vecteur non précisé ; Turnitin dit avoir identifié et corrigé les vulnérabilités exploitées, sans les nommer [3]."
         },
         {
-          "etape": "Activité non autorisée",
-          "texte": "Activité non autorisée sur certains systèmes en contact avec les clients → enquête lancée avec des spécialistes externes, autorités prévenues [1, 2]."
+          "etape": "Accès aux systèmes",
+          "texte": "Accès non autorisé aux systèmes Similarity, SimCheck, iThenticate et Turnitin Feedback Studio entre le 1er octobre et le 23 novembre [3]."
+        },
+        {
+          "etape": "Exposition de données",
+          "texte": "Noms et adresses email d'une partie des utilisateurs des produits d'intégrité potentiellement exposés ; aucun indice d'accès aux travaux remis par les étudiants [3]."
+        },
+        {
+          "etape": "Détection",
+          "texte": "Activité non autorisée détectée sur le réseau → plans de réponse activés, enquête avec des spécialistes externes, autorités prévenues [1, 2, 3]."
         }
       ],
       "parcours": {
@@ -6289,8 +6297,15 @@
             "id": "sys",
             "type": "application",
             "zone": "victime",
-            "nom": "Systèmes en contact clients",
-            "note": "Activité non autorisée"
+            "nom": "Produits d'intégrité Turnitin",
+            "note": "Similarity, iThenticate"
+          },
+          {
+            "id": "don",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Noms et adresses email",
+            "note": "Potentiellement exposés"
           }
         ],
         "liens": [
@@ -6299,16 +6314,23 @@
             "vers": "sys",
             "etape": 2,
             "texte": "Accès non autorisé, vecteur non précisé"
+          },
+          {
+            "de": "sys",
+            "vers": "don",
+            "etape": 3,
+            "texte": "Données d'utilisateurs potentiellement exposées"
           }
         ]
       },
-      "limites": "Les sources ne précisent ni le vecteur d'accès, ni les systèmes compromis, ni le nombre de clients touchés [1, 2]. Aucun groupe de rançongiciel ne l'avait revendiquée à la date du premier article [1].",
+      "limites": "Ni le vecteur d'accès ni le nombre d'utilisateurs touchés ne sont précisés [1, 2, 3]. Aucun groupe de rançongiciel ne l'avait revendiquée à la date du premier article [1].",
       "cves": [],
       "mitre": [],
       "acteurs": [],
       "cibles": [
         "Turnitin, éditeur de logiciels éducatifs présent dans 185 pays [1]",
-        "Université du Colorado à Boulder, cliente, sans signe d'exposition de ses données constaté [2]"
+        "Université du Colorado à Boulder, cliente, sans signe d'exposition de ses données constaté [2]",
+        "Utilisateurs de Similarity, SimCheck, iThenticate et Turnitin Feedback Studio ; ExamSoft, Gradescope, LiftUpp et ProctorExam non touchés [3]"
       ],
       "abreviations": [],
       "sources": [
@@ -6325,6 +6347,13 @@
           "url": "https://www.securityweek.com/plagiarism-checker-turnitin-investigating-cyberattack/",
           "date": "2026-11-25",
           "image": "https://www.securityweek.com/wp-content/uploads/2024/06/Hacker-Log-files.jpg"
+        },
+        {
+          "titre": "Turnitin confirms student data exposed in education platform breach",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/turnitin-confirms-student-data-exposed-in-education-platform-breach/",
+          "date": "2026-11-30",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/11/30/turnitin.jpg"
         }
       ]
     },
@@ -6782,8 +6811,8 @@
       "id": "2026-11-24-gt13-check-point-campagne-ia",
       "title": "GT13 : des serveurs de gestion Check Point compromis dans une campagne assistée par intelligence artificielle",
       "created": "2026-11-24T15:10:00+00:00",
-      "updated": "2026-11-25T07:30:00+00:00",
-      "version": 3,
+      "updated": "2026-11-30T22:20:00+00:00",
+      "version": 4,
       "resume": "Selon GreyNoise, l'acteur GT13 a compromis des serveurs de gestion Check Point de 22 organisations dans 17 pays [1, 4], 24 serveurs au total selon [5], avec des outils offensifs assistés par intelligence artificielle [1].",
       "chaine": [
         {
@@ -6895,7 +6924,7 @@
         },
         {
           "id": "CVE-2026-61500",
-          "explication": "Rejetto HFS 3.0.0 à 3.2.0 : clé de signature prévisible permettant de forger un cookie administrateur puis d'exécuter du code, critique 9,8 [3] ; exploitée contre le serveur relais [5]."
+          "explication": "Rejetto HFS 3.0.0 à 3.2.0 : clé de signature prévisible, cookie administrateur forgeable, exécution de code, critique 9,8 [3] ; exploitée contre le relais [5] et listée exploitée par la CISA [6]."
         }
       ],
       "mitre": [],
@@ -6931,6 +6960,10 @@
         {
           "sigle": "GT13",
           "definition": "GreyNoise Threat 13 : nom donné à l'acteur par la société GreyNoise"
+        },
+        {
+          "sigle": "CISA",
+          "definition": "Cybersecurity and Infrastructure Security Agency : agence américaine de cybersécurité"
         }
       ],
       "sources": [
@@ -6964,6 +6997,12 @@
           "url": "https://thehackernews.com/2026/11/hackers-compromise-24-check-point.html",
           "date": "2026-11-25",
           "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhzxhgIKTt8K5ep8a4qHW9dDpkSYcBC5D1CWgkvvh9Ee5DRlNRSg-2UcZZVNoXrHXVTeIcdzj47FFcSz6gAssLknSDf6f0JDyQCoH51D4GYLSju_wh4smA6-2yE3Z7I30SPeuY8LOKA__Y9xPiU66t1aPsHTzuRnX0QUq2iadcKXFfv7ZhAhcXti_BDnrmu/s1700-nu-rw-lo-l85-e365/code.jpg"
+        },
+        {
+          "titre": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
+          "site": "CISA",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+          "date": "2026-11-30"
         }
       ]
     },
@@ -57741,123 +57780,6 @@
     },
     {
       "schema": 3,
-      "id": "2026-10-09-sonicwall-sma1000-cve-2026-102255",
-      "title": "SonicWall SMA1000 : tentatives d'exploitation de la faille CVE-2026-102255, corrigée trois jours avant",
-      "created": "2026-10-09T13:30:00+00:00",
-      "updated": "2026-10-12T12:30:00+00:00",
-      "version": 3,
-      "resume": "Des tentatives d'exploitation de la faille de gravité maximale CVE-2026-102255 des appliances SonicWall SMA1000 ont été détectées par des pots de miel. Aucune victime n'est confirmée [1, 2].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Requêtes forgées vers l'interface WorkPlace Extraweb → tentative d'atteindre le service CouchDB interne, sans preuve de réussite ; premiers signes d'exploitation le 8 octobre [1, 3]."
-        },
-        {
-          "etape": "Appel de fonction interne",
-          "texte": "Requête OPTIONS forgée avec identifiants admin:admin → tentative d'accès à un document de conception et d'appel de sa fonction _rewrite [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "sma",
-            "type": "passerelle",
-            "zone": "expose",
-            "nom": "Appliance SonicWall SMA1000",
-            "note": "Interface WorkPlace"
-          },
-          {
-            "id": "db",
-            "type": "donnees",
-            "zone": "victime",
-            "nom": "Service CouchDB interne",
-            "note": ""
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "sma",
-            "etape": 1,
-            "texte": "Requêtes forgées vers WorkPlace Extraweb"
-          },
-          {
-            "de": "sma",
-            "vers": "db",
-            "etape": 2,
-            "texte": "Requête OPTIONS vers CouchDB interne"
-          }
-        ]
-      },
-      "limites": "Les sources ne disent pas si les tentatives ont réussi, ni qui est derrière. Previdian et Defused les signalent, sans victime confirmée [1, 2, 3].",
-      "cves": [
-        {
-          "id": "CVE-2026-102255",
-          "explication": "Interface WorkPlace des SMA1000 : faille SSRF sans authentification, gravité 10,0 sur 10 [2]. Correctifs publiés le 6 octobre, 135 tentatives d'exploitation recensées [3]."
-        }
-      ],
-      "mitre": [],
-      "acteurs": [
-        "Non mentionné [1, 2, 3]"
-      ],
-      "cibles": [
-        "Appliances SMA1000 : plus de 400 exposées sur Internet selon Shadowserver [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "SMA",
-          "definition": "Secure Mobile Access : passerelle d'accès distant de SonicWall"
-        },
-        {
-          "sigle": "CouchDB",
-          "definition": "Base de données documentaire"
-        },
-        {
-          "sigle": "OPTIONS",
-          "definition": "Méthode de requête HTTP qui interroge les options d'un serveur"
-        },
-        {
-          "sigle": "SMA1000",
-          "definition": "Gamme d'appliances d'accès distant de SonicWall"
-        },
-        {
-          "sigle": "SSRF",
-          "definition": "Server-Side Request Forgery : faire émettre des requêtes par le serveur attaqué"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "Max severity SonicWall SMA1000 flaw now exploited in attacks",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/max-severity-sonicwall-sma1000-flaw-now-exploited-in-attacks/",
-          "date": "2026-10-09",
-          "image": "https://www.bleepstatic.com/content/hl-images/2026/10/09/SonicWall-headpic.jpg"
-        },
-        {
-          "titre": "Critical SonicWall Vulnerability Exploited Days After Disclosure",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/critical-sonicwall-vulnerability-exploited-days-after-disclosure/",
-          "date": "2026-10-12",
-          "image": "https://www.securityweek.com/wp-content/uploads/2025/08/SonicWall.jpg"
-        },
-        {
-          "titre": "Critical SonicWall SMA 1000 Flaw Targeted in 135 Exploitation Attempts After Patch",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/10/critical-sonicwall-sma-1000-flaw.html",
-          "date": "2026-10-12",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEglEbu7YOWX4lrTm_x8p2FnL6B7z2hhGC0fKWPBSCVJqTt8l0rbcXFhQinT3ja0sVyx7hObbCQlmem9y4-wsxrwU6mtgsBIJjvH7rgC8n5w8DpEcv7G1N_u4dtOzA3qxVk22FPvly-ZmjsLJKdJqgTsKPtMHpit1oq-fk7jPFN1gTHLeJdF2JQRZ8yuwjxv/s1700-nu-rw-lo-l85-e365/sonics.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
       "id": "2026-10-12-canonical-ddos",
       "title": "Canonical : sites Ubuntu perturbés par une attaque DDoS",
       "created": "2026-10-12T12:30:00+00:00",
@@ -57927,20 +57849,24 @@
     },
     {
       "schema": 3,
-      "id": "2026-10-12-vacaf-donnees-familles-vente",
-      "title": "Un vendeur revendique 1,39 million de lignes de données Vacaf liées aux familles",
-      "created": "2026-10-12T10:30:00+00:00",
-      "updated": "2026-10-12T10:30:00+00:00",
+      "id": "2026-11-30-typo3-cve-2026-125160-exploitee",
+      "title": "TYPO3 : une faille de divulgation d'informations exploitée activement, selon la CISA",
+      "created": "2026-11-30T22:20:00+00:00",
+      "updated": "2026-11-30T22:20:00+00:00",
       "version": 1,
-      "resume": "Un vendeur affirme sur un forum pirate détenir plus d'un million de lignes issues de Vacaf, le dispositif d'aide aux vacances des CAF, et les propose à la vente. L'authenticité n'est pas établie [1].",
+      "resume": "La CISA a ajouté à son catalogue des failles exploitées CVE-2026-125160, une divulgation d'informations dans TYPO3 CMS, sur la base de preuves d'exploitation active [1]. Ni attaquant ni victime ne sont nommés [1].",
       "chaine": [
         {
           "etape": "Accès initial",
-          "texte": "Non précisé par les sources [1]."
+          "texte": "Non précisé : la CISA constate une exploitation active sans décrire les attaques [1]."
         },
         {
-          "etape": "Mise en vente",
-          "texte": "Annonce le 9 octobre sur un forum pirate : trois fichiers sur allocataires, séjours et enfants → 1 390 558 lignes revendiquées au total [1]."
+          "etape": "Fuite du chemin",
+          "texte": "D'après la fiche de la faille, un envoi de fichier qui échoue dans un formulaire → message d'erreur révélant le chemin de stockage, sous-dossier non devinable compris [2]."
+        },
+        {
+          "etape": "Suite possible",
+          "texte": "Adresse publique des fichiers déductible ; si le formulaire accepte du HTML, cross-site scripting possible sur les serveurs sans la politique de sécurité de contenu recommandée [2]."
         }
       ],
       "parcours": {
@@ -57949,85 +57875,94 @@
             "id": "att",
             "type": "attaquant",
             "zone": "internet",
-            "nom": "Vendeur (pseudonyme non confirmé)",
+            "nom": "Attaquant",
             "note": ""
           },
           {
-            "id": "vac",
-            "type": "inconnu",
+            "id": "typo",
+            "type": "application",
             "zone": "victime",
-            "nom": "Données Vacaf",
-            "note": "Revendication non vérifiée"
+            "nom": "Site TYPO3",
+            "note": "Formulaire d'envoi"
           }
         ],
         "liens": [
           {
             "de": "att",
-            "vers": "vac",
-            "etape": 1,
-            "texte": "Accès non précisé"
-          },
-          {
-            "de": "att",
-            "vers": "vac",
+            "vers": "typo",
             "etape": 2,
-            "texte": "Trois fichiers mis en vente"
+            "texte": "Envoi de fichier en échec, chemin de stockage révélé"
           }
         ]
       },
-      "limites": "L'article ne décrit aucune intrusion. Une collecte par logiciel voleur d'identifiants est évoquée comme possibilité par ZATAZ, sans confirmation. Des vendeurs gonflent parfois leurs bases [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Vendeur inscrit depuis septembre 2026 sur un forum pirate, identité non confirmée [1]"
+      "limites": "La CISA ne décrit ni les attaques, ni les attaquants, ni les victimes [1].",
+      "cves": [
+        {
+          "id": "CVE-2026-125160",
+          "explication": "TYPO3 CMS, module de formulaires : message d'erreur révélant le chemin de stockage des fichiers envoyés, gravité moyenne 6,3 ; versions avant 14.3.12, 13.4.40, 12.4.52, 11.5.57 et 10.4.63 [2]."
+        }
       ],
+      "mitre": [],
+      "acteurs": [],
       "cibles": [
-        "Allocataires des CAF, familles et enfants selon la description du vendeur [1]"
+        "Sites utilisant TYPO3 CMS avec son module de formulaires [2]"
       ],
       "abreviations": [
         {
-          "sigle": "CAF",
-          "definition": "Caisses d'allocations familiales, organismes français d'aides aux familles"
+          "sigle": "TYPO3",
+          "definition": "Nom d'un système de gestion de contenu web libre"
+        },
+        {
+          "sigle": "CMS",
+          "definition": "Content Management System : logiciel de gestion du contenu d'un site web"
+        },
+        {
+          "sigle": "CISA",
+          "definition": "Cybersecurity and Infrastructure Security Agency : agence américaine de cybersécurité"
+        },
+        {
+          "sigle": "HTML",
+          "definition": "HyperText Markup Language : langage des pages web, interprété par le navigateur"
         }
       ],
       "sources": [
         {
-          "titre": "Vacaf : 1,39 million de lignes revendiquées à la vente",
-          "site": "ZATAZ",
-          "url": "https://www.zataz.com/vacaf-139-million-de-lignes-revendiquees-a-la-vente/",
-          "date": "2026-10-12",
-          "image": "https://www.zataz.com/wp-content/uploads/vacaf_leak.jpg"
+          "titre": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
+          "site": "CISA",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+          "date": "2026-11-30"
+        },
+        {
+          "titre": "Fiche NVD CVE-2026-125160",
+          "site": "NVD (NIST)",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125160"
         }
       ]
     },
     {
       "schema": 3,
-      "id": "2026-10-12-cyberxero-claude-code-ukraine",
-      "title": "CyberXero : sites WordPress et infrastructures ukrainiennes attaqués avec Claude Code",
-      "created": "2026-10-12T08:30:00+00:00",
-      "updated": "2026-10-12T08:30:00+00:00",
+      "id": "2026-11-30-rhysida-affide-ia-serveur-expose",
+      "title": "Rhysida : le serveur exposé d'un affidé révèle des attaques préparées avec un agent d'IA",
+      "created": "2026-11-30T22:20:00+00:00",
+      "updated": "2026-11-30T22:20:00+00:00",
       "version": 1,
-      "resume": "L'acteur CyberXero a mené une campagne contre des sites WordPress, des plateformes e-commerce et des infrastructures critiques ukrainiennes, avec Claude Code comme couche d'orchestration. Plus de 628 000 enregistrements ukrainiens ont été volés [1].",
+      "resume": "CloudSEK a trouvé un serveur exposé sur Internet contenant tout l'environnement de travail d'un opérateur, ayant servi à préparer des attaques débouchant sur le rançongiciel Rhysida ; au centre, le framework agentique Opencode [1].",
       "chaine": [
         {
           "etape": "Accès initial",
-          "texte": "Exploitation de failles connues de WordPress et de plateformes e-commerce → prise de contrôle de sites [1]."
+          "texte": "L'acteur a largement exploité la faille CVE-2026-72898 de Metabase ; le point d'entrée de chaque attaque n'est pas précisé [1]."
         },
         {
-          "etape": "Orchestration par IA",
-          "texte": "Claude Code avec 51 agents spécialisés, relié à PentAGI et Cobalt Strike → scan, enchaînement d'exploits, reconnaissance et post-exploitation [1]."
+          "etape": "Outillage d'attaque",
+          "texte": "Le serveur hébergeait un outil d'exploitation de failles en masse, un système de commande et contrôle maison et des versions compilées de Rhysida [1]."
         },
         {
-          "etape": "Contournement des refus",
-          "texte": "Réinitialisation de session en présentant la tâche comme un pentest autorisé → refus du modèle contournés [1]."
-        },
-        {
-          "etape": "Prise de contrôle",
-          "texte": "Une exécution automatisée scanne 4 708 cibles → accès à 429 panneaux d'administration WordPress et 32 portes dérobées web en 61 secondes [1]."
+          "etape": "Pilotage par IA",
+          "texte": "L'opérateur conserve des invites de réouverture et les fichiers d'avancement de chaque projet → chaque nouvelle session d'un agent reprend là où la précédente s'était arrêtée [1]."
         },
         {
           "etape": "Vol de données",
-          "texte": "Exfiltration de données de quatre organisations ukrainiennes → plus de 628 000 enregistrements liés à des Ukrainiens [1]."
+          "texte": "Des données volées à des victimes se trouvaient sur le serveur [1]."
         }
       ],
       "parcours": {
@@ -58036,120 +57971,113 @@
             "id": "att",
             "type": "attaquant",
             "zone": "internet",
-            "nom": "Attaquant (CyberXero)",
-            "note": "Claude Code, PentAGI"
-          },
-          {
-            "id": "web",
-            "type": "application",
-            "zone": "victime",
-            "nom": "Sites WordPress et e-commerce",
-            "note": "Panneaux d'administration"
-          },
-          {
-            "id": "org",
-            "type": "serveur",
-            "zone": "victime",
-            "nom": "Organisations ukrainiennes",
+            "nom": "Attaquant (affidé Rhysida)",
             "note": ""
           },
           {
-            "id": "dat",
+            "id": "srv",
+            "type": "serveur",
+            "zone": "internet",
+            "nom": "Serveur de l'opérateur",
+            "note": "Outils et agent d'IA"
+          },
+          {
+            "id": "mb",
+            "type": "application",
+            "zone": "victime",
+            "nom": "Instances Metabase",
+            "note": ""
+          },
+          {
+            "id": "don",
             "type": "donnees",
             "zone": "victime",
-            "nom": "Enregistrements ukrainiens",
-            "note": "Plus de 628 000"
+            "nom": "Données des victimes",
+            "note": ""
           }
         ],
         "liens": [
           {
             "de": "att",
-            "vers": "web",
+            "vers": "mb",
             "etape": 1,
-            "texte": "Exploitation de failles connues"
+            "texte": "Exploitation large de CVE-2026-72898"
           },
           {
             "de": "att",
-            "vers": "web",
+            "vers": "srv",
+            "etape": 2,
+            "texte": "Outils d'attaque et rançongiciel hébergés"
+          },
+          {
+            "de": "don",
+            "vers": "srv",
             "etape": 4,
-            "texte": "429 panneaux d'administration, 32 portes dérobées"
-          },
-          {
-            "de": "web",
-            "vers": "org",
-            "etape": 5,
-            "texte": "Compromission de quatre organisations"
-          },
-          {
-            "de": "org",
-            "vers": "dat",
-            "etape": 5,
-            "texte": "Exfiltration des enregistrements"
+            "texte": "Données volées retrouvées sur le serveur"
           }
         ]
       },
-      "limites": "L'article ne précise pas le vecteur du volet ciblé, décrit comme une exploitation manuelle, ni celui de Redis exposé sur Internet [1].",
+      "limites": "L'article ne décrit pas le déroulé d'une intrusion, ni les victimes, ni la date de découverte du serveur [1].",
       "cves": [
         {
-          "id": "CVE-2026-63030",
-          "explication": "Faille WordPress exploitée (wp2shell) ; l'article ne la décrit pas [1]."
-        },
-        {
-          "id": "CVE-2026-60137",
-          "explication": "Faille WordPress exploitée (wp2shell) ; l'article ne la décrit pas [1]."
-        },
-        {
-          "id": "CVE-2026-4815",
-          "explication": "Plugin WordPress Support Board : injection dans la base de données [1]."
+          "id": "CVE-2026-72898",
+          "explication": "Metabase : injection SQL sans authentification via la réinitialisation de mot de passe → accès administrateur, critique 10 [2] ; à l'origine de nombreuses fuites de données durant l'été [1]."
         }
       ],
       "mitre": [],
       "acteurs": [
-        "CyberXero, courtier d'accès initial russophone à motivation financière [1]"
+        "Affidé du rançongiciel Rhysida, non nommé ; notes opérationnelles rédigées en russe [1]"
       ],
-      "cibles": [
-        "Sites WordPress, plateformes e-commerce, infrastructures critiques ukrainiennes dont un fournisseur de chaleur à Kharkiv [1]"
-      ],
+      "cibles": [],
       "abreviations": [
         {
           "sigle": "IA",
           "definition": "Intelligence artificielle"
         },
         {
-          "sigle": "pentest",
-          "definition": "Test d'intrusion : simulation d'attaque autorisée pour trouver des failles"
+          "sigle": "SQL",
+          "definition": "Structured Query Language : langage d'interrogation des bases de données"
         }
       ],
       "sources": [
         {
-          "titre": "CyberXero Uses Claude Code in Campaign That Stole Over 628,000 Ukrainian Records",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/10/cyberxero-uses-claude-code-in-campaign.html",
-          "date": "2026-10-12",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgCjQWPc2H2EsKbjYztfxdp2ffZz6TGQNJ9BuALJB44sWqXbCxEa61fu5CZ4w1rS0llVr3hQP4H_Vg5Fj87Jrs5IoUDpBmochh3rA5bMMr3V4hUT22HTPgLUeX9WhGIQuFm4zF-Kf3zIzSNsQGQlP_gkSSSV-hu5rp5CHX_1T83TOeWsYia_xbuHLlwAxDv/s1700-nu-rw-lo-l85-e365/claude-hacker.jpg"
+          "titre": "Ransomware : un affidé Rhysida s'est également mis à l'IA",
+          "site": "LeMagIT",
+          "url": "https://www.lemagit.fr/actualites/366655545/Ransomware-un-affide-Rhysida-sest-egalement-mis-a-lIA",
+          "date": "2026-11-30",
+          "image": "https://www.lemagit.fr/visuals/German/article/Hero-network-security-Celt-Studio-AdobeStock_1830504013.jpg"
+        },
+        {
+          "titre": "Fiche NVD CVE-2026-72898",
+          "site": "NVD (NIST)",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-72898"
         }
       ]
     },
     {
       "schema": 3,
-      "id": "2026-10-06-asos-notification-push",
-      "title": "ASOS : fausse alerte « ASOS HACKED » envoyée par notification push",
-      "created": "2026-10-06T13:20:00+00:00",
-      "updated": "2026-10-11T23:07:33+00:00",
-      "version": 6,
-      "resume": "Des clients de l'application ASOS ont reçu une notification push « ASOS HACKED » avec un message de rançon ; l'action de l'entreprise a perdu plus de 10 % [1]. ASOS confirme une fuite de données [2].",
+      "id": "2026-11-30-cyberav3ngers-automates-eau-energie",
+      "title": "CyberAv3ngers : des automates industriels exposés sur Internet manipulés dans les secteurs de l'eau et de l'énergie",
+      "created": "2026-11-30T22:20:00+00:00",
+      "updated": "2026-11-30T22:20:00+00:00",
+      "version": 1,
+      "resume": "Unit 42 décrit une campagne du groupe TGR-STA-1128, alias CyberAv3ngers, contre des systèmes de contrôle industriels exposés sur Internet d'organisations de l'eau, des eaux usées et de l'énergie [1].",
       "chaine": [
         {
           "etape": "Accès initial",
-          "texte": "Identifiants d'un employé volés par usurpation d'un contact de confiance → accès à des plateformes tierces utilisées par ASOS [5]."
+          "texte": "L'attaquant profite d'une mauvaise configuration réseau laissant des automates programmables ouverts sur Internet ; l'attaque ne repose que sur cette exposition [1]."
         },
         {
-          "etape": "Prise de contrôle",
-          "texte": "Accès à l'infrastructure de messagerie client d'ASOS → notification push envoyée aux utilisateurs de l'application [1]."
+          "etape": "Accès aux projets",
+          "texte": "Une fois connecté, l'attaquant pouvait extraire les fichiers de projet des équipements, modifier et supprimer la logique de projet [1]."
         },
         {
-          "etape": "Extorsion",
-          "texte": "Le message renvoyait vers un canal Telegram nommé « Xuanye Group » et affirmait l'environnement Snowflake compromis → revendication de l'attaque [1, 6]."
+          "etape": "Sabotage de la logique",
+          "texte": "Selon l'avis de la CISA, modification et réécriture de la logique de contrôle et de sécurité → alarmes dégradées, perte de visibilité et de contrôle [1]."
+        },
+        {
+          "etape": "Affichages falsifiés",
+          "texte": "L'attaquant pouvait manipuler les valeurs présentées sur les interfaces opérateur et les écrans de supervision [1]."
         }
       ],
       "parcours": {
@@ -58158,114 +58086,160 @@
             "id": "att",
             "type": "attaquant",
             "zone": "internet",
-            "nom": "Attaquant (Xuanye Group)",
+            "nom": "Attaquant (CyberAv3ngers)",
             "note": ""
           },
           {
-            "id": "msg",
+            "id": "aut",
             "type": "serveur",
-            "zone": "victime",
-            "nom": "Messagerie client ASOS",
-            "note": "Envoi de notifications"
+            "zone": "expose",
+            "nom": "Automates programmables",
+            "note": "Ouverts sur Internet"
           },
           {
-            "id": "usr",
-            "type": "utilisateur",
+            "id": "ecr",
+            "type": "poste",
             "zone": "victime",
-            "nom": "Clients de l'application",
-            "note": ""
-          },
-          {
-            "id": "tg",
-            "type": "inconnu",
-            "zone": "internet",
-            "nom": "Canal Telegram",
-            "note": "Xuanye Group"
+            "nom": "Écrans de supervision",
+            "note": "Valeurs manipulables"
           }
         ],
         "liens": [
           {
             "de": "att",
-            "vers": "msg",
-            "etape": 2,
-            "texte": "Accès à l'infrastructure de messagerie client"
+            "vers": "aut",
+            "etape": 1,
+            "texte": "Accès aux automates ouverts sur Internet"
           },
           {
-            "de": "msg",
-            "vers": "usr",
+            "de": "aut",
+            "vers": "att",
             "etape": 2,
-            "texte": "Notification push « ASOS HACKED »"
+            "texte": "Extraction possible des fichiers de projet"
           },
           {
-            "de": "usr",
-            "vers": "tg",
+            "de": "att",
+            "vers": "aut",
             "etape": 3,
-            "texte": "Lien vers le canal Telegram dans le message"
+            "texte": "Logique de contrôle modifiée et réécrite"
+          },
+          {
+            "de": "att",
+            "vers": "ecr",
+            "etape": 4,
+            "texte": "Manipulation possible des valeurs affichées"
           }
         ]
       },
-      "limites": "Revendication Snowflake sans preuve [1], non confirmée par ASOS [2, 3] ; Snowflake dit n'avoir constaté aucune compromission [4]. Noms des plateformes tierces et date d'intrusion non précisés [5].",
+      "limites": "L'article ne nomme ni les fabricants visés, ni le pays d'origine du groupe, ni le nombre de victimes ; l'ordre des actions sur les automates n'est pas précisé [1].",
       "cves": [],
-      "mitre": [],
+      "mitre": [
+        "T0883 : cité pour le ciblage d'équipements industriels exposés sur Internet [1]"
+      ],
       "acteurs": [
-        "Xuanye Group, nom jamais vu par les experts du suivi des groupes d'extorsion [1]"
+        "TGR-STA-1128, aussi appelé CyberAv3ngers ou Storm-0784 ; activité analysée sur 18 mois, jusqu'en août 2026 [1]"
       ],
       "cibles": [
-        "ASOS, vendeur de vêtements en ligne britannique coté à Londres [1]",
-        "Clients d'ASOS : noms et coordonnées touchés, ni paiement ni mots de passe [2, 3]"
+        "Systèmes d'eau et d'eaux usées aux États-Unis, secteur de l'énergie au Royaume-Uni [1]",
+        "Balayage du 24 novembre 2025 visant 16 organisations : États et collectivités américains, santé, enseignement supérieur [1]"
       ],
       "abreviations": [
         {
-          "sigle": "ASOS",
-          "definition": "Nom de l'enseigne britannique de vêtements en ligne"
-        },
-        {
-          "sigle": "HACKED",
-          "definition": "Mot anglais signifiant « piraté », titre de la notification"
+          "sigle": "CISA",
+          "definition": "Cybersecurity and Infrastructure Security Agency : agence américaine de cybersécurité"
         }
       ],
       "sources": [
         {
-          "titre": "Shares in British clothing company ASOS dive after hackers apparently send push notification",
+          "titre": "The Evolution of CyberAv3ngers Water and Wastewater Systems Targeting",
+          "site": "Unit 42 (Palo Alto Networks)",
+          "url": "https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/",
+          "date": "2026-11-30",
+          "image": "https://unit42.paloaltonetworks.com/wp-content/uploads/2026/11/08_Cybercrime_Category_1920x900-1.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-11-30-ghana-banques-cyberattaques",
+      "title": "Ghana : la banque centrale confirme des cyberattaques, des dizaines de banques perturbées",
+      "created": "2026-11-30T22:20:00+00:00",
+      "updated": "2026-11-30T22:20:00+00:00",
+      "version": 1,
+      "resume": "La Banque du Ghana confirme des cyberattaques récentes contre plusieurs secteurs de l'économie, dont la finance, et des perturbations signalées de certains services bancaires et de paiement numérique ; des pannes d'une semaine ont touché plusieurs banques [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1]."
+        },
+        {
+          "etape": "Perturbation des services",
+          "texte": "La banque centrale confirme des cyberattaques contre plusieurs secteurs, dont des entités financières, et des signalements de perturbations de certains services bancaires et de paiement numérique [1]."
+        },
+        {
+          "etape": "Mesures de restriction",
+          "texte": "Selon le gouvernement, les banques abaissent les plafonds quotidiens des comptes et portefeuilles mobiles ; certaines applications ou options de banque en ligne sont mises hors ligne [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": ""
+          },
+          {
+            "id": "bq",
+            "type": "serveur",
+            "zone": "victime",
+            "nom": "Banques ghanéennes",
+            "note": "Perturbations signalées"
+          },
+          {
+            "id": "app",
+            "type": "application",
+            "zone": "victime",
+            "nom": "Banque en ligne, paiement mobile",
+            "note": "Coupés ou plafonnés"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "bq",
+            "etape": 2,
+            "texte": "Cyberattaques, méthode non précisée"
+          },
+          {
+            "de": "bq",
+            "vers": "app",
+            "etape": 3,
+            "texte": "Plafonds réduits ; applications mises hors ligne"
+          }
+        ]
+      },
+      "limites": "Ni la nature des attaques, ni leurs auteurs, ni d'éventuels vols de fonds ne sont précisés ; la banque centrale dit n'avoir aucun indice de dépôts compromis [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [],
+      "cibles": [
+        "Fidelity Bank, First Atlantic Bank, GCB Bank, Access Bank et plusieurs autres établissements [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "GCB",
+          "definition": "Nom d'une banque ghanéenne, GCB Bank"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Ghana warns of cyberattacks on financial system amid banking disruptions",
           "site": "The Record",
-          "url": "https://therecord.media/asos-push-notification-apparently-sent-by-hackers",
-          "date": "2026-10-06",
-          "image": "https://cms.therecord.media/uploads/asos_popup_nov_2023_af35a21811.jpeg"
-        },
-        {
-          "titre": "ASOS confirms data breach after “HACKED” in-app notifications",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/asos-confirms-data-breach-after-hacked-in-app-notifications/",
-          "date": "2026-10-06",
-          "image": "https://www.bleepstatic.com/content/hl-images/2026/10/06/asos-logo.jpg"
-        },
-        {
-          "titre": "ASOS Confirms Cyberattack, Data Breach",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/asos-confirms-cyberattack-data-breach/",
-          "date": "2026-10-07",
-          "image": "https://www.securityweek.com/wp-content/uploads/2026/10/Asos.jpeg"
-        },
-        {
-          "titre": "The ASOS incident: When attackers use the channels customers trust",
-          "site": "Rapid7",
-          "url": "https://www.rapid7.com/blog/post/it-asos-incident-attackers-using-channels-customers-trust",
-          "date": "2026-10-07",
-          "image": "https://www.rapid7.com/cdn/images/blt83e3180716d766f0/69b180eb669f1ce1a02fe1aa/Purple-teaming-in-2026-hero.jpg"
-        },
-        {
-          "titre": "ASOS links data breach to social engineering attack, credential theft",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/asos-links-data-breach-to-social-engineering-attack-credential-theft/",
-          "date": "2026-10-08",
-          "image": "https://www.bleepstatic.com/content/hl-images/2026/10/06/asos-logo.jpg"
-        },
-        {
-          "titre": "ASOS : une menace de fuite envoyée aux clients",
-          "site": "ZATAZ",
-          "url": "https://www.zataz.com/asos-une-menace-de-fuite-envoyee-aux-clients/",
-          "date": "2026-10-11",
-          "image": "https://www.zataz.com/wp-content/uploads/Asos_leak.jpg"
+          "url": "https://therecord.media/ghana-cyberattack-financial-system",
+          "date": "2026-11-30",
+          "image": "https://cms.therecord.media/uploads/Ghana_banks_394bef972a.jpg"
         }
       ]
     }

@@ -2,6 +2,648 @@
   "stories": [
     {
       "schema": 3,
+      "id": "2026-11-28-college-board-mots-de-passe",
+      "title": "College Board : intrusion dans les systèmes de création de comptes, attribuée à des outils d'IA, mots de passe d'étudiants changés",
+      "created": "2026-11-28T18:20:00+00:00",
+      "updated": "2026-11-30T19:10:00+00:00",
+      "version": 3,
+      "resume": "College Board confirme une intrusion dans ses systèmes de création de comptes et de demande d'aide financière, qui a permis de réinitialiser des mots de passe et d'accéder à des informations d'utilisateurs [1, 2, 3].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Exploitation d'une faille de la page d'inscription des comptes professionnels → accès aux systèmes de création de comptes et de demande d'aide financière [1]."
+        },
+        {
+          "etape": "Prise de contrôle",
+          "texte": "Réinitialisations de mots de passe lancées pour certains utilisateurs → étudiants privés de leur mot de passe d'origine [1, 2, 3]."
+        },
+        {
+          "etape": "Accès aux données",
+          "texte": "Accès à des informations de base des utilisateurs, comme les noms et adresses email [1, 2, 3]."
+        },
+        {
+          "etape": "Atteinte d'un prestataire",
+          "texte": "Brèche distincte, possiblement liée, chez un prestataire stockant les informations d'aide financière → données consultées encore en cours d'examen [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": ""
+          },
+          {
+            "id": "insc",
+            "type": "application",
+            "zone": "victime",
+            "nom": "Page d'inscription professionnelle",
+            "note": "Faille exploitée"
+          },
+          {
+            "id": "sys",
+            "type": "application",
+            "zone": "victime",
+            "nom": "Systèmes de comptes et d'aide",
+            "note": ""
+          },
+          {
+            "id": "cpt",
+            "type": "utilisateur",
+            "zone": "victime",
+            "nom": "Comptes d'étudiants",
+            "note": "Mots de passe réinitialisés"
+          },
+          {
+            "id": "don",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Noms et adresses email",
+            "note": "Accessibles"
+          },
+          {
+            "id": "pre",
+            "type": "serveur",
+            "zone": "victime",
+            "nom": "Prestataire tiers",
+            "note": "Données d'aide financière"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "insc",
+            "etape": 1,
+            "texte": "Exploitation d'une faille"
+          },
+          {
+            "de": "insc",
+            "vers": "sys",
+            "etape": 1,
+            "texte": "Accès aux systèmes"
+          },
+          {
+            "de": "sys",
+            "vers": "cpt",
+            "etape": 2,
+            "texte": "Réinitialisation des mots de passe"
+          },
+          {
+            "de": "sys",
+            "vers": "don",
+            "etape": 3,
+            "texte": "Accès aux données d'inscription"
+          },
+          {
+            "de": "att",
+            "vers": "pre",
+            "etape": 4,
+            "texte": "Brèche distincte, possiblement liée"
+          }
+        ]
+      },
+      "limites": "Les sources ne précisent ni le nombre de comptes touchés ni la nature exacte de la faille ; College Board dit n'avoir aucune preuve d'accès aux résultats d'examens [1, 2].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Non identifié ; College Board parle d'outils d'intelligence artificielle sophistiqués et évoque la plateforme d'automatisation d'intrusions ARTEX [1, 2, 3]"
+      ],
+      "cibles": [
+        "Étudiants utilisant les services de College Board ; réinitialisations prévues aussi pour les surveillants d'examen et autres professionnels [1]",
+        "Établissements utilisant le service d'aide financière CSS Profile, prévenus par College Board [2]",
+        "Après l'incident, création de comptes suspendue et service CSS Profile indisponible [3]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "IA",
+          "definition": "Intelligence artificielle"
+        },
+        {
+          "sigle": "CSS Profile",
+          "definition": "Formulaire de College Board pour demander une aide financière aux universités"
+        },
+        {
+          "sigle": "ARTEX",
+          "definition": "Plateforme d'IA capable d'automatiser plusieurs phases d'une intrusion"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "College Board confirms data breach after unauthorized password changes",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/",
+          "date": "2026-11-28",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/11/28/0_college-board-attack.jpg"
+        },
+        {
+          "titre": "College Board says ‘sophisticated AI tools’ used to breach user accounts",
+          "site": "The Record",
+          "url": "https://therecord.media/cyberattack-college-board-ai",
+          "date": "2026-11-30",
+          "image": "https://cms.therecord.media/uploads/SAT_exam_d1090126c2.jpg"
+        },
+        {
+          "titre": "SAT Administrator College Board Breached in AI-Assisted Attack",
+          "site": "SecurityWeek",
+          "url": "https://www.securityweek.com/sat-administrator-college-board-breached-in-ai-assisted-attack/",
+          "date": "2026-11-30",
+          "image": "https://www.securityweek.com/wp-content/uploads/2025/10/bank-finance-lender-credit-union-hack.jpeg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-11-27-pcloud-pass-adresses-exposees",
+      "title": "pCloud Pass : adresses email et copies chiffrées des données du gestionnaire consultées par des pirates",
+      "created": "2026-11-27T20:20:00+00:00",
+      "updated": "2026-11-30T19:10:00+00:00",
+      "version": 3,
+      "resume": "Le gestionnaire de mots de passe pCloud Pass a subi une cyberattaque : des adresses email d'utilisateurs ont été exposées [1, 2] et les attaquants ont pu accéder à des copies chiffrées des données, sans les mots de passe maîtres selon l'éditeur [3].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1, 2]."
+        },
+        {
+          "etape": "Accès aux données",
+          "texte": "Accès à un petit nombre d'adresses email d'utilisateurs et à des copies entièrement chiffrées des données pCloud Pass, mots de passe maîtres non compromis selon l'éditeur [1, 2, 3]."
+        },
+        {
+          "etape": "Tentatives de connexion",
+          "texte": "Tentatives de connexion aux comptes, selon l'éditeur ; des utilisateurs, même protégés par double authentification, ont reçu des alertes de nouvel appareil connecté [1, 2, 3]."
+        },
+        {
+          "etape": "Appareil inconnu",
+          "texte": "Un appareil nommé « pd » se connecte depuis des adresses IP de l'infrastructure de pCloud, deux au Luxembourg selon une source [2, 3]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": ""
+          },
+          {
+            "id": "entree",
+            "type": "inconnu",
+            "zone": "victime",
+            "nom": "Point d'entrée inconnu",
+            "note": ""
+          },
+          {
+            "id": "mails",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Emails et données chiffrées",
+            "note": "Maîtres non compromis"
+          },
+          {
+            "id": "infra",
+            "type": "serveur",
+            "zone": "victime",
+            "nom": "Infrastructure pCloud au Luxembourg",
+            "note": "Deux adresses IP"
+          },
+          {
+            "id": "comptes",
+            "type": "application",
+            "zone": "victime",
+            "nom": "Comptes pCloud Pass",
+            "note": "Alertes nouvel appareil"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "entree",
+            "etape": 1,
+            "texte": "Accès non précisé"
+          },
+          {
+            "de": "entree",
+            "vers": "mails",
+            "etape": 2,
+            "texte": "Emails et copies chiffrées consultés"
+          },
+          {
+            "de": "att",
+            "vers": "comptes",
+            "etape": 3,
+            "texte": "Tentatives de connexion aux comptes"
+          },
+          {
+            "de": "infra",
+            "vers": "comptes",
+            "etape": 4,
+            "texte": "Connexions de l'appareil « pd »"
+          }
+        ]
+      },
+      "limites": "pCloud n'a pas indiqué comment les attaquants sont entrés [2]. Le nombre d'utilisateurs touchés n'est pas précisé [3].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [],
+      "cibles": [
+        "Utilisateurs de pCloud Pass ; des personnes n'ayant jamais utilisé le service ont aussi reçu des alertes [1]",
+        "Selon pCloud, l'incident se limite à pCloud Pass et ne touche pas ses services de stockage en ligne [2, 3]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "IP",
+          "definition": "Internet Protocol : adresse numérique identifiant une machine sur un réseau"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "pCloud confirms password manager hack after suspicious login alerts",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/pcloud-confirms-password-manager-hack-after-suspicious-login-alerts/",
+          "date": "2026-11-27",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/11/27/pcloud-logo.jpg"
+        },
+        {
+          "titre": "pCloud Password Manager Hit by Cyber Attack Involving Email Address Exposure and Login Attempts",
+          "site": "The Hacker News",
+          "url": "https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html",
+          "date": "2026-11-28",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEizySCkvtf5mXH_3zoxzuk-QyEdUnYmspglEsVYdqRITloUFrUDZCQJcwtQG09teFmXo2IJOknOQb7CXhUpjKjGnadD6TuOIvVWIoWmKcaxb8-1uwf-3AiXZPYCFf2RzDkHNZ06d2Q5OS6AcCV7JHjTACCJH2f5aipC8vllpOwj1dSBYQJtqJ_wDc5nXQwU/s1700-nu-rw-lo-l85-e365/pcloud.jpg"
+        },
+        {
+          "titre": "pCloud Says Hackers Accessed Encrypted Password Manager Data",
+          "site": "SecurityWeek",
+          "url": "https://www.securityweek.com/pcloud-says-hackers-accessed-encrypted-password-manager-data/",
+          "date": "2026-11-30",
+          "image": "https://www.securityweek.com/wp-content/uploads/2026/09/cloud-load-balancer-Netscaler-application-delivery.jpeg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-11-25-chu-bordeaux-scarlettgroup",
+      "title": "CHU de Bordeaux : vol d'environ 30 Go confirmé, ScarlettGroup revendique bien plus et diffuse les données",
+      "created": "2026-11-25T08:08:31+00:00",
+      "updated": "2026-11-30T19:10:00+00:00",
+      "version": 2,
+      "resume": "Le CHU de Bordeaux a confirmé le vol d'environ 30 Go de données, dont 2 Go du dossier patient informatisé ; ScarlettGroup, qui revendique l'intrusion, affirme détenir 1,1 To supplémentaires et conteste ce bilan [1, 2].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1, 2]."
+        },
+        {
+          "etape": "Envoi de courriels",
+          "texte": "Deux adresses du CHU utilisées pour envoyer en masse des courriels à des professionnels de l'établissement, signalé le 23 novembre [1]."
+        },
+        {
+          "etape": "Vol de données",
+          "texte": "Environ 30 Go volés selon le CHU : 28 Go de documents administratifs, juridiques et contractuels sur un serveur, 2 Go du dossier patient informatisé [2]."
+        },
+        {
+          "etape": "Extorsion",
+          "texte": "Fiche du CHU publiée le 22 novembre avec compte à rebours → publication ou vente des données menacée sans accord [1]."
+        },
+        {
+          "etape": "Diffusion",
+          "texte": "Annonce du 30 novembre revendiquant 1,1 To de plus, dont près de quatre millions de fiches patients → une dizaine de téléchargements repérés [2]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant (ScarlettGroup)",
+            "note": ""
+          },
+          {
+            "id": "si",
+            "type": "inconnu",
+            "zone": "victime",
+            "nom": "Système d'information du CHU",
+            "note": "Point d'entrée inconnu"
+          },
+          {
+            "id": "mail",
+            "type": "messagerie",
+            "zone": "victime",
+            "nom": "Deux adresses du CHU",
+            "note": "Envois massifs"
+          },
+          {
+            "id": "srv",
+            "type": "serveur",
+            "zone": "victime",
+            "nom": "Serveur de documents administratifs",
+            "note": "28 Go volés"
+          },
+          {
+            "id": "dpi",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Dossier patient informatisé",
+            "note": "2 Go volés"
+          },
+          {
+            "id": "cat",
+            "type": "application",
+            "zone": "internet",
+            "nom": "Catalogue ScarlettGroup (darkweb)",
+            "note": "Compte à rebours"
+          },
+          {
+            "id": "forum",
+            "type": "application",
+            "zone": "internet",
+            "nom": "Forum pirate",
+            "note": "Données diffusées"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "si",
+            "etape": 1,
+            "texte": "Accès non précisé"
+          },
+          {
+            "de": "mail",
+            "vers": "si",
+            "etape": 2,
+            "texte": "Adresses utilisées pour des envois massifs"
+          },
+          {
+            "de": "srv",
+            "vers": "att",
+            "etape": 3,
+            "texte": "28 Go de documents volés"
+          },
+          {
+            "de": "dpi",
+            "vers": "att",
+            "etape": 3,
+            "texte": "2 Go du dossier patient volés"
+          },
+          {
+            "de": "att",
+            "vers": "cat",
+            "etape": 4,
+            "texte": "Fiche publiée avec compte à rebours"
+          },
+          {
+            "de": "att",
+            "vers": "forum",
+            "etape": 5,
+            "texte": "1,1 To revendiqués, données diffusées"
+          }
+        ]
+      },
+      "limites": "Les sources ne précisent ni le point d'entrée ni le lien entre les courriels et l'intrusion [1, 2]. Le périmètre reste en cours d'évaluation et le pirate conteste le bilan officiel [2].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "ScarlettGroup, jeune groupe de cybercriminels qui négocie fiche par fiche et menace de publier ou vendre les données [1]"
+      ],
+      "cibles": [
+        "CHU de Bordeaux, santé, France : vol d'environ 30 Go confirmé, ANSSI et CNIL informées, plainte déposée [2]",
+        "SIG Sauer, fabricant d'armes américain : revendiqué, fiche marquée « Leaked » le 4 novembre [1]",
+        "Autres revendications : hôpital Sunnybrook à Toronto, Medina Healthcare System, Knox College, NBCUniversal, Genesys [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "CHU",
+          "definition": "Centre hospitalier universitaire"
+        },
+        {
+          "sigle": "SIG",
+          "definition": "Élément du nom de l'armurier SIG Sauer, nom propre de l'entreprise"
+        },
+        {
+          "sigle": "ANSSI",
+          "definition": "Agence nationale de la sécurité des systèmes d'information"
+        },
+        {
+          "sigle": "CNIL",
+          "definition": "Commission nationale de l'informatique et des libertés"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "CHU de Bordeaux et SIG Sauer ciblés par ScarlettGroup",
+          "site": "ZATAZ",
+          "url": "https://www.zataz.com/chu-de-bordeaux-et-sig-sauer-cibles-par-scarlettgroup/",
+          "date": "2026-11-25",
+          "image": "https://www.zataz.com/wp-content/uploads/Scarlettgroup.jpg"
+        },
+        {
+          "titre": "CHU de Bordeaux : le pirate diffuse les données volées",
+          "site": "ZATAZ",
+          "url": "https://www.zataz.com/chu-de-bordeaux-le-pirate-diffuse-les-donnees-volees/",
+          "date": "2026-11-30",
+          "image": "https://www.zataz.com/wp-content/uploads/chu_leak_saletype.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-11-30-dsac-portail-paiement-fuite",
+      "title": "DSAC : accès non autorisé au portail de paiement des redevances, données d'usagers et de cartes partielles exposées",
+      "created": "2026-11-30T19:10:00+00:00",
+      "updated": "2026-11-30T19:10:00+00:00",
+      "version": 1,
+      "resume": "Le site de paiement des redevances de la Direction de la sécurité de l'aviation civile a subi un accès non autorisé entre le 5 et le 9 novembre 2026, exposant des données d'usagers, de commandes et de cartes partielles [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1]."
+        },
+        {
+          "etape": "Vol de données",
+          "texte": "Accès non autorisé au site de paiement → fuite des données de comptes, de commandes et des abonnés à la lettre d'information [1]."
+        },
+        {
+          "etape": "Données de paiement",
+          "texte": "Exposition du type de carte, du titulaire, de l'expiration, du cryptogramme et d'un numéro partiel, six chiffres sur seize n'étant pas enregistrés selon la DSAC [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": ""
+          },
+          {
+            "id": "site",
+            "type": "application",
+            "zone": "victime",
+            "nom": "Site de paiement des redevances",
+            "note": "Serveurs du sous-traitant éteints"
+          },
+          {
+            "id": "don",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Comptes, commandes, abonnés",
+            "note": ""
+          },
+          {
+            "id": "cb",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Données de cartes partielles",
+            "note": "Cryptogramme inclus"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "site",
+            "etape": 2,
+            "texte": "Accès non autorisé du 5 au 9 novembre"
+          },
+          {
+            "de": "site",
+            "vers": "don",
+            "etape": 2,
+            "texte": "Fuite des données d'usagers"
+          },
+          {
+            "de": "site",
+            "vers": "cb",
+            "etape": 3,
+            "texte": "Données de cartes partielles exposées"
+          }
+        ]
+      },
+      "limites": "La source ne précise ni le vecteur d'accès, ni l'auteur, ni le nombre de personnes touchées ; la présence du cryptogramme reste inexpliquée [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [],
+      "cibles": [
+        "Usagers du portail de paiement des redevances de l'aviation civile : titulaires de comptes, acheteurs sans compte, abonnés à la lettre d'information [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "DSAC",
+          "definition": "Direction de la sécurité de l'aviation civile"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Cyberattaque à la DSAC, fuite de données de paiement",
+          "site": "ZATAZ",
+          "url": "https://www.zataz.com/cyberattaque-a-la-dsac-fuite-de-donnees-de-paiement/",
+          "date": "2026-11-30",
+          "image": "https://www.zataz.com/wp-content/uploads/dsac_leak.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-11-30-cacti-4http2shell",
+      "title": "Cacti : la chaîne 4HTTP2SHELL, de l'injection SQL à l'exécution de commandes, exploitée dans la nature",
+      "created": "2026-11-30T19:10:00+00:00",
+      "updated": "2026-11-30T19:10:00+00:00",
+      "version": 1,
+      "resume": "Une injection SQL de l'outil de supervision réseau Cacti, gravité 8,8 sur 10, enchaînée dans le code d'exploitation 4HTTP2SHELL, est exploitée depuis le 27 novembre ; Previdian a observé près de 1 800 tentatives [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Session ouverte avec le compte invité, désactivé par défaut mais activé dans la configuration testée → aucune authentification nécessaire [1]."
+        },
+        {
+          "etape": "Injection SQL",
+          "texte": "Valeur non validée écrite dans un paramètre d'affichage puis insérée dans une requête SQL → lecture et modification de toute la base Cacti [1]."
+        },
+        {
+          "etape": "Prise de contrôle",
+          "texte": "Injection exploitée → prise de contrôle du compte administrateur de Cacti [1]."
+        },
+        {
+          "etape": "Exécution de commandes",
+          "texte": "Paramètre du collecteur changé en commande système, exécutée ensuite par une page accessible aux invités → commandes lancées sur le serveur [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": ""
+          },
+          {
+            "id": "cacti",
+            "type": "serveur",
+            "zone": "victime",
+            "nom": "Serveur Cacti",
+            "note": "Compte invité activé"
+          },
+          {
+            "id": "base",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Base de données Cacti",
+            "note": "Lue et modifiée"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "cacti",
+            "etape": 1,
+            "texte": "Quatre requêtes web en tant qu'invité"
+          },
+          {
+            "de": "cacti",
+            "vers": "base",
+            "etape": 2,
+            "texte": "Injection SQL"
+          },
+          {
+            "de": "base",
+            "vers": "cacti",
+            "etape": 4,
+            "texte": "Paramètre du collecteur changé en commande système"
+          }
+        ]
+      },
+      "limites": "Aucun identifiant CVE n'était attribué ; la description de la faille évoque un utilisateur authentifié, le code d'exploitation part du compte invité ; attaquants et victimes non précisés [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Non identifiés ; premières tentatives le 27 novembre, signalées par Previdian et WatchTowr ; près de 1 800 tentatives observées par Previdian [1]"
+      ],
+      "cibles": [
+        "Serveurs Cacti, outil de supervision réseau utilisé par des entreprises ; version 1.2.31 testée, correctifs prévus dans la 1.2.32 [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "SQL",
+          "definition": "Structured Query Language : langage d'interrogation des bases de données"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "‘4HTTP2SHELL’ Cacti Vulnerability Exploited in Attacks",
+          "site": "SecurityWeek",
+          "url": "https://www.securityweek.com/4http2shell-cacti-vulnerability-exploited-in-attacks/",
+          "date": "2026-11-30",
+          "image": "https://www.securityweek.com/wp-content/uploads/2026/10/php-exploit-code.webp"
+        }
+      ]
+    },
+    {
+      "schema": 3,
       "id": "2026-11-30-booba-project-station-eau",
       "title": "Booba Project : un rançongiciel entré par le réseau de contrôle de l'eau d'une ville américaine",
       "created": "2026-11-30T18:07:15+00:00",
@@ -610,151 +1252,6 @@
           "url": "https://thehackernews.com/2026/11/easydns-breach-exposes-customer-aws.html",
           "date": "2026-11-30",
           "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgg4VFZs-B9AodfkZcWrIXqMNzrAymUhBpV3_ISWPWd0DF987B-zgYMRnQntmomihCcD4qSHByTi0hLNNeD8dlgodjol7ouXK-HWFIZET3JlspWuD5bY-n6toeptVq19M31V-ZtBeEI47On913GJOjLHvEpmzxcqHCnWfTUFvaq1fM651ezkqp0O6V-ppI/s1700-nu-rw-lo-l85-e365/easydns.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-11-28-college-board-mots-de-passe",
-      "title": "College Board : intrusion dans les systèmes de création de comptes, attribuée à des outils d'IA, mots de passe d'étudiants changés",
-      "created": "2026-11-28T18:20:00+00:00",
-      "updated": "2026-11-30T17:10:00+00:00",
-      "version": 2,
-      "resume": "College Board confirme une intrusion dans ses systèmes de création de comptes et de demande d'aide financière, qui a permis de réinitialiser des mots de passe et d'accéder à des informations d'utilisateurs [1, 2].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Exploitation d'une faille de la page d'inscription des comptes professionnels → accès aux systèmes de création de comptes et de demande d'aide financière [1]."
-        },
-        {
-          "etape": "Prise de contrôle",
-          "texte": "Réinitialisations de mots de passe lancées pour certains utilisateurs → étudiants privés de leur mot de passe d'origine [1, 2]."
-        },
-        {
-          "etape": "Accès aux données",
-          "texte": "Accès à des informations de base des utilisateurs, comme les noms et adresses email [1, 2]."
-        },
-        {
-          "etape": "Atteinte d'un prestataire",
-          "texte": "Brèche distincte, jugée liée, chez un prestataire stockant les informations d'aide financière → données consultées encore en cours d'examen [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "insc",
-            "type": "application",
-            "zone": "victime",
-            "nom": "Page d'inscription professionnelle",
-            "note": "Faille exploitée"
-          },
-          {
-            "id": "sys",
-            "type": "application",
-            "zone": "victime",
-            "nom": "Systèmes de comptes et d'aide",
-            "note": ""
-          },
-          {
-            "id": "cpt",
-            "type": "utilisateur",
-            "zone": "victime",
-            "nom": "Comptes d'étudiants",
-            "note": "Mots de passe réinitialisés"
-          },
-          {
-            "id": "don",
-            "type": "donnees",
-            "zone": "victime",
-            "nom": "Noms et adresses email",
-            "note": "Accessibles"
-          },
-          {
-            "id": "pre",
-            "type": "serveur",
-            "zone": "victime",
-            "nom": "Prestataire tiers",
-            "note": "Données d'aide financière"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "insc",
-            "etape": 1,
-            "texte": "Exploitation d'une faille"
-          },
-          {
-            "de": "insc",
-            "vers": "sys",
-            "etape": 1,
-            "texte": "Accès aux systèmes"
-          },
-          {
-            "de": "sys",
-            "vers": "cpt",
-            "etape": 2,
-            "texte": "Réinitialisation des mots de passe"
-          },
-          {
-            "de": "sys",
-            "vers": "don",
-            "etape": 3,
-            "texte": "Accès aux données d'inscription"
-          },
-          {
-            "de": "att",
-            "vers": "pre",
-            "etape": 4,
-            "texte": "Brèche distincte jugée liée"
-          }
-        ]
-      },
-      "limites": "Les sources ne précisent ni le nombre de comptes touchés ni la nature exacte de la faille ; College Board dit n'avoir aucune preuve d'accès aux résultats d'examens [1, 2].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Non identifié ; College Board parle d'outils d'intelligence artificielle sophistiqués et évoque la plateforme d'automatisation d'intrusions ARTEX [1, 2]"
-      ],
-      "cibles": [
-        "Étudiants utilisant les services de College Board ; réinitialisations prévues aussi pour les surveillants d'examen et autres professionnels [1]",
-        "Établissements utilisant le service d'aide financière CSS Profile, prévenus par College Board [2]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "IA",
-          "definition": "Intelligence artificielle"
-        },
-        {
-          "sigle": "CSS Profile",
-          "definition": "Formulaire de College Board pour demander une aide financière aux universités"
-        },
-        {
-          "sigle": "ARTEX",
-          "definition": "Plateforme d'IA capable d'automatiser plusieurs phases d'une intrusion"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "College Board confirms data breach after unauthorized password changes",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/",
-          "date": "2026-11-28",
-          "image": "https://www.bleepstatic.com/content/hl-images/2026/11/28/0_college-board-attack.jpg"
-        },
-        {
-          "titre": "College Board says ‘sophisticated AI tools’ used to breach user accounts",
-          "site": "The Record",
-          "url": "https://therecord.media/cyberattack-college-board-ai",
-          "date": "2026-11-30",
-          "image": "https://cms.therecord.media/uploads/SAT_exam_d1090126c2.jpg"
         }
       ]
     },
@@ -2210,128 +2707,6 @@
           "url": "https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/",
           "date": "2026-11-28",
           "image": "https://www.bleepstatic.com/content/hl-images/2026/11/27/malware.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-11-27-pcloud-pass-adresses-exposees",
-      "title": "pCloud Pass : cyberattaque, adresses email exposées et tentatives de connexion",
-      "created": "2026-11-27T20:20:00+00:00",
-      "updated": "2026-11-28T09:20:00+00:00",
-      "version": 2,
-      "resume": "Le gestionnaire de mots de passe pCloud Pass a subi une cyberattaque que l'éditeur dit rapidement contenue : un petit nombre d'adresses email d'utilisateurs ont été exposées et des tentatives de connexion ont eu lieu [1, 2].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Non précisé par les sources [1, 2]."
-        },
-        {
-          "etape": "Exposition de données",
-          "texte": "Exposition d'un petit nombre d'adresses email d'utilisateurs de pCloud Pass, selon l'éditeur [1, 2]."
-        },
-        {
-          "etape": "Tentatives de connexion",
-          "texte": "Tentatives de connexion aux comptes, selon l'éditeur ; des utilisateurs, même protégés par double authentification, ont reçu des alertes de nouvel appareil connecté [1, 2]."
-        },
-        {
-          "etape": "Appareil inconnu",
-          "texte": "Un appareil nommé « pd » se connecte depuis deux adresses IP de l'infrastructure de pCloud au Luxembourg [2]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "entree",
-            "type": "inconnu",
-            "zone": "victime",
-            "nom": "Point d'entrée inconnu",
-            "note": ""
-          },
-          {
-            "id": "mails",
-            "type": "donnees",
-            "zone": "victime",
-            "nom": "Adresses email d'utilisateurs",
-            "note": "Petit nombre exposé"
-          },
-          {
-            "id": "infra",
-            "type": "serveur",
-            "zone": "victime",
-            "nom": "Infrastructure pCloud au Luxembourg",
-            "note": "Deux adresses IP"
-          },
-          {
-            "id": "comptes",
-            "type": "application",
-            "zone": "victime",
-            "nom": "Comptes pCloud Pass",
-            "note": "Alertes nouvel appareil"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "entree",
-            "etape": 1,
-            "texte": "Accès non précisé"
-          },
-          {
-            "de": "entree",
-            "vers": "mails",
-            "etape": 2,
-            "texte": "Adresses email exposées"
-          },
-          {
-            "de": "att",
-            "vers": "comptes",
-            "etape": 3,
-            "texte": "Tentatives de connexion aux comptes"
-          },
-          {
-            "de": "infra",
-            "vers": "comptes",
-            "etape": 4,
-            "texte": "Connexions de l'appareil « pd »"
-          }
-        ]
-      },
-      "limites": "pCloud n'a pas indiqué comment les attaquants sont entrés [2]. On ignore si les coffres chiffrés ont été consultés ou téléchargés, même si pCloud affirme que les données des utilisateurs n'ont pas été compromises [2].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [],
-      "cibles": [
-        "Utilisateurs de pCloud Pass ; des personnes n'ayant jamais utilisé le service ont aussi reçu des alertes [1]",
-        "Selon pCloud, l'incident se limite à pCloud Pass et ne touche pas ses services de stockage en ligne [2]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "IP",
-          "definition": "Internet Protocol : adresse numérique identifiant une machine sur un réseau"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "pCloud confirms password manager hack after suspicious login alerts",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/pcloud-confirms-password-manager-hack-after-suspicious-login-alerts/",
-          "date": "2026-11-27",
-          "image": "https://www.bleepstatic.com/content/hl-images/2026/11/27/pcloud-logo.jpg"
-        },
-        {
-          "titre": "pCloud Password Manager Hit by Cyber Attack Involving Email Address Exposure and Login Attempts",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html",
-          "date": "2026-11-28",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEizySCkvtf5mXH_3zoxzuk-QyEdUnYmspglEsVYdqRITloUFrUDZCQJcwtQG09teFmXo2IJOknOQb7CXhUpjKjGnadD6TuOIvVWIoWmKcaxb8-1uwf-3AiXZPYCFf2RzDkHNZ06d2Q5OS6AcCV7JHjTACCJH2f5aipC8vllpOwj1dSBYQJtqJ_wDc5nXQwU/s1700-nu-rw-lo-l85-e365/pcloud.jpg"
         }
       ]
     },
@@ -6219,115 +6594,6 @@
           "url": "https://www.bleepingcomputer.com/news/security/hackers-reportedly-breached-cia-intelligence-analysis-system/",
           "date": "2026-11-25",
           "image": "https://www.bleepstatic.com/content/hl-images/2026/11/25/CIA_headpic.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-11-25-chu-bordeaux-scarlettgroup",
-      "title": "CHU de Bordeaux : ScarlettGroup revendique une intrusion confirmée par l'hôpital et menace de publier des données de patients",
-      "created": "2026-11-25T08:08:31+00:00",
-      "updated": "2026-11-25T08:08:31+00:00",
-      "version": 1,
-      "resume": "Le CHU de Bordeaux a confirmé le 24 novembre une compromission de son système d'information, revendiquée par ScarlettGroup, qui menace de publier ou de vendre des données de patients faute d'accord [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Non précisé par les sources [1]."
-        },
-        {
-          "etape": "Envoi de courriels",
-          "texte": "Deux adresses électroniques du CHU utilisées le 23 novembre pour envoyer en masse des courriels à des professionnels [1]."
-        },
-        {
-          "etape": "Vol de données",
-          "texte": "Exfiltration revendiquée par ScarlettGroup, extraits à l'appui : identités de patients, numéros de Sécurité sociale, ordonnances, imagerie, dossiers de ressources humaines [1]."
-        },
-        {
-          "etape": "Extorsion",
-          "texte": "Fiche du CHU publiée le 22 novembre avec compte à rebours → publication ou vente des données menacée sans accord [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant (ScarlettGroup)",
-            "note": ""
-          },
-          {
-            "id": "mail",
-            "type": "messagerie",
-            "zone": "victime",
-            "nom": "Deux adresses du CHU",
-            "note": "Envois massifs"
-          },
-          {
-            "id": "si",
-            "type": "inconnu",
-            "zone": "victime",
-            "nom": "Système d'information du CHU",
-            "note": "Compromission confirmée"
-          },
-          {
-            "id": "fuite",
-            "type": "application",
-            "zone": "internet",
-            "nom": "Site de fuite ScarlettGroup",
-            "note": "Compte à rebours"
-          }
-        ],
-        "liens": [
-          {
-            "de": "mail",
-            "vers": "si",
-            "etape": 2,
-            "texte": "Adresses utilisées pour des envois massifs"
-          },
-          {
-            "de": "si",
-            "vers": "att",
-            "etape": 3,
-            "texte": "Exfiltration revendiquée"
-          },
-          {
-            "de": "att",
-            "vers": "fuite",
-            "etape": 4,
-            "texte": "Fiche publiée, menace de publication ou vente"
-          }
-        ]
-      },
-      "limites": "La source ne précise ni le point d'entrée, ni le lien entre ces courriels et l'intrusion ; le CHU cherche encore à établir si des données ont été extraites [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "ScarlettGroup, jeune groupe de cybercriminels qui négocie fiche par fiche et menace de publier ou vendre les données [1]"
-      ],
-      "cibles": [
-        "CHU de Bordeaux, santé, France : compromission confirmée par l'hôpital [1]",
-        "SIG Sauer, fabricant d'armes américain : revendiqué, fiche marquée « Leaked » le 4 novembre [1]",
-        "Autres revendications : hôpital Sunnybrook à Toronto, Medina Healthcare System, Knox College, NBCUniversal, Genesys [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "CHU",
-          "definition": "Centre hospitalier universitaire"
-        },
-        {
-          "sigle": "SIG",
-          "definition": "Élément du nom de l'armurier SIG Sauer, nom propre de l'entreprise"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "CHU de Bordeaux et SIG Sauer ciblés par ScarlettGroup",
-          "site": "ZATAZ",
-          "url": "https://www.zataz.com/chu-de-bordeaux-et-sig-sauer-cibles-par-scarlettgroup/",
-          "date": "2026-11-25",
-          "image": "https://www.zataz.com/wp-content/uploads/Scarlettgroup.jpg"
         }
       ]
     },
@@ -57991,244 +58257,6 @@
           "url": "https://www.securityweek.com/insider-cyber-extortion-plot-against-industrial-firm-lands-engineer-in-prison/",
           "date": "2026-10-10",
           "image": "https://www.securityweek.com/wp-content/uploads/2024/03/hacker-sentenced-prison.jpeg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-09-faux-installateur-claude-clickfix",
-      "title": "Fausses annonces Claude : redirections Bing et ClickFix sur macOS",
-      "created": "2026-10-09T21:30:00+00:00",
-      "updated": "2026-10-09T21:30:00+00:00",
-      "version": 1,
-      "resume": "Des annonces Google affichant bing.com mènent à une fausse page de téléchargement de Claude qui fait copier une commande malveillante sur macOS [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Annonce Google sur la recherche « claude mac », via le suivi de clics de Bing → redirection vers un site WordPress compromis [1]."
-        },
-        {
-          "etape": "Redirection filtrée",
-          "texte": "Le site compromis envoie vers une fausse page Claude, qui vérifie la provenance Google ou Bing → un accès direct donne une erreur 404 [1]."
-        },
-        {
-          "etape": "Piégeage de l'utilisateur",
-          "texte": "Le bouton de copie affiche la vraie commande d'installation mais place une commande malveillante dans le presse-papiers [1]."
-        },
-        {
-          "etape": "Exécution",
-          "texte": "La commande décode une adresse, télécharge un fichier .dat avec curl → fichier transmis directement à zsh [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "ads",
-            "type": "application",
-            "zone": "internet",
-            "nom": "Annonce Google et redirection Bing",
-            "note": ""
-          },
-          {
-            "id": "wp",
-            "type": "serveur",
-            "zone": "internet",
-            "nom": "Site WordPress compromis",
-            "note": "Détaillant sud-américain"
-          },
-          {
-            "id": "fk",
-            "type": "application",
-            "zone": "internet",
-            "nom": "Fausse page Claude",
-            "note": "Filtre la provenance"
-          },
-          {
-            "id": "mac",
-            "type": "poste",
-            "zone": "victime",
-            "nom": "Mac de l'utilisateur",
-            "note": ""
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "ads",
-            "etape": 1,
-            "texte": "Annonce sur la recherche « claude mac »"
-          },
-          {
-            "de": "ads",
-            "vers": "wp",
-            "etape": 1,
-            "texte": "Clic redirigé via Bing"
-          },
-          {
-            "de": "wp",
-            "vers": "fk",
-            "etape": 2,
-            "texte": "Redirection sous condition de provenance"
-          },
-          {
-            "de": "fk",
-            "vers": "mac",
-            "etape": 3,
-            "texte": "Commande malveillante copiée"
-          },
-          {
-            "de": "mac",
-            "vers": "fk",
-            "etape": 4,
-            "texte": "Fichier .dat téléchargé puis passé à zsh"
-          }
-        ]
-      },
-      "limites": "La source ne dit pas quelle charge finale est livrée, ni qui est l'acteur [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Non nommé ; le kit est suivi par Push Security sous le nom AcSig [1]"
-      ],
-      "cibles": [
-        "Utilisateurs de macOS cherchant Claude ; site WordPress compromis d'un détaillant sud-américain [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "ClickFix",
-          "definition": "Technique qui pousse l'utilisateur à exécuter lui-même une commande malveillante"
-        },
-        {
-          "sigle": "WordPress",
-          "definition": "Système de gestion de sites web très répandu"
-        },
-        {
-          "sigle": "curl",
-          "definition": "Outil en ligne de commande pour envoyer ou récupérer des données par le réseau"
-        },
-        {
-          "sigle": "zsh",
-          "definition": "Interpréteur de commandes de macOS"
-        },
-        {
-          "sigle": "macOS",
-          "definition": "Système d'exploitation des ordinateurs Apple"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "Hackers abuse Google Ads, Bing redirects to push Claude ClickFix attacks",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/hackers-abuse-google-ads-bing-redirects-to-push-claude-clickfix-attacks/",
-          "date": "2026-10-09",
-          "image": "https://www.bleepstatic.com/content/hl-images/2026/05/07/ClaudeChats.png"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-09-papercut-ng-contournement-auth",
-      "title": "PaperCut NG : chaîne de failles exploitée et contournements de correctifs",
-      "created": "2026-10-09T18:30:00+00:00",
-      "updated": "2026-10-09T18:30:00+00:00",
-      "version": 1,
-      "resume": "Des attaquants ont exploité dans la nature deux failles de PaperCut NG 26.0.3 : contournement d'authentification puis exécution de code [1]. watchTowr a ensuite trouvé plusieurs contournements de correctifs, dont CVE-2026-82077 [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Abus du paramètre service de Tapestry (CVE-2026-81578) sur PaperCut NG 26.0.3 → contournement de l'authentification [1]."
-        },
-        {
-          "etape": "Exécution de code",
-          "texte": "Faille CVE-2026-82078 après authentification, qui contrôlait l'URL de connexion JDBC → exécution de code sur le serveur [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "pc",
-            "type": "serveur",
-            "zone": "victime",
-            "nom": "Serveur PaperCut NG",
-            "note": ""
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "pc",
-            "etape": 1,
-            "texte": "Contournement d'authentification via le paramètre service"
-          },
-          {
-            "de": "att",
-            "vers": "pc",
-            "etape": 2,
-            "texte": "Exécution de code via l'URL JDBC"
-          }
-        ]
-      },
-      "limites": "Acteur, victimes et détails de l'exploitation dans la nature non mentionnés ; MITRE non cité [1].",
-      "cves": [
-        {
-          "id": "CVE-2026-81578",
-          "explication": "PaperCut NG : contournement d'authentification, les contrôles ne portent que sur la page racine du paramètre service ; exploitée dans la nature [1]."
-        },
-        {
-          "id": "CVE-2026-82078",
-          "explication": "PaperCut NG : exécution de code après authentification ; exploitée dans la nature [1]."
-        },
-        {
-          "id": "CVE-2026-82077",
-          "explication": "PaperCut NG : exécution de commandes via la fonction Scan to Fax, chemin de l'exécutable non validé ; corrigée en 26.0.5 [1]."
-        }
-      ],
-      "mitre": [],
-      "acteurs": [
-        "Non mentionné [1]"
-      ],
-      "cibles": [
-        "Utilisateurs de PaperCut NG, victimes non mentionnées [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "JDBC",
-          "definition": "Java Database Connectivity : interface Java de connexion aux bases de données"
-        },
-        {
-          "sigle": "Tapestry",
-          "definition": "Framework web Java utilisé par l'application PaperCut"
-        },
-        {
-          "sigle": "NG",
-          "definition": "Next Generation : nom de la gamme de PaperCut, logiciel de gestion d'impression"
-        },
-        {
-          "sigle": "URL",
-          "definition": "Adresse d'une ressource sur le web ou le réseau"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "Death By A Thousand PaperCuts (PaperCut Pre-Auth RCE Chain and Patch Bypasses WT-2026-0141-0144/CVE-2026-82077/CVE-2026-82078/CVE-2026-81578)",
-          "site": "watchTowr Labs",
-          "url": "https://labs.watchtowr.com/death-by-a-thousand-papercuts-papercut-pre-auth-rce-chain-and-patch-bypasses-wt-2026-0141-0144-cve-2026-82077-cve-2026-82078-cve-2026-81578/",
-          "date": "2026-10-09",
-          "image": "https://storage.ghost.io/c/a0/dc/a0dcbbe4-0ae7-4d7e-90f7-ebbc3a0f5a84/content/images/size/w1200/2026/10/papercut.png"
         }
       ]
     }

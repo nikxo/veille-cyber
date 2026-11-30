@@ -2,6 +2,296 @@
   "stories": [
     {
       "schema": 3,
+      "id": "2026-11-30-booba-project-station-eau",
+      "title": "Booba Project : un rançongiciel entré par le réseau de contrôle de l'eau d'une ville américaine",
+      "created": "2026-11-30T18:07:15+00:00",
+      "updated": "2026-11-30T18:07:15+00:00",
+      "version": 1,
+      "resume": "Début novembre 2026, un cybercriminel associé au rançongiciel Booba Project s'est infiltré dans le réseau de contrôle de l'eau d'une ville de la côte Est américaine, avant d'atteindre ses systèmes d'information et d'y chiffrer trois machines [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1]."
+        },
+        {
+          "etape": "Préparation côté usine",
+          "texte": "Attaque préparée et lancée depuis le réseau de la station d'eau potable, géré par un autre prestataire que celui du côté administratif [1]."
+        },
+        {
+          "etape": "Passage vers l'informatique",
+          "texte": "Progression du réseau de contrôle de l'eau vers les systèmes d'information de la collectivité [1]."
+        },
+        {
+          "etape": "Chiffrement",
+          "texte": "Chiffrement lancé depuis un ordinateur sans agent du même réseau → fichiers renommés en .booba, arrêt après trois machines [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant (Booba Project)",
+            "note": ""
+          },
+          {
+            "id": "ot",
+            "type": "postes",
+            "zone": "victime",
+            "nom": "Réseau de la station d'eau",
+            "note": "Autre prestataire"
+          },
+          {
+            "id": "src",
+            "type": "poste",
+            "zone": "victime",
+            "nom": "Ordinateur sans agent",
+            "note": "Source du chiffrement"
+          },
+          {
+            "id": "pc",
+            "type": "postes",
+            "zone": "victime",
+            "nom": "Machines de la collectivité",
+            "note": "Trois chiffrées"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "ot",
+            "etape": 2,
+            "texte": "Attaque préparée et lancée côté usine"
+          },
+          {
+            "de": "ot",
+            "vers": "src",
+            "etape": 3,
+            "texte": "Passage vers les systèmes d'information"
+          },
+          {
+            "de": "src",
+            "vers": "pc",
+            "etape": 4,
+            "texte": "Fichiers chiffrés, extension .booba"
+          }
+        ]
+      },
+      "limites": "La source ne précise ni le vecteur d'accès initial, ni comment l'attaquant est passé du réseau de l'usine à celui de la collectivité, ni si des données ont été volées [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Cybercriminel non identifié associé à Booba Project, enseigne de rançongiciel suivie depuis début juillet 2026 [1]"
+      ],
+      "cibles": [
+        "Collectivité de la côte Est des États-Unis et sa station d'eau potable [1]",
+        "Autres villes américaines revendiquées par Booba Project, dont Edgewater en Floride [1]"
+      ],
+      "abreviations": [],
+      "sources": [
+        {
+          "titre": "Quand la cyberattaque commence dans les systèmes industriels",
+          "site": "LeMagIT",
+          "url": "https://www.lemagit.fr/actualites/366655567/Quand-la-cyberattaque-commence-dans-les-systemes-industriels",
+          "date": "2026-11-30",
+          "image": "https://www.lemagit.fr/visuals/ComputerWeekly/HeroImages/water-drop-ripples-willyam-adobe.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-11-30-greedyrat-boitiers-tv-android",
+      "title": "GreedyRat : des boîtiers télé Android piratés revendent la bande passante de leurs propriétaires",
+      "created": "2026-11-30T18:07:15+00:00",
+      "updated": "2026-11-30T18:07:15+00:00",
+      "version": 1,
+      "resume": "Le réseau de machines zombies GreedyRat détourne depuis des années des boîtiers télé Android bon marché pour revendre la bande passante de leurs propriétaires, avec plus de 100 000 appareils actifs par jour selon XLab [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Boîtiers vendus avec GreedyRat préinstallé ; une mise à jour de micrologiciel infectée est aussi signalée, sans que les chercheurs aient pu le reproduire [1]."
+        },
+        {
+          "etape": "Persistance",
+          "texte": "Programmes de gain lancés sous des noms de processus système → redémarrage automatique s'ils sont arrêtés [1]."
+        },
+        {
+          "etape": "Prise de contrôle",
+          "texte": "Canal de commande à 24 ordres → installation d'applications, attaques par déni de service, ouverture de l'accès de débogage Android (ADB) [1]."
+        },
+        {
+          "etape": "Monétisation",
+          "texte": "6 à 8 programmes de partage de bande passante par boîtier (Pawns.app, Honeygain, Repocket), plus revente de proxys et location comme téléphones distants [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant (GreedyRat)",
+            "note": ""
+          },
+          {
+            "id": "fw",
+            "type": "application",
+            "zone": "internet",
+            "nom": "Boutique et mises à jour",
+            "note": "Boîtiers préinfectés"
+          },
+          {
+            "id": "tv",
+            "type": "postes",
+            "zone": "victime",
+            "nom": "Boîtiers télé Android",
+            "note": "Bande passante détournée"
+          },
+          {
+            "id": "plat",
+            "type": "cloud",
+            "zone": "internet",
+            "nom": "Plateformes de partage",
+            "note": "Paient le trafic"
+          },
+          {
+            "id": "cli",
+            "type": "utilisateur",
+            "zone": "internet",
+            "nom": "Locataires de téléphones distants",
+            "note": ""
+          }
+        ],
+        "liens": [
+          {
+            "de": "fw",
+            "vers": "tv",
+            "etape": 1,
+            "texte": "Préinstallation ou mise à jour de micrologiciel infectée"
+          },
+          {
+            "de": "att",
+            "vers": "tv",
+            "etape": 3,
+            "texte": "24 commandes à distance"
+          },
+          {
+            "de": "tv",
+            "vers": "plat",
+            "etape": 4,
+            "texte": "Bande passante des propriétaires revendue"
+          },
+          {
+            "de": "cli",
+            "vers": "tv",
+            "etape": 4,
+            "texte": "Boîtiers loués comme téléphones distants"
+          }
+        ]
+      },
+      "limites": "Les chercheurs n'ont pas pu établir si le serveur de mises à jour du fabricant a été piraté ou si le fabricant est impliqué [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Opérateur de GreedyRat non nommé, premiers échantillons connus datant d'août 2023 [1]"
+      ],
+      "cibles": [
+        "Propriétaires de boîtiers télé Android bon marché de plusieurs modèles et de projecteurs hy320 [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "ADB",
+          "definition": "Android Debug Bridge : outil de débogage permettant de piloter un appareil Android à distance"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "GreedyRat Botnet Turns Hijacked Android TV Boxes Into Cash via Legitimate Bandwidth-Sharing Apps",
+          "site": "The Hacker News",
+          "url": "https://thehackernews.com/2026/11/greedyrat-botnet-turns-hijacked-android.html",
+          "date": "2026-11-30",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhuA97ApO38qgDS4eWumWTXoYFsY00GsioSdgwVmSmO9FIFfkbp1ttRVeUq18cogESoje8nK7WwlsRUS2aSNXxq8joaDOpeFObaN3YlZBm86aafqN5gPrylT_11tx08mjpVSaOLNzfv2qCItsqXQ9Ri_V2S6hFU2jxkvSezS1dLIsjxQUMcHm6fQnUR2_A/s1700-nu-rw-lo-l85-e365/android-botnet.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-11-30-retraites-alabama-portail-coupe",
+      "title": "Retraites de l'Alabama : le portail des affiliés coupé par précaution après une tentative de cyberattaque",
+      "created": "2026-11-30T18:07:15+00:00",
+      "updated": "2026-11-30T18:07:15+00:00",
+      "version": 1,
+      "resume": "Les Retirement Systems of Alabama ont détecté une tentative de cyberattaque le 30 novembre 2026 et suspendu par précaution leur portail des affiliés, sans confirmer d'accès non autorisé ni de compromission de données [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1]."
+        },
+        {
+          "etape": "Tentative d'attaque",
+          "texte": "Tentative de cyberattaque détectée tôt le matin du 30 novembre → portail Member Online Services suspendu par précaution [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": ""
+          },
+          {
+            "id": "sys",
+            "type": "inconnu",
+            "zone": "victime",
+            "nom": "Systèmes du régime de retraite",
+            "note": "Tentative détectée"
+          },
+          {
+            "id": "web",
+            "type": "application",
+            "zone": "victime",
+            "nom": "Portail des affiliés",
+            "note": "Suspendu"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "sys",
+            "etape": 2,
+            "texte": "Tentative de cyberattaque"
+          },
+          {
+            "de": "sys",
+            "vers": "web",
+            "etape": 2,
+            "texte": "Portail suspendu par précaution"
+          }
+        ]
+      },
+      "limites": "Le régime ne confirme ni accès non autorisé ni compromission de données personnelles ou financières, et ne précise pas si un courriel d'hameçonnage est à l'origine [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [],
+      "cibles": [
+        "Retirement Systems of Alabama : retraites de l'enseignement public, des agents de l'État, des collectivités locales et des juges [1]"
+      ],
+      "abreviations": [],
+      "sources": [
+        {
+          "titre": "Alabama, le portail des retraites coupé par précaution",
+          "site": "ZATAZ",
+          "url": "https://www.zataz.com/alabama-le-portail-des-retraites-coupe-par-precaution/",
+          "date": "2026-11-30",
+          "image": "https://www.zataz.com/wp-content/uploads/retraite_leak.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
       "id": "2026-11-30-wp-rocket-cve-2026-125812",
       "title": "WP Rocket : une faille critique du module de cache WordPress exploitée pour exécuter du code sur des sites",
       "created": "2026-11-30T17:10:00+00:00",
@@ -57939,504 +58229,6 @@
           "url": "https://labs.watchtowr.com/death-by-a-thousand-papercuts-papercut-pre-auth-rce-chain-and-patch-bypasses-wt-2026-0141-0144-cve-2026-82077-cve-2026-82078-cve-2026-81578/",
           "date": "2026-10-09",
           "image": "https://storage.ghost.io/c/a0/dc/a0dcbbe4-0ae7-4d7e-90f7-ebbc3a0f5a84/content/images/size/w1200/2026/10/papercut.png"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-09-darksword-p7-ios",
-      "title": "Variante P7 du kit d'exploitation iOS DarkSword : vol du trousseau et de portefeuilles crypto",
-      "created": "2026-10-09T17:20:00+00:00",
-      "updated": "2026-10-09T17:20:00+00:00",
-      "version": 1,
-      "resume": "Une variante nommée P7 du kit d'exploitation iOS DarkSword laisse moins de traces sur l'iPhone, vole le trousseau et des portefeuilles crypto, et reçoit des commandes de l'attaquant [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Non précisé par les sources pour la variante P7 [1]."
-        },
-        {
-          "etape": "Prise de contrôle",
-          "texte": "Chaînage de plusieurs failles iOS → sortie du bac à sable du navigateur, puis privilèges noyau [1]."
-        },
-        {
-          "etape": "Exécution du code",
-          "texte": "Charge injectée dans SpringBoard → elle gère aussi les échanges avec le serveur de commande [1]."
-        },
-        {
-          "etape": "Réduction de la trace",
-          "texte": "Journalisation de débogage supprimée → empreinte réduite sur l'appareil [1]."
-        },
-        {
-          "etape": "Vol de données",
-          "texte": "Trousseau iCloud converti sur le téléphone avant exfiltration ; collecte de Notes, photos et portefeuilles crypto, dont imToken [1]."
-        },
-        {
-          "etape": "Commandes à distance",
-          "texte": "Interrogation du serveur de commande toutes les 15 secondes → exécution de commandes comme liste des applications ou téléchargement de fichiers [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "tel",
-            "type": "poste",
-            "zone": "victime",
-            "nom": "iPhone de la victime",
-            "note": "Trousseau, portefeuilles"
-          },
-          {
-            "id": "c2",
-            "type": "serveur",
-            "zone": "internet",
-            "nom": "Serveur de commande",
-            "note": "Cycle de 15 s"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "tel",
-            "etape": 2,
-            "texte": "Chaîne de failles iOS, sortie du bac à sable"
-          },
-          {
-            "de": "tel",
-            "vers": "c2",
-            "etape": 6,
-            "texte": "Interrogation toutes les 15 secondes"
-          },
-          {
-            "de": "c2",
-            "vers": "tel",
-            "etape": 6,
-            "texte": "Commandes envoyées à l'appareil"
-          }
-        ]
-      },
-      "limites": "Les sources ne décrivent pas comment P7 est livré, ni qui l'utilise, ni le nombre de victimes [1].",
-      "cves": [
-        {
-          "id": "CVE-2025-24201",
-          "explication": "WebKit : écriture hors limites permettant de sortir du bac à sable du processus de contenu web ; corrigée dans iOS 18.3.2 [1]."
-        },
-        {
-          "id": "CVE-2025-31200",
-          "explication": "Core Audio : corruption de mémoire permettant d'exécuter du code lors du traitement d'un flux audio d'un fichier piégé ; corrigée dans iOS 18.4.1 [1]."
-        }
-      ],
-      "mitre": [],
-      "acteurs": [
-        "Acteur de la variante P7 : non précisé [1]"
-      ],
-      "cibles": [
-        "Utilisateurs d'iPhone ; pays cités pour DarkSword : Arabie saoudite, Turquie, Malaisie, Ukraine [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "P7",
-          "definition": "Nom de la variante, tiré du préfixe de variable p7_ du code"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "P7 DarkSword iOS Exploit Kit Adds Crypto Wallet Data Theft and Remote Commands",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/10/p7-darksword-ios-exploit-kit-adds.html",
-          "date": "2026-10-09",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiT-SCb1qpP1Z0zyo_WOtyHzQKUiqJ3RudpC9uowSePmGcLZ9sPHcE-lvDGMZTHeB7YckgDmaBA775L13GvrYHl_gAVSg46-5sUJWzcA7Q3ec5h8WIuKO5l0Td2CCk5nlSvNByqPL22qlTNwHms3rbdXsJYoEe7gRqHiqmM8DHtvEkKniOP4Q70Dq_5Dr8I/s1700-nu-rw-lo-l85-e365/ios.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-05-cyber-partisans-reseau-sante-russe",
-      "title": "Cyber Partisans biélorusses : deux ans d'espionnage dans un réseau de santé russe",
-      "created": "2026-10-05T18:14:12+00:00",
-      "updated": "2026-10-09T15:08:22+00:00",
-      "version": 2,
-      "resume": "Des chercheurs russes attribuent aux Cyber Partisans biélorusses une intrusion de deux ans, débutée début 2024 selon eux [1, 2]. Le groupe affirme l'avoir menée dès 2023 et être resté plusieurs mois [2].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Non précisé par les sources [1, 2]."
-        },
-        {
-          "etape": "Accès administrateur",
-          "texte": "Intrusion dans le réseau du Département de la santé de Moscou → droits administrateur sur l'infrastructure, dont des systèmes liés à d'autres agences gouvernementales [2]."
-        },
-        {
-          "etape": "Porte dérobée",
-          "texte": "Installation de la porte dérobée Windows Vasilek → informations collectées, commandes exécutées, fichiers transférés, captures d'écran et frappes enregistrées [1]."
-        },
-        {
-          "etape": "Contrôle à distance",
-          "texte": "Échanges avec les opérateurs via Telegram → accès maintenu environ deux ans selon [1], plusieurs mois selon le groupe [2]."
-        },
-        {
-          "etape": "Consultation des données",
-          "texte": "Consultation d'informations médicales sensibles → selon les chercheurs, aucune donnée détruite ni opération perturbée [2]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "pc",
-            "type": "postes",
-            "zone": "victime",
-            "nom": "Réseau santé de Moscou",
-            "note": "Droits administrateur"
-          },
-          {
-            "id": "tg",
-            "type": "cloud",
-            "zone": "internet",
-            "nom": "Telegram",
-            "note": ""
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "pc",
-            "etape": 2,
-            "texte": "Accès administrateur au réseau"
-          },
-          {
-            "de": "att",
-            "vers": "pc",
-            "etape": 3,
-            "texte": "Porte dérobée Vasilek installée"
-          },
-          {
-            "de": "pc",
-            "vers": "tg",
-            "etape": 4,
-            "texte": "Échanges relayés vers les opérateurs"
-          },
-          {
-            "de": "tg",
-            "vers": "att",
-            "etape": 4,
-            "texte": "Messages reçus par les opérateurs"
-          }
-        ]
-      },
-      "limites": "Le vecteur d'accès n'est pas précisé [1, 2]. La durée de l'intrusion diffère : deux ans [1], plusieurs mois selon le groupe [2].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Cyber Partisans biélorusses, attribution par Solar (filiale de Rostelecom) reconnue par le groupe [2]"
-      ],
-      "cibles": [
-        "Département de la santé de Moscou selon le groupe [2] ; organisation de santé reliée à d'autres établissements, données médicales sensibles [1, 2]"
-      ],
-      "abreviations": [],
-      "sources": [
-        {
-          "titre": "Belarusian hacktivists spent two years inside Russian healthcare network, researchers say",
-          "site": "The Record",
-          "url": "https://therecord.media/belarusian-hacktivists-two-years-Russian-healthcare-network",
-          "date": "2026-10-05",
-          "image": "https://cms.therecord.media/uploads/belarusian_cyber_partisans_da3bac517d.jpg"
-        },
-        {
-          "titre": "Belarusian hacktivists admit to 2023 breach of Russian state healthcare network",
-          "site": "The Record",
-          "url": "https://therecord.media/belarusian-cyber-partisans-claim-2023-russia-healthcare-hack",
-          "date": "2026-10-09",
-          "image": "https://cms.therecord.media/uploads/ambulence_pexels_artem_korsakov_5d3f7c36ea.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-08-integrity-technology-emails-asie-sud-est",
-      "title": "Pirates liés à Integrity Technology Group : vol d'emails en Asie du Sud-Est",
-      "created": "2026-10-08T19:09:11+00:00",
-      "updated": "2026-10-09T13:30:00+00:00",
-      "version": 5,
-      "resume": "Des pirates liés à l'entreprise chinoise Integrity Technology Group ont volé des emails de gouvernements, forces de l'ordre, systèmes de santé et institutions religieuses en Asie du Sud-Est, et fait fonctionner une application web donnant à des tiers accès à ces emails [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Analyse de sites avec des outils de scan, exploitation de huit failles connues, faux formulaire de connexion (XSS) ou password spraying contre Microsoft 365 et Exchange [1, 2, 3, 5]."
-        },
-        {
-          "etape": "Exécution du logiciel malveillant",
-          "texte": "Après saisie dans le faux formulaire, la victime reçoit une archive contenant live700_v1.exe, qui lance DiagTrack.exe → trafic chiffré vers un domaine de l'opération [1]."
-        },
-        {
-          "etape": "Persistance",
-          "texte": "Installation de SoftEther, logiciel légitime de réseau privé virtuel, renommé conhost.exe ou dllhost.exe → reconnexion à chaque démarrage [1, 4] ; la CISA cite aussi la persistance via des logiciels VPN [5]."
-        },
-        {
-          "etape": "Vol d'identifiants",
-          "texte": "L'outil DC.exe utilise DCSync → copie des identifiants, des groupes et des relations d'approbation depuis un contrôleur de domaine [1]."
-        },
-        {
-          "etape": "Vol d'emails",
-          "texte": "Un bot PHP récupère les emails via EWS puis les envoie vers un serveur distant ; l'outil office-cli relève ceux de comptes Microsoft 365 [1, 4]."
-        },
-        {
-          "etape": "Accès pour des tiers",
-          "texte": "Une application web affiche les emails d'un compte via des arguments ajoutés à l'adresse web ; l'accès était parfois limité à des adresses de Xiamen [1, 2]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant (Integrity Technology)",
-            "note": ""
-          },
-          {
-            "id": "web",
-            "type": "application",
-            "zone": "victime",
-            "nom": "Sites web vulnérables",
-            "note": ""
-          },
-          {
-            "id": "poste",
-            "type": "poste",
-            "zone": "victime",
-            "nom": "Poste de la victime",
-            "note": "Archive piégée"
-          },
-          {
-            "id": "msg",
-            "type": "messagerie",
-            "zone": "victime",
-            "nom": "Microsoft 365 et Exchange",
-            "note": ""
-          },
-          {
-            "id": "srv",
-            "type": "serveur",
-            "zone": "internet",
-            "nom": "Serveur distant des attaquants",
-            "note": ""
-          },
-          {
-            "id": "app",
-            "type": "application",
-            "zone": "internet",
-            "nom": "Application web d'accès tiers",
-            "note": ""
-          },
-          {
-            "id": "tiers",
-            "type": "utilisateur",
-            "zone": "internet",
-            "nom": "Tiers non identifiés",
-            "note": ""
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "web",
-            "etape": 1,
-            "texte": "Scan de sites et exploitation de failles"
-          },
-          {
-            "de": "att",
-            "vers": "msg",
-            "etape": 1,
-            "texte": "Password spraying sur Microsoft 365 et Exchange"
-          },
-          {
-            "de": "web",
-            "vers": "poste",
-            "etape": 2,
-            "texte": "Archive envoyée après saisie du faux formulaire"
-          },
-          {
-            "de": "poste",
-            "vers": "srv",
-            "etape": 2,
-            "texte": "Trafic chiffré vers un domaine de l'opération"
-          },
-          {
-            "de": "msg",
-            "vers": "srv",
-            "etape": 5,
-            "texte": "Emails envoyés vers un serveur distant"
-          },
-          {
-            "de": "tiers",
-            "vers": "app",
-            "etape": 6,
-            "texte": "Consultation des emails d'un compte"
-          }
-        ]
-      },
-      "limites": "Les sources ne donnent ni la date des vols ni le vecteur de chaque intrusion [1, 3], et n'identifient pas les tiers [1].",
-      "cves": [
-        {
-          "id": "CVE-2014-6278",
-          "explication": "GNU Bash jusqu'à la version 4.3, citée parmi les huit failles exploitées [1]."
-        },
-        {
-          "id": "CVE-2015-3306",
-          "explication": "ProFTPD 1.3.5, citée parmi les huit failles exploitées ; correctif en 1.3.5a [1]."
-        },
-        {
-          "id": "CVE-2015-5477",
-          "explication": "ISC BIND (plusieurs versions 9.x) : déni de service qui fait quitter le serveur DNS [1]."
-        },
-        {
-          "id": "CVE-2016-3081",
-          "explication": "Apache Struts (plusieurs plages 2.3.x) : fonctionne uniquement si Dynamic Method Invocation est activé [1]."
-        },
-        {
-          "id": "CVE-2019-11510",
-          "explication": "Pulse Connect Secure (versions 8.2, 8.3 et 9.0 selon les plages), citée parmi les huit failles exploitées [1]."
-        },
-        {
-          "id": "CVE-2021-22205",
-          "explication": "GitLab à partir de la version 11.9, citée parmi les huit failles exploitées [1]."
-        },
-        {
-          "id": "CVE-2021-3199",
-          "explication": "ONLYOFFICE Document Server 5.1.5 à 5.6.2, applicable lorsque JWT est utilisé [1]."
-        },
-        {
-          "id": "CVE-2023-22894",
-          "explication": "Strapi jusqu'à la version 4.5.5, citée parmi les huit failles exploitées [1]."
-        }
-      ],
-      "mitre": [],
-      "acteurs": [
-        "Integrity Technology Group, entreprise chinoise sanctionnée par les États-Unis et le Royaume-Uni [1]",
-        "Noms de suivi jugés cohérents avec les méthodes : Flax Typhoon, Ethereal Panda, RedJuliett [1]",
-        "Entreprise chinoise liée au ministère de la Sécurité d'État ; ses outils (Microscan, FishHub) ont été saisis par plusieurs pays le 8 octobre 2026 [2]",
-        "Flax Typhoon, aussi appelé Ethereal Panda et Red Juliett ; toute l'activité n'est pas forcément liée à Integrity Tech [3]",
-        "Flax Typhoon (aussi Ethereal Panda, RedJuliett), lié à Integrity Technology Group, entreprise basée à Pékin [4]",
-        "Flax Typhoon, lié à la Chine ; alerte conjointe de sept pays visant Integrity Technology Group [5]",
-        "Cinq failles ajoutées au catalogue KEV, échéance du 11 octobre 2026 pour les agences fédérales [5]"
-      ],
-      "cibles": [
-        "Gouvernements, forces de l'ordre, santé et institutions religieuses en Asie du Sud-Est [1]",
-        "Entreprise électrique américaine, aéroports japonais et polonais, entreprises taïwanaises de gaz et d'électricité [2]",
-        "Deux universités taïwanaises compromises après scan en 2022 et 2023, six autres identifiées via FishHub [3]",
-        "Entreprise d'électricité en Caroline du Sud, organisation non gouvernementale multinationale, aéroports japonais et polonais ; 20 universités taïwanaises visées via FishHub [4]",
-        "Infrastructures critiques, y compris les systèmes OT, où l'acteur cherche à se positionner [5]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "XSS",
-          "definition": "Cross-Site Scripting : code injecté dans une page web vulnérable"
-        },
-        {
-          "sigle": "DCSync",
-          "definition": "Technique qui copie les identifiants depuis un contrôleur de domaine"
-        },
-        {
-          "sigle": "EWS",
-          "definition": "Exchange Web Services : interface d'accès aux emails Exchange"
-        },
-        {
-          "sigle": "PHP",
-          "definition": "Langage de programmation de scripts web"
-        },
-        {
-          "sigle": "DNS",
-          "definition": "Système qui associe un nom de domaine à une adresse"
-        },
-        {
-          "sigle": "BIND",
-          "definition": "Berkeley Internet Name Domain : logiciel de serveur DNS"
-        },
-        {
-          "sigle": "DC",
-          "definition": "Domain Controller : contrôleur de domaine, serveur qui gère les comptes"
-        },
-        {
-          "sigle": "GNU",
-          "definition": "Projet de logiciels libres, éditeur de l'interpréteur Bash"
-        },
-        {
-          "sigle": "ISC",
-          "definition": "Internet Systems Consortium : organisation qui édite BIND"
-        },
-        {
-          "sigle": "JWT",
-          "definition": "JSON Web Token : jeton signé servant à l'authentification"
-        },
-        {
-          "sigle": "ONLYOFFICE",
-          "definition": "Suite bureautique en ligne, produit visé"
-        },
-        {
-          "sigle": "OT",
-          "definition": "Operational Technology : systèmes qui pilotent des équipements industriels"
-        },
-        {
-          "sigle": "CISA",
-          "definition": "Agence américaine de cybersécurité des infrastructures"
-        },
-        {
-          "sigle": "KEV",
-          "definition": "Known Exploited Vulnerabilities : catalogue de failles exploitées tenu par la CISA"
-        },
-        {
-          "sigle": "VPN",
-          "definition": "Virtual Private Network : réseau privé virtuel, liaison chiffrée entre machines"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "FBI Says China-Linked Hackers Ran Portal Giving Third Parties Access to Stolen Emails",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/10/fbi-says-china-linked-hackers-ran.html",
-          "date": "2026-10-08",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhyj_ek8VTEYw5CpVqkAK63I01D84oGBvRsHmwpjeAfat3TCDqzhXqRWXWCGkNZKwH3rF0uyeuowCSGcBT-mLkdw-174FA0gGh8ZIVKOXUbXt9w0eTZZTlMGE-ySkZIIkswfxe0-cEU9ww6E8iIpWI2eDQU_NrsezDxIoE2WNBt8mDtG6nYeke9Ut17_JY/s1700-nu-rw-lo-l85-e365/china-email.jpg"
-        },
-        {
-          "titre": "International coalition seizes tools used by cyber firm behind Flax Typhoon",
-          "site": "The Record",
-          "url": "https://therecord.media/flax-typhoon-china-tools-integrity-tech-international-takedown",
-          "date": "2026-10-08",
-          "image": "https://cms.therecord.media/uploads/china_flag_wesley_tingey_unsplash_a9625e393a.jpg"
-        },
-        {
-          "titre": "FBI disrupts Chinese hacking tools used to breach critical infrastructure",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/fbi-disrupts-chinese-hacking-tools-used-to-breach-critical-infrastructure/",
-          "date": "2026-10-08",
-          "image": "https://www.bleepstatic.com/content/hl-images/2025/01/06/Chinese-hacker.jpg"
-        },
-        {
-          "titre": "FBI Seizes 7 Domains, Disrupts Flax Typhoon Tools Used in Critical Infrastructure Intrusions",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/10/fbi-seizes-7-domains-disrupts-flax.html",
-          "date": "2026-10-09",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh8SUqM44FwmONOU6YH1yTi4I8iGU_UiDk42WA2vB_qjqzCN3xtWE_AVyF2xXmlrP68vAXN3Pe_J6f8h9B6M8vgEmcImGt55z2FRc0638eta0V-P2FvbI6O0h3TWBaOlxw72-0cnMH91J2wNykDTSpQM8cvKYPbQ-YBrnb7e2xxSJuC7B9sU4hoGBXs8KnO/s1700-nu-rw-lo-l85-e365/china-hacker.jpg"
-        },
-        {
-          "titre": "Flax Typhoon Exploits Five Flaws as CISA Sets October 11 Deadline for Federal Agencies",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/10/flax-typhoon-exploits-five-flaws-as.html",
-          "date": "2026-10-09",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj7eHv-Bv5ZZISuomW-aV50jkJ7Aqg-S56iEuV2y8Kl9w7SB4cp-zTDj8WicvMzPcw5tXuq-o5rIG0KPPmKxPZPcR5V47hVwbGvi7aLNE_1wgq_iDkNERTzz5kc9ivagiHEKM9BcsYjJRRB0_HWk_gsi9jzHudV_-4Ax4dUFaV5vpDlUnW2PywmEZHzN8mm/s1700-nu-rw-lo-l85-e365/kevs.jpg"
         }
       ]
     }

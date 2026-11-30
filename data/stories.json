@@ -2,6 +2,110 @@
   "stories": [
     {
       "schema": 3,
+      "id": "2026-11-30-russian-post-logiciel-espion-2021",
+      "title": "Russian Post : un programmeur a infecté la poste russe avec un logiciel malveillant en 2021, le tribunal ordonne des soins psychiatriques",
+      "created": "2026-11-30T15:08:08+00:00",
+      "updated": "2026-11-30T15:08:08+00:00",
+      "version": 1,
+      "resume": "Fin 2021, un programmeur russe a infecté des ordinateurs de Russian Post et volé des informations de comptes d'employés, des hachages de mots de passe et des documents internes [1]. Atteint d'un trouble mental chronique, il est exonéré pénalement et soigné d'office [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1]."
+        },
+        {
+          "etape": "Prise de contrôle",
+          "texte": "Déploiement d'un logiciel malveillant sur les systèmes de la poste → accès à des ordinateurs de l'entreprise [1]."
+        },
+        {
+          "etape": "Espionnage des postes",
+          "texte": "Le logiciel enregistre les frappes, capture l'écran, collecte des informations sur les machines et permet de les contrôler à distance [1]."
+        },
+        {
+          "etape": "Vol de données",
+          "texte": "Vol d'informations de comptes d'employés, de fichiers de hachages de mots de passe et de documents internes [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant (programmeur russe)",
+            "note": ""
+          },
+          {
+            "id": "inc",
+            "type": "inconnu",
+            "zone": "victime",
+            "nom": "Point d'entrée non précisé",
+            "note": ""
+          },
+          {
+            "id": "pc",
+            "type": "postes",
+            "zone": "victime",
+            "nom": "Ordinateurs de Russian Post",
+            "note": "Logiciel malveillant"
+          },
+          {
+            "id": "data",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Comptes et documents internes",
+            "note": "Hachages inclus"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "inc",
+            "etape": 1,
+            "texte": "Vecteur d'entrée non précisé"
+          },
+          {
+            "de": "inc",
+            "vers": "pc",
+            "etape": 2,
+            "texte": "Logiciel malveillant déployé"
+          },
+          {
+            "de": "att",
+            "vers": "pc",
+            "etape": 3,
+            "texte": "Frappes, écrans espionnés, contrôle à distance"
+          },
+          {
+            "de": "data",
+            "vers": "att",
+            "etape": 4,
+            "texte": "Comptes d'employés, hachages et documents volés"
+          }
+        ]
+      },
+      "limites": "La source ne dit pas comment le programmeur est entré dans le réseau ni comment les données ont été sorties ; l'accusé nie les faits et ses avocats accusent d'autres personnes [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Programmeur russe qui nie les faits ; une décision d'août, qui semble concerner la même affaire, le dit sans emploi et sans casier [1]"
+      ],
+      "cibles": [
+        "Russian Post, poste d'État russe ; selon une décision d'août semblant liée, région de l'Amour touchée, peut-être Arkhangelsk [1]"
+      ],
+      "abreviations": [],
+      "sources": [
+        {
+          "titre": "Moscow court orders psychiatric treatment for programmer behind Russian Post hack",
+          "site": "The Record",
+          "url": "https://therecord.media/russia-post-cyberattack-sentencing",
+          "date": "2026-11-30",
+          "image": "https://cms.therecord.media/uploads/Russian_Post_8095ef7036.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
       "id": "2026-11-30-tchequie-portails-publics-coupes",
       "title": "Tchéquie : portails publics et identité numérique eDoklady coupés après une tentative de cyberattaque, sites défigurés en Andorre et au Portugal",
       "created": "2026-11-30T14:20:00+00:00",
@@ -58342,100 +58446,6 @@
           "url": "https://www.securityweek.com/in-other-news-ai-used-in-korean-bank-breaches-poem-guided-botnet-empire-admin-gets-40-years/",
           "date": "2026-10-09",
           "image": "https://www.securityweek.com/wp-content/uploads/2023/10/cybersecurity-news.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-09-gobalance-onion-detournement",
-      "title": "GoBalance : faille permettant de détourner des adresses .onion, dont celles du forum Dread",
-      "created": "2026-10-09T10:08:23+00:00",
-      "updated": "2026-10-09T10:08:23+00:00",
-      "version": 1,
-      "resume": "Une faille de l'outil GoBalance permet de retrouver la clé secrète d'une adresse .onion à partir d'informations publiques et de la détourner [1]. Les deux adresses du forum Dread ont été redirigées vers Conclave [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Analyse d'un descripteur public d'un site .onion utilisant GoBalance → clé privée maîtresse de l'adresse retrouvée [1]."
-        },
-        {
-          "etape": "Détournement de l'adresse",
-          "texte": "Signature de descripteurs valides avec la clé retrouvée → visiteurs redirigés vers une copie du site contrôlée par l'attaquant [1]."
-        },
-        {
-          "etape": "Cas constatés",
-          "texte": "Les deux adresses .onion de Dread redirigées vers Conclave entre le 5 et le 7 octobre → Dread annonce sa migration [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "site",
-            "type": "application",
-            "zone": "victime",
-            "nom": "Site .onion utilisant GoBalance",
-            "note": "Clé maîtresse retrouvée"
-          },
-          {
-            "id": "mir",
-            "type": "serveur",
-            "zone": "internet",
-            "nom": "Copie du site (Conclave)",
-            "note": ""
-          },
-          {
-            "id": "vis",
-            "type": "utilisateur",
-            "zone": "internet",
-            "nom": "Visiteurs du site",
-            "note": ""
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "site",
-            "etape": 1,
-            "texte": "Clé retrouvée depuis un descripteur public"
-          },
-          {
-            "de": "att",
-            "vers": "mir",
-            "etape": 2,
-            "texte": "Descripteurs signés pointant vers la copie"
-          },
-          {
-            "de": "vis",
-            "vers": "mir",
-            "etape": 2,
-            "texte": "Visiteurs redirigés vers la copie"
-          }
-        ]
-      },
-      "limites": "Aucun identifiant CVE ni avis officiel n'existe [1]. L'exploitation n'est pas formellement confirmée ; Paris attribue la fuite de la première adresse à une erreur de l'équipe [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Non identifié ; Conclave est seulement le site vers lequel les adresses ont été redirigées [1]"
-      ],
-      "cibles": [
-        "Dread (forum) : deux adresses .onion détournées ; Omega (marché) a retiré son ancienne adresse et migré [1]"
-      ],
-      "abreviations": [],
-      "sources": [
-        {
-          "titre": "GoBalance Flaw Lets Attackers Hijack .onion Addresses by Recovering Tor-Format Keys",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/10/gobalance-flaw-lets-attackers-hijack.html",
-          "date": "2026-10-09",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjUJ8xcgqF85kQru4JEuCv6OipwHlff6IEp3r1zhFOY9tYpbwEeWYSqzPTILX4uqM97Cc9ZfNfb3HB4lZbecN48fqKgKryAL60KqqZU4HmdfTMsRYaDcFjNL7aE8vk7G0D_-mqY_B2Jk_3kXMsx2ABpgbWixg1GHZ2l7V0MSzqtEWnYZ_ymkOTf0j8yq2c/s1700-nu-rw-lo-l85-e365/onion.jpg"
         }
       ]
     }

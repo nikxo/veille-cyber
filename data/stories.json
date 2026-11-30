@@ -2,6 +2,92 @@
   "stories": [
     {
       "schema": 3,
+      "id": "2026-11-30-bilimclass-kazakhstan-intrusion",
+      "title": "BilimClass : des pirates renomment des matières sur la plateforme éducative kazakhe, l'accès suspendu",
+      "created": "2026-11-30T16:07:04+00:00",
+      "updated": "2026-11-30T16:07:04+00:00",
+      "version": 1,
+      "resume": "La plateforme éducative kazakhe BilimClass, utilisée par 2,5 millions d'élèves, a subi une intrusion dans un service interne : des noms de matières ont été modifiés et l'accès a été suspendu [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1]."
+        },
+        {
+          "etape": "Compromission d'un service",
+          "texte": "Accès à un service interne de traduction de texte de la plateforme [1]."
+        },
+        {
+          "etape": "Défiguration",
+          "texte": "Noms de plusieurs matières scolaires remplacés par des messages, dont « hacked by Goy'Sepiol » [1]."
+        },
+        {
+          "etape": "Impact",
+          "texte": "Intrusion détectée dimanche matin → accès à la plateforme suspendu, service rétabli le jour même [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": ""
+          },
+          {
+            "id": "svc",
+            "type": "serveur",
+            "zone": "victime",
+            "nom": "Service interne de traduction",
+            "note": ""
+          },
+          {
+            "id": "app",
+            "type": "application",
+            "zone": "victime",
+            "nom": "Plateforme BilimClass",
+            "note": "Matières renommées"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "svc",
+            "etape": 2,
+            "texte": "Accès au service interne"
+          },
+          {
+            "de": "svc",
+            "vers": "app",
+            "etape": 3,
+            "texte": "Noms de matières modifiés"
+          }
+        ]
+      },
+      "limites": "Les sources ne précisent pas comment les pirates ont accédé au service interne, ni si la panne survenue deux jours plus tôt est liée à cette intrusion [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Attaque non attribuée publiquement par l'entreprise, qui n'a pas reconnu l'alias Goy'Sepiol [1]",
+        "Selon l'entreprise, des suspects identifiés par les autorités et une enquête pénale ouverte par le ministère de l'Intérieur [1]"
+      ],
+      "cibles": [
+        "BilimClass, plateforme éducative du Kazakhstan : 2,5 millions d'élèves et 350 000 éducateurs dans 13 régions [1]"
+      ],
+      "abreviations": [],
+      "sources": [
+        {
+          "titre": "Kazakh education platform has 2nd cyberattack, this time aimed at students",
+          "site": "The Record",
+          "url": "https://therecord.media/kazakhstan-bilimclass-second-breach",
+          "date": "2026-11-30",
+          "image": "https://cms.therecord.media/uploads/student_laptop_christin_hume_unsplash_e4fc5a90c5.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
       "id": "2026-11-30-russian-post-logiciel-espion-2021",
       "title": "Russian Post : un programmeur a infecté la poste russe avec un logiciel malveillant en 2021, le tribunal ordonne des soins psychiatriques",
       "created": "2026-11-30T15:08:08+00:00",
@@ -58329,114 +58415,6 @@
         {
           "sigle": "IP",
           "definition": "Internet Protocol : adresse qui identifie une machine sur un réseau"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "In Other News: AI Used in Korean Bank Breaches, Poem-Guided Botnet, Empire Admin Gets 40 Years",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/in-other-news-ai-used-in-korean-bank-breaches-poem-guided-botnet-empire-admin-gets-40-years/",
-          "date": "2026-10-09",
-          "image": "https://www.securityweek.com/wp-content/uploads/2023/10/cybersecurity-news.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-09-tensorlake-npm-ver",
-      "title": "Paquet npm tensorlake compromis : un ver vole des identifiants à l'installation",
-      "created": "2026-10-09T12:30:00+00:00",
-      "updated": "2026-10-09T12:30:00+00:00",
-      "version": 1,
-      "resume": "La version 0.5.144 du paquet npm tensorlake a été compromise pour exécuter à l'installation un ver voleur d'identifiants [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Compromission du paquet npm tensorlake, version 0.5.144 ; le mode de compromission n'est pas détaillé [1]."
-        },
-        {
-          "etape": "Vol d'identifiants",
-          "texte": "Exécution du ver à l'installation → vol d'identifiants npm, GitHub, AWS, Kubernetes et Vault, et de configurations d'outils de codage IA [1]."
-        },
-        {
-          "etape": "Propagation",
-          "texte": "Le ver republie du code via d'autres paquets de la victime → extension de la compromission [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "npm",
-            "type": "application",
-            "zone": "internet",
-            "nom": "Paquet npm tensorlake",
-            "note": "Version 0.5.144"
-          },
-          {
-            "id": "pc",
-            "type": "postes",
-            "zone": "victime",
-            "nom": "Machines des utilisateurs",
-            "note": "Identifiants volés"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "npm",
-            "etape": 1,
-            "texte": "Compromission du paquet"
-          },
-          {
-            "de": "npm",
-            "vers": "pc",
-            "etape": 2,
-            "texte": "Ver exécuté à l'installation"
-          },
-          {
-            "de": "pc",
-            "vers": "npm",
-            "etape": 3,
-            "texte": "Republication via d'autres paquets"
-          }
-        ]
-      },
-      "limites": "La source ne précise ni l'acteur, ni le nombre d'utilisateurs touchés, ni la façon dont le paquet a été compromis [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Non nommé par la source ; ver décrit comme de type Shai-Hulud [1]"
-      ],
-      "cibles": [
-        "Utilisateurs ayant installé la version 0.5.144 ; nombre non précisé [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "npm",
-          "definition": "Gestionnaire de paquets de l'écosystème JavaScript"
-        },
-        {
-          "sigle": "Kubernetes",
-          "definition": "Plateforme d'orchestration de conteneurs"
-        },
-        {
-          "sigle": "Vault",
-          "definition": "Outil de gestion de secrets"
-        },
-        {
-          "sigle": "AWS",
-          "definition": "Amazon Web Services : services de cloud d'Amazon"
-        },
-        {
-          "sigle": "IA",
-          "definition": "Intelligence artificielle : programmes capables de tâches dites intelligentes"
         }
       ],
       "sources": [

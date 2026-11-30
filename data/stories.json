@@ -2,6 +2,270 @@
   "stories": [
     {
       "schema": 3,
+      "id": "2026-11-30-tchequie-portails-publics-coupes",
+      "title": "Tchéquie : portails publics et identité numérique eDoklady coupés après une tentative de cyberattaque, sites défigurés en Andorre et au Portugal",
+      "created": "2026-11-30T14:20:00+00:00",
+      "updated": "2026-11-30T14:20:00+00:00",
+      "version": 1,
+      "resume": "La Tchéquie a mis hors ligne trois services numériques publics, dont l'application d'identité eDoklady, après une tentative d'attaque contre le portail citoyen, sans fuite de données constatée ; des sites publics andorrans et portugais ont aussi été défigurés [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1]."
+        },
+        {
+          "etape": "Défiguration en Tchéquie",
+          "texte": "Tentative d'attaque détectée samedi matin contre le portail citoyen, dont l'en-tête de page aurait été modifié [1]."
+        },
+        {
+          "etape": "Défiguration en Andorre",
+          "texte": "Site de la police nationale andorrane : contenu remplacé par une image et le même message, présenté comme venant de Gothic Panda [1]."
+        },
+        {
+          "etape": "Coupure des services",
+          "texte": "Portail citoyen, portail de l'administration publique et application eDoklady mis hors ligne par précaution, toujours coupés lundi matin [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": ""
+          },
+          {
+            "id": "cz",
+            "type": "application",
+            "zone": "victime",
+            "nom": "Portail citoyen tchèque",
+            "note": "En-tête modifié selon rapports"
+          },
+          {
+            "id": "svc",
+            "type": "application",
+            "zone": "victime",
+            "nom": "Portails publics et eDoklady",
+            "note": "Mis hors ligne"
+          },
+          {
+            "id": "ad",
+            "type": "application",
+            "zone": "victime",
+            "nom": "Site de la police andorrane",
+            "note": "Défiguré"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "cz",
+            "etape": 2,
+            "texte": "Tentative d'attaque, en-tête qui aurait été modifié"
+          },
+          {
+            "de": "att",
+            "vers": "ad",
+            "etape": 3,
+            "texte": "Contenu remplacé par une image"
+          },
+          {
+            "de": "cz",
+            "vers": "svc",
+            "etape": 4,
+            "texte": "Services coupés par précaution"
+          }
+        ]
+      },
+      "limites": "La source ne dit pas comment les attaquants sont entrés et ne relie pas avec certitude les incidents tchèque, andorran et portugais à un même auteur [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Message « Hacked by Gothic Panda enterprises », nom associé au groupe APT3 ; aucune attribution officielle ni preuve confirmée de ce lien [1]"
+      ],
+      "cibles": [
+        "Tchéquie : portail citoyen, portail de l'administration publique, application d'identité numérique eDoklady [1]",
+        "Andorre : site de la police nationale, sites gouvernementaux mis hors ligne, journal Diari d'Andorra défiguré [1]",
+        "Portugal : sites de la municipalité de Porto et du Parquet défigurés plus tôt en novembre [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "APT",
+          "definition": "Advanced Persistent Threat : groupe d'attaquants persistant, souvent lié à un État"
+        },
+        {
+          "sigle": "APT3",
+          "definition": "Groupe d'attaquants lié selon la source au ministère chinois de la Sécurité d'État"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Czechia suspends government portals, digital ID service after cyberattack",
+          "site": "The Record",
+          "url": "https://therecord.media/czechia-cyberattack-europe-hackers",
+          "date": "2026-11-30",
+          "image": "https://cms.therecord.media/uploads/Czechia_EU_f762bb1279.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-11-30-jera-acces-non-autorise",
+      "title": "JERA : le premier producteur d'électricité du Japon signale un accès non autorisé à ses systèmes",
+      "created": "2026-11-30T14:20:00+00:00",
+      "updated": "2026-11-30T14:20:00+00:00",
+      "version": 1,
+      "resume": "JERA, premier producteur d'électricité du Japon, a annoncé qu'un tiers non autorisé a accédé à ses systèmes et consulté 428 éléments ; elle n'a pas confirmé d'accès à des informations menaçant l'approvisionnement électrique [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1]."
+        },
+        {
+          "etape": "Accès aux données",
+          "texte": "Accès non autorisé aux systèmes → 428 éléments consultés, pouvant inclure des adresses email et des informations sur des partenaires commerciaux [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": ""
+          },
+          {
+            "id": "sys",
+            "type": "inconnu",
+            "zone": "victime",
+            "nom": "Systèmes de JERA",
+            "note": ""
+          },
+          {
+            "id": "data",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "428 éléments consultés",
+            "note": "Emails, partenaires possibles"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "sys",
+            "etape": 2,
+            "texte": "Accès non autorisé"
+          },
+          {
+            "de": "sys",
+            "vers": "data",
+            "etape": 2,
+            "texte": "Consultation de 428 éléments"
+          }
+        ]
+      },
+      "limites": "La source ne précise ni le vecteur d'accès, ni l'auteur, ni la nature exacte des 428 éléments ; aucune revendication ni demande de rançon n'est mentionnée [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [],
+      "cibles": [
+        "JERA, producteur d'électricité basé à Tokyo [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "JERA",
+          "definition": "Nom de l'entreprise, premier producteur d'électricité du Japon"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Japan’s JERA power company says it was hacked",
+          "site": "The Record",
+          "url": "https://therecord.media/japan-jera-cyberattack-energy",
+          "date": "2026-11-30",
+          "image": "https://cms.therecord.media/uploads/JERA_thermal_plant_8135922d11.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-11-30-pacific-blue-cross-cyberattaque",
+      "title": "Pacific Blue Cross : l'assureur santé canadien enquête sur une cyberattaque qui a mis son site hors ligne",
+      "created": "2026-11-30T14:20:00+00:00",
+      "updated": "2026-11-30T14:20:00+00:00",
+      "version": 1,
+      "resume": "L'assureur santé canadien Pacific Blue Cross enquête sur un incident de cybersécurité qui a touché certains de ses systèmes ; son site web est hors ligne et les demandes de remboursement sont en attente [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1]."
+        },
+        {
+          "etape": "Atteinte aux systèmes",
+          "texte": "Certains systèmes touchés ; site web hors ligne, demandes de remboursement et demandes administratives en attente jusqu'au rétablissement des services [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": ""
+          },
+          {
+            "id": "sys",
+            "type": "inconnu",
+            "zone": "victime",
+            "nom": "Systèmes de Pacific Blue Cross",
+            "note": "Certains touchés"
+          },
+          {
+            "id": "web",
+            "type": "application",
+            "zone": "victime",
+            "nom": "Site web de l'assureur",
+            "note": "Hors ligne"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "sys",
+            "etape": 2,
+            "texte": "Incident touchant certains systèmes"
+          },
+          {
+            "de": "att",
+            "vers": "web",
+            "etape": 2,
+            "texte": "Site web hors ligne"
+          }
+        ]
+      },
+      "limites": "La source ne précise ni le vecteur d'accès, ni l'auteur, ni la date de début, ni les données éventuellement touchées [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [],
+      "cibles": [
+        "Pacific Blue Cross, assureur santé, dentaire et voyage à but non lucratif de Colombie-Britannique, environ 1,7 million de personnes couvertes [1]"
+      ],
+      "abreviations": [],
+      "sources": [
+        {
+          "titre": "Insurance provider Pacific Blue Cross investigates cyberattack",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/insurance-provider-pacific-blue-cross-investigates-cyberattack/",
+          "date": "2026-11-30",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/11/30/Pacific-Blue-Cross.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
       "id": "2026-11-30-react2keys-react2shell-vol-identifiants",
       "title": "React2Keys : la faille React2Shell de Next.js exploitée pour voler plus de 50 000 clés et identifiants",
       "created": "2026-11-30T13:30:00+00:00",
@@ -58172,327 +58436,6 @@
           "url": "https://thehackernews.com/2026/10/gobalance-flaw-lets-attackers-hijack.html",
           "date": "2026-10-09",
           "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjUJ8xcgqF85kQru4JEuCv6OipwHlff6IEp3r1zhFOY9tYpbwEeWYSqzPTILX4uqM97Cc9ZfNfb3HB4lZbecN48fqKgKryAL60KqqZU4HmdfTMsRYaDcFjNL7aE8vk7G0D_-mqY_B2Jk_3kXMsx2ABpgbWixg1GHZ2l7V0MSzqtEWnYZ_ymkOTf0j8yq2c/s1700-nu-rw-lo-l85-e365/onion.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-09-uac-0099-matchboil",
-      "title": "UAC-0099 : évolution du téléchargeur MATCHBOIL contre des entreprises ukrainiennes",
-      "created": "2026-10-09T05:07:51+00:00",
-      "updated": "2026-10-09T05:07:51+00:00",
-      "version": 1,
-      "resume": "ESET décrit l'évolution, d'avril 2024 à avril 2026, du téléchargeur MATCHBOIL du groupe UAC-0099, observé chez des entreprises ukrainiennes de transport, d'industrie et d'énergie [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Courriel de hameçonnage ciblé avec lien → archive contenant un script VBScript que la victime exécute elle-même [1]."
-        },
-        {
-          "etape": "Installation du téléchargeur",
-          "texte": "Le script télécharge et lance MATCHBOIL, et assure sa persistance → téléchargeur actif sur le poste [1]."
-        },
-        {
-          "etape": "Récupération de la charge",
-          "texte": "MATCHBOIL collecte des informations sur la machine, puis fait trois requêtes au serveur de commande → charge utile installée, le plus souvent MATCHWOK [1]."
-        },
-        {
-          "etape": "Persistance",
-          "texte": "Tâche planifiée ou valeur de la clé Run du registre → charge utile relancée [1]."
-        },
-        {
-          "etape": "Évasion des analyses",
-          "texte": "Contrôles anti-sandbox, détection de débogueur, temporisation et interface leurre → exécution plus difficile à analyser [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant (UAC-0099)",
-            "note": ""
-          },
-          {
-            "id": "mail",
-            "type": "messagerie",
-            "zone": "victime",
-            "nom": "Messagerie de la victime",
-            "note": "Lien malveillant"
-          },
-          {
-            "id": "pc",
-            "type": "poste",
-            "zone": "victime",
-            "nom": "Poste de la victime",
-            "note": "MATCHBOIL"
-          },
-          {
-            "id": "c2",
-            "type": "serveur",
-            "zone": "internet",
-            "nom": "Serveur de commande",
-            "note": "Charge utile"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "mail",
-            "etape": 1,
-            "texte": "Courriel de hameçonnage ciblé avec lien"
-          },
-          {
-            "de": "mail",
-            "vers": "pc",
-            "etape": 2,
-            "texte": "Archive avec script VBScript exécuté par la victime"
-          },
-          {
-            "de": "pc",
-            "vers": "c2",
-            "etape": 3,
-            "texte": "Trois requêtes pour obtenir la charge utile"
-          },
-          {
-            "de": "c2",
-            "vers": "pc",
-            "etape": 4,
-            "texte": "Charge utile installée, persistante"
-          }
-        ]
-      },
-      "limites": "Le nombre total de victimes n'est pas mentionné [1].",
-      "cves": [],
-      "mitre": [
-        "T1047 Windows Management Instrumentation : Cité par ESET [1].",
-        "T1053.005 Scheduled Task : Tâche planifiée citée par ESET [1].",
-        "T1547.001 Registry Run Keys / Startup Folder : Clé Run du registre citée par ESET [1].",
-        "T1497.001 Virtualization/Sandbox Evasion: System Checks : Contrôles anti-sandbox cités par ESET [1].",
-        "T1622 Debugger Evasion : Détection de débogueur citée par ESET [1].",
-        "T1678 Delay Execution : Temporisation de la communication citée par ESET [1]."
-      ],
-      "acteurs": [
-        "UAC-0099, groupe de cyberespionnage actif depuis au moins 2022, relié avec confiance moyenne aux intérêts russes [1]"
-      ],
-      "cibles": [
-        "Entreprises ukrainiennes de transport, d'industrie et d'énergie [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "VBScript",
-          "definition": "Langage de script Windows, ici livré dans une archive"
-        },
-        {
-          "sigle": "WMI",
-          "definition": "Interface Windows qui permet d'interroger les informations de la machine"
-        },
-        {
-          "sigle": "MATCHBOIL",
-          "definition": "Téléchargeur en C# qui installe la charge utile"
-        },
-        {
-          "sigle": "MATCHWOK",
-          "definition": "Porte dérobée installée le plus souvent par MATCHBOIL"
-        },
-        {
-          "sigle": "UAC-0099",
-          "definition": "Nom donné par CERT-UA à un groupe de cyberespionnage"
-        },
-        {
-          "sigle": "CERT-UA",
-          "definition": "Équipe ukrainienne de réponse aux incidents informatiques"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "MATCHBOIL: New tricks, same old evil intentions",
-          "site": "WeLiveSecurity (ESET)",
-          "url": "https://www.welivesecurity.com/en/eset-research/matchboil-new-tricks-same-old-evil-intentions/",
-          "date": "2026-10-08",
-          "image": "https://web-assets.esetstatic.com/wls/2026/10-26/matchboil/matchboil-eset-research.png"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-08-idc-frontier-idcf-cloud-rancongiciel",
-      "title": "IDC Frontier : attaque par rançongiciel sur le service IDCF Cloud au Japon",
-      "created": "2026-10-08T21:30:00+00:00",
-      "updated": "2026-10-08T21:30:00+00:00",
-      "version": 1,
-      "resume": "IDC Frontier, fournisseur japonais d'infrastructures cloud, indique que son service IDCF Cloud a été visé par un rançongiciel, provoquant une panne dans un groupe de centres de données de l'est du pays [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Non précisé par les sources [1]."
-        },
-        {
-          "etape": "Chiffrement",
-          "texte": "Attaque par rançongiciel contre IDCF Cloud → panne dans un groupe de centres de données servant l'est du Japon [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "idcf",
-            "type": "cloud",
-            "zone": "victime",
-            "nom": "IDCF Cloud",
-            "note": "Centres de données est"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "idcf",
-            "etape": 2,
-            "texte": "Attaque par rançongiciel, panne du service"
-          }
-        ]
-      },
-      "limites": "Le résumé disponible ne précise ni le vecteur d'accès, ni le groupe responsable, ni les étapes de l'attaque [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Non précisé [1]"
-      ],
-      "cibles": [
-        "IDC Frontier, service IDCF Cloud, centres de données de l'est du Japon [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "IDC",
-          "definition": "Début du nom de l'entreprise IDC Frontier"
-        },
-        {
-          "sigle": "IDCF",
-          "definition": "Nom abrégé du service cloud d'IDC Frontier"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "Ransomware attack disrupts Japan's IDCF Cloud used by govt clients",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/ransomware-attack-disrupts-japans-idcf-cloud-used-by-govt-clients/",
-          "date": "2026-10-08",
-          "image": "https://www.bleepstatic.com/content/hl-images/2026/08/10/cloud.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-08-vulcanrat207-whatsapp",
-      "title": "VulcanRAT207 diffusé par un leurre financier reçu via WhatsApp",
-      "created": "2026-10-08T19:09:11+00:00",
-      "updated": "2026-10-08T19:09:11+00:00",
-      "version": 1,
-      "resume": "Un leurre financier nommé Statement.exe, reçu via WhatsApp d'après l'article, livre le RAT VulcanRAT207 dans une intrusion Windows en plusieurs étapes [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Leurre financier « Statement.exe » reçu via WhatsApp, selon l'article [1]."
-        },
-        {
-          "etape": "Prise de contrôle",
-          "texte": "Le chargeur tente une élévation de privilèges et injecte un téléchargeur dans le processus du planificateur de tâches → récupération d'un lot de déploiement [1]."
-        },
-        {
-          "etape": "Neutralisation des défenses",
-          "texte": "Pilote signé GoFly64.sys chargé (BYOVD) → arrêt de processus de sécurité de Baidu [1]."
-        },
-        {
-          "etape": "Persistance",
-          "texte": "Création d'une tâche de side-loading de DLL Vulkan, puis lancement du RAT WebSocket [1]."
-        },
-        {
-          "etape": "Contrôle à distance",
-          "texte": "Le RAT collecte des métadonnées système, ouvre un shell interactif, énumère les comptes locaux, remplace le texte du presse-papiers et peut s'auto-supprimer [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "wa",
-            "type": "messagerie",
-            "zone": "internet",
-            "nom": "WhatsApp",
-            "note": "Leurre Statement.exe"
-          },
-          {
-            "id": "poste",
-            "type": "poste",
-            "zone": "victime",
-            "nom": "Poste Windows de la victime",
-            "note": "RAT WebSocket"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "wa",
-            "etape": 1,
-            "texte": "Envoi du leurre financier"
-          },
-          {
-            "de": "wa",
-            "vers": "poste",
-            "etape": 1,
-            "texte": "Statement.exe reçu par la victime"
-          },
-          {
-            "de": "att",
-            "vers": "poste",
-            "etape": 5,
-            "texte": "Contrôle par le RAT WebSocket"
-          }
-        ]
-      },
-      "limites": "Les sources ne nomment ni l'acteur, ni les victimes, et ne donnent pas de dates [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [],
-      "cibles": [],
-      "abreviations": [
-        {
-          "sigle": "RAT",
-          "definition": "Remote Access Trojan : logiciel de prise de contrôle à distance"
-        },
-        {
-          "sigle": "BYOVD",
-          "definition": "Bring Your Own Vulnerable Driver : charger un pilote vulnérable pour couper les défenses"
-        },
-        {
-          "sigle": "DLL",
-          "definition": "Bibliothèque de code Windows chargée par un programme"
-        },
-        {
-          "sigle": "WebSocket",
-          "definition": "Protocole de communication continue entre un client et un serveur"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "ThreatsDay: Ransomware Affiliate Betrayal, WhatsApp RAT, Exposed Hacker Tools and 12 More Stories",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/10/threatsday-ransomware-affiliate.html",
-          "date": "2026-10-08",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgR_DE5ORKWCpLgZgXBuH-MFmuqfxFNnkGQxremc0ffY4dopMHnx-2HvgZTMh48BvVr8k22lGaM__jTS83DuXnLpF4NC9u4bsQF-8_K34gZU0kJS_-10pUSL7WNxecJG0pCiHyNFiqxXEqWP7NqUK2-uvwzo8-ETqwZkPWdNOjhNn5S1Y0uFQX2HGBE5_5J/s1700-nu-rw-lo-l85-e365/t-day.jpg"
         }
       ]
     }

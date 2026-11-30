@@ -2,6 +2,175 @@
   "stories": [
     {
       "schema": 3,
+      "id": "2026-11-30-react2keys-react2shell-vol-identifiants",
+      "title": "React2Keys : la faille React2Shell de Next.js exploitée pour voler plus de 50 000 clés et identifiants",
+      "created": "2026-11-30T13:30:00+00:00",
+      "updated": "2026-11-30T13:30:00+00:00",
+      "version": 1,
+      "resume": "Une campagne automatisée baptisée React2Keys a volé plus de 50 000 identifiants sur 19 000 machines de 400 organisations [1]. Elle exploite la faille React2Shell de Next.js pour dérober des clés d'IA, de cloud, de bases de données et de cryptomonnaies [2].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Sites Next.js repérés via les journaux publics de certificats, puis requête piégée exploitant React2Shell → code de l'attaquant exécuté dans le processus Node.js [2]."
+        },
+        {
+          "etape": "Vol de secrets locaux",
+          "texte": "Lecture des variables d'environnement, des fichiers .env, des fichiers d'identifiants cloud, des clés SSH et du jeton Kubernetes → clés et identifiants utilisables [2]."
+        },
+        {
+          "etape": "Rebond cloud et bases",
+          "texte": "Jeton Kubernetes échangé contre des identifiants AWS temporaires, jetons Azure volés au service de métadonnées, connexions directes aux bases de données → identifiants SMTP récupérés [2]."
+        },
+        {
+          "etape": "Vol de données",
+          "texte": "Exfiltration de dépôts git complets avec leur historique et vidage d'un gestionnaire de secrets tiers [2]."
+        },
+        {
+          "etape": "Persistance",
+          "texte": "Clé SSH de l'attaquant ajoutée au fichier authorized_keys → accès conservé même après correction de la faille [2]."
+        },
+        {
+          "etape": "Tri des secrets",
+          "texte": "Clés testées auprès d'une dizaine de fournisseurs d'IA, jetons Claude Code réutilisés aux frais des victimes, secrets notés selon leur valeur estimée [2]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": "Campagne automatisée"
+          },
+          {
+            "id": "app",
+            "type": "application",
+            "zone": "victime",
+            "nom": "Serveur Next.js vulnérable",
+            "note": "Clé SSH ajoutée"
+          },
+          {
+            "id": "cloud",
+            "type": "cloud",
+            "zone": "victime",
+            "nom": "Comptes AWS, Azure, Google Cloud",
+            "note": ""
+          },
+          {
+            "id": "db",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Bases de données",
+            "note": ""
+          },
+          {
+            "id": "git",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Dépôts git et coffre",
+            "note": "Exfiltrés"
+          },
+          {
+            "id": "ia",
+            "type": "cloud",
+            "zone": "internet",
+            "nom": "Fournisseurs d'IA",
+            "note": "Clés testées"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "app",
+            "etape": 1,
+            "texte": "Requête piégée React2Shell"
+          },
+          {
+            "de": "app",
+            "vers": "cloud",
+            "etape": 3,
+            "texte": "Identifiants volés réutilisés"
+          },
+          {
+            "de": "app",
+            "vers": "db",
+            "etape": 3,
+            "texte": "Connexion directe aux bases"
+          },
+          {
+            "de": "att",
+            "vers": "git",
+            "etape": 4,
+            "texte": "Dépôts et secrets exfiltrés"
+          },
+          {
+            "de": "att",
+            "vers": "app",
+            "etape": 5,
+            "texte": "Clé SSH ajoutée pour garder l'accès"
+          },
+          {
+            "de": "att",
+            "vers": "ia",
+            "etape": 6,
+            "texte": "Clés volées testées en direct"
+          }
+        ]
+      },
+      "limites": "La source consultée ne nomme pas l'acteur et ne confirme pas que sa liste de 74 cibles de déplacement par SSH ait été utilisée [2].",
+      "cves": [
+        {
+          "id": "CVE-2025-55182",
+          "explication": "Server Actions de Next.js : exécution de code à distance sans authentification, gravité critique [2]."
+        }
+      ],
+      "mitre": [
+        "T1098.004 : SSH Authorized Keys, ajout de la clé SSH de l'attaquant pour garder l'accès [2]."
+      ],
+      "acteurs": [
+        "Acteur non nommé ; le nom React2Keys a été donné à la campagne par CloudSEK [2]"
+      ],
+      "cibles": [
+        "Plus de 400 organisations [2]",
+        "Victimes dans des dizaines de pays, sans ciblage par secteur ou région [2]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "IA",
+          "definition": "Intelligence artificielle"
+        },
+        {
+          "sigle": "SSH",
+          "definition": "Secure Shell : protocole de connexion à distance chiffrée à un serveur"
+        },
+        {
+          "sigle": "AWS",
+          "definition": "Amazon Web Services : plateforme de services cloud d'Amazon"
+        },
+        {
+          "sigle": "SMTP",
+          "definition": "Simple Mail Transfer Protocol : protocole d'envoi des courriels"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "AI-powered React2Keys campaign steals secrets from 400 organizations",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/ai-powered-react2keys-campaign-steals-secrets-from-400-organizations/",
+          "date": "2026-11-30",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/11/30/keys.jpg"
+        },
+        {
+          "titre": "React2Keys: AI-Powered React2Shell Campaign Steals 50,000+ AI, Cloud, Database, Payment, Registrar, and Crypto Keys from 19K+ Victims",
+          "site": "CloudSEK",
+          "url": "https://www.cloudsek.com/blog/react2keys-react2shell-ai-powered-credential-theft",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "schema": 3,
       "id": "2026-11-30-threatbook-cyberstrikeai-intrusion-cloud",
       "title": "CyberStrikeAI : ThreatBook retire l'outil après son détournement, dont une intrusion dans sept clusters Amazon EKS",
       "created": "2026-11-30T12:20:00+00:00",
@@ -58315,104 +58484,6 @@
         {
           "sigle": "WebSocket",
           "definition": "Protocole de communication continue entre un client et un serveur"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "ThreatsDay: Ransomware Affiliate Betrayal, WhatsApp RAT, Exposed Hacker Tools and 12 More Stories",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/10/threatsday-ransomware-affiliate.html",
-          "date": "2026-10-08",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgR_DE5ORKWCpLgZgXBuH-MFmuqfxFNnkGQxremc0ffY4dopMHnx-2HvgZTMh48BvVr8k22lGaM__jTS83DuXnLpF4NC9u4bsQF-8_K34gZU0kJS_-10pUSL7WNxecJG0pCiHyNFiqxXEqWP7NqUK2-uvwzo8-ETqwZkPWdNOjhNn5S1Y0uFQX2HGBE5_5J/s1700-nu-rw-lo-l85-e365/t-day.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-08-viva-aerobus-serveur-expose",
-      "title": "Serveur d'outils d'attaque exposé lié à une intrusion chez Viva Aerobus",
-      "created": "2026-10-08T19:09:11+00:00",
-      "updated": "2026-10-08T19:09:11+00:00",
-      "version": 1,
-      "resume": "Un serveur de préparation resté ouvert exposait 17 outils d'après intrusion liés à un environnement de la compagnie aérienne mexicaine Viva Aerobus ; l'acteur avait accédé à un serveur Microsoft SQL [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Non précisé par les sources [1]. L'acteur a accédé à un serveur Microsoft SQL [1]."
-        },
-        {
-          "etape": "Exécution de commandes",
-          "texte": "Utilisation de xp_cmdshell → exécution de commandes et mise à disposition de charges supplémentaires [1]."
-        },
-        {
-          "etape": "Vol d'identifiants",
-          "texte": "Scripts de vidage d'identifiants, sortie Mimikatz et utilitaires de test d'identifiants SQL présents parmi les outils exposés [1]."
-        },
-        {
-          "etape": "Vol de données",
-          "texte": "Fichiers découpés, encodés en Base64 et renvoyés par morceaux dans les résultats de requêtes MSSQL [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "sql",
-            "type": "serveur",
-            "zone": "victime",
-            "nom": "Serveur Microsoft SQL",
-            "note": ""
-          },
-          {
-            "id": "stg",
-            "type": "serveur",
-            "zone": "internet",
-            "nom": "Serveur de préparation ouvert",
-            "note": "17 outils exposés"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "sql",
-            "etape": 1,
-            "texte": "Accès au serveur Microsoft SQL"
-          },
-          {
-            "de": "stg",
-            "vers": "sql",
-            "etape": 2,
-            "texte": "Charges supplémentaires servies"
-          },
-          {
-            "de": "sql",
-            "vers": "att",
-            "etape": 4,
-            "texte": "Fichiers renvoyés par morceaux"
-          }
-        ]
-      },
-      "limites": "Les sources ne nomment pas l'acteur et ne disent pas comment il a obtenu l'accès au serveur Microsoft SQL [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [],
-      "cibles": [
-        "Environnement lié à la compagnie aérienne mexicaine Viva Aerobus [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "SQL",
-          "definition": "Structured Query Language : langage d'interrogation de bases de données"
-        },
-        {
-          "sigle": "MSSQL",
-          "definition": "Microsoft SQL Server : serveur de bases de données de Microsoft"
         }
       ],
       "sources": [

@@ -1150,19 +1150,23 @@
     {
       "schema": 3,
       "id": "2026-11-27-boston-scientific-vishing-cloud",
-      "title": "Boston Scientific : un hameçonnage vocal ouvre l'accès au cloud et expose les données médicales de 117 789 personnes",
+      "title": "Boston Scientific : un hameçonnage vocal ouvre l'accès à des applications cloud et des données médicales sont téléchargées",
       "created": "2026-11-27T19:07:21+00:00",
-      "updated": "2026-11-27T19:07:21+00:00",
-      "version": 1,
-      "resume": "Le fabricant de dispositifs médicaux Boston Scientific a subi une intrusion dans son infrastructure cloud qui a exposé des données personnelles et médicales de 117 789 personnes [1].",
+      "updated": "2026-11-30T10:20:00+00:00",
+      "version": 2,
+      "resume": "Boston Scientific, fabricant de dispositifs médicaux, a subi une intrusion dans des applications cloud ; les données personnelles et médicales de 117 789 personnes [1] ou de plus de 177 000 personnes [2] sont concernées.",
       "chaine": [
         {
           "etape": "Accès initial",
-          "texte": "Hameçonnage vocal (vishing), une manipulation par téléphone → accès à l'infrastructure cloud de l'entreprise [1]."
+          "texte": "Hameçonnage vocal (vishing), une manipulation par téléphone → accès à l'infrastructure cloud de l'entreprise [1, 2]."
         },
         {
-          "etape": "Exposition des données",
-          "texte": "Exposition d'applications et de données hébergées dans le cloud : noms, numéros de sécurité sociale, informations médicales et d'assurance santé [1]."
+          "etape": "Vol de données",
+          "texte": "Entre le 7 et le 12 mai, téléchargement de données depuis des applications métier hébergées dans le cloud → noms, numéros de sécurité sociale, informations médicales et d'assurance [2]."
+        },
+        {
+          "etape": "Détection",
+          "texte": "Incident découvert le 12 mai ; l'entreprise dit ne constater aucune perturbation de ses opérations ni de ses produits [2]."
         }
       ],
       "parcours": {
@@ -1185,7 +1189,7 @@
             "id": "cloud",
             "type": "cloud",
             "zone": "victime",
-            "nom": "Infrastructure cloud",
+            "nom": "Applications métier dans le cloud",
             "note": ""
           },
           {
@@ -1193,7 +1197,7 @@
             "type": "donnees",
             "zone": "victime",
             "nom": "Données personnelles et médicales",
-            "note": "117 789 personnes"
+            "note": "Téléchargées"
           }
         ],
         "liens": [
@@ -1213,19 +1217,19 @@
             "de": "cloud",
             "vers": "data",
             "etape": 2,
-            "texte": "Données hébergées dans le cloud exposées"
+            "texte": "Données téléchargées entre le 7 et le 12 mai"
           }
         ]
       },
-      "limites": "La source ne précise ni l'identité de l'attaquant, ni qui a été appelé, ni si les données ont été dérobées [1].",
+      "limites": "Les sources ne précisent ni l'identité de l'attaquant ni qui a été appelé [1, 2]. Elles divergent sur le nombre de personnes touchées [1, 2].",
       "cves": [],
       "mitre": [],
       "acteurs": [
         "Non identifié, la source parle seulement d'un pirate [1]"
       ],
       "cibles": [
-        "Boston Scientific, fabricant de dispositifs médicaux [1]",
-        "117 789 personnes dans plusieurs États américains, selon le procureur général du Texas [1]"
+        "Boston Scientific, fabricant de dispositifs médicaux [1, 2]",
+        "117 789 personnes selon le procureur général du Texas [1], plus de 177 000 selon SecurityWeek, dont 12 269 au Texas [2]"
       ],
       "abreviations": [],
       "sources": [
@@ -1234,6 +1238,13 @@
           "site": "BleepingComputer",
           "url": "https://www.bleepingcomputer.com/news/security/new-boston-scientific-data-breach-exposes-personal-medical-info/",
           "date": "2026-11-27"
+        },
+        {
+          "titre": "Boston Scientific Data Breach Exposes 177,000 People",
+          "site": "SecurityWeek",
+          "url": "https://www.securityweek.com/boston-scientific-data-breach-exposes-177000-people/",
+          "date": "2026-11-30",
+          "image": "https://www.securityweek.com/wp-content/uploads/2023/01/Cybersecurity_News-SecurityWeek.jpg"
         }
       ]
     },

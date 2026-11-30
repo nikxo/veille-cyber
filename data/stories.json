@@ -2,6 +2,199 @@
   "stories": [
     {
       "schema": 3,
+      "id": "2026-11-30-jagex-runescape-fuite-joueurs",
+      "title": "Jagex (RuneScape) : intrusion dans ses systèmes, adresses email et mots de passe hachés de joueurs touchés",
+      "created": "2026-11-30T11:20:00+00:00",
+      "updated": "2026-11-30T11:20:00+00:00",
+      "version": 1,
+      "resume": "Jagex, éditeur britannique de RuneScape, a détecté un accès non autorisé à certains de ses systèmes ; des adresses email, des informations de jetons d'authentificateur et des mots de passe hachés de joueurs ont pu être consultés [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1]."
+        },
+        {
+          "etape": "Vol de données",
+          "texte": "Accès non autorisé à certains systèmes → adresses email, informations de jetons d'authentificateur et mots de passe hachés des joueurs potentiellement consultés [1]."
+        },
+        {
+          "etape": "Réaction de l'éditeur",
+          "texte": "Serveurs de connexion mis hors ligne par précaution et tous les jetons d'authentification réinitialisés [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": "Non identifié"
+          },
+          {
+            "id": "sys",
+            "type": "inconnu",
+            "zone": "victime",
+            "nom": "Systèmes de Jagex",
+            "note": "Vecteur non précisé"
+          },
+          {
+            "id": "data",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Données des joueurs",
+            "note": "Mots de passe hachés"
+          },
+          {
+            "id": "login",
+            "type": "serveur",
+            "zone": "victime",
+            "nom": "Serveurs de connexion",
+            "note": "Mis hors ligne"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "sys",
+            "etape": 1,
+            "texte": "Accès non autorisé, méthode non précisée"
+          },
+          {
+            "de": "sys",
+            "vers": "data",
+            "etape": 2,
+            "texte": "Données des joueurs potentiellement consultées"
+          },
+          {
+            "de": "sys",
+            "vers": "login",
+            "etape": 3,
+            "texte": "Connexions coupées et jetons réinitialisés"
+          }
+        ]
+      },
+      "limites": "La source ne précise ni le vecteur d'accès, ni l'auteur, ni le nombre de comptes touchés [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [],
+      "cibles": [
+        "Joueurs de RuneScape et d'Old School RuneScape, jeux de l'éditeur britannique Jagex [1]"
+      ],
+      "abreviations": [],
+      "sources": [
+        {
+          "titre": "RuneScape dev discloses breach, warns players to change passwords",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/runescape-devs-warn-players-to-change-their-passwords-after-breach/",
+          "date": "2026-11-30",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/11/30/RuneScape.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-11-27-boston-scientific-vishing-cloud",
+      "title": "Boston Scientific : un hameçonnage vocal ouvre l'accès à des applications cloud et des données médicales sont téléchargées",
+      "created": "2026-11-27T19:07:21+00:00",
+      "updated": "2026-11-30T10:20:00+00:00",
+      "version": 2,
+      "resume": "Boston Scientific, fabricant de dispositifs médicaux, a subi une intrusion dans des applications cloud ; les données personnelles et médicales de 117 789 personnes [1] ou de plus de 177 000 personnes [2] sont concernées.",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Hameçonnage vocal (vishing), une manipulation par téléphone → accès à l'infrastructure cloud de l'entreprise [1, 2]."
+        },
+        {
+          "etape": "Vol de données",
+          "texte": "Entre le 7 et le 12 mai, téléchargement de données depuis des applications métier hébergées dans le cloud → noms, numéros de sécurité sociale, informations médicales et d'assurance [2]."
+        },
+        {
+          "etape": "Détection",
+          "texte": "Incident découvert le 12 mai ; l'entreprise dit ne constater aucune perturbation de ses opérations ni de ses produits [2]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": ""
+          },
+          {
+            "id": "usr",
+            "type": "utilisateur",
+            "zone": "victime",
+            "nom": "Personne appelée",
+            "note": "Hameçonnage vocal"
+          },
+          {
+            "id": "cloud",
+            "type": "cloud",
+            "zone": "victime",
+            "nom": "Applications métier dans le cloud",
+            "note": ""
+          },
+          {
+            "id": "data",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Données personnelles et médicales",
+            "note": "Téléchargées"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "usr",
+            "etape": 1,
+            "texte": "Appel d'hameçonnage vocal"
+          },
+          {
+            "de": "usr",
+            "vers": "cloud",
+            "etape": 1,
+            "texte": "Accès à l'infrastructure cloud obtenu"
+          },
+          {
+            "de": "cloud",
+            "vers": "data",
+            "etape": 2,
+            "texte": "Données téléchargées entre le 7 et le 12 mai"
+          }
+        ]
+      },
+      "limites": "Les sources ne précisent ni l'identité de l'attaquant ni qui a été appelé [1, 2]. Elles divergent sur le nombre de personnes touchées [1, 2].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Non identifié, la source parle seulement d'un pirate [1]"
+      ],
+      "cibles": [
+        "Boston Scientific, fabricant de dispositifs médicaux [1, 2]",
+        "117 789 personnes selon le procureur général du Texas [1], plus de 177 000 selon SecurityWeek, dont 12 269 au Texas [2]"
+      ],
+      "abreviations": [],
+      "sources": [
+        {
+          "titre": "New Boston Scientific data breach exposes personal, medical info",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/new-boston-scientific-data-breach-exposes-personal-medical-info/",
+          "date": "2026-11-27"
+        },
+        {
+          "titre": "Boston Scientific Data Breach Exposes 177,000 People",
+          "site": "SecurityWeek",
+          "url": "https://www.securityweek.com/boston-scientific-data-breach-exposes-177000-people/",
+          "date": "2026-11-30",
+          "image": "https://www.securityweek.com/wp-content/uploads/2023/01/Cybersecurity_News-SecurityWeek.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
       "id": "2026-11-30-easydns-compte-aws-donnees-clients",
       "title": "easyDNS : intrusion via un système de surveillance interne, données clients et clés AWS volées",
       "created": "2026-11-30T09:10:00+00:00",
@@ -1146,107 +1339,6 @@
       "created": "2026-11-25T14:20:00+00:00",
       "updated": "2026-11-27T21:06:27+00:00",
       "version": 3
-    },
-    {
-      "schema": 3,
-      "id": "2026-11-27-boston-scientific-vishing-cloud",
-      "title": "Boston Scientific : un hameçonnage vocal ouvre l'accès à des applications cloud et des données médicales sont téléchargées",
-      "created": "2026-11-27T19:07:21+00:00",
-      "updated": "2026-11-30T10:20:00+00:00",
-      "version": 2,
-      "resume": "Boston Scientific, fabricant de dispositifs médicaux, a subi une intrusion dans des applications cloud ; les données personnelles et médicales de 117 789 personnes [1] ou de plus de 177 000 personnes [2] sont concernées.",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Hameçonnage vocal (vishing), une manipulation par téléphone → accès à l'infrastructure cloud de l'entreprise [1, 2]."
-        },
-        {
-          "etape": "Vol de données",
-          "texte": "Entre le 7 et le 12 mai, téléchargement de données depuis des applications métier hébergées dans le cloud → noms, numéros de sécurité sociale, informations médicales et d'assurance [2]."
-        },
-        {
-          "etape": "Détection",
-          "texte": "Incident découvert le 12 mai ; l'entreprise dit ne constater aucune perturbation de ses opérations ni de ses produits [2]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "usr",
-            "type": "utilisateur",
-            "zone": "victime",
-            "nom": "Personne appelée",
-            "note": "Hameçonnage vocal"
-          },
-          {
-            "id": "cloud",
-            "type": "cloud",
-            "zone": "victime",
-            "nom": "Applications métier dans le cloud",
-            "note": ""
-          },
-          {
-            "id": "data",
-            "type": "donnees",
-            "zone": "victime",
-            "nom": "Données personnelles et médicales",
-            "note": "Téléchargées"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "usr",
-            "etape": 1,
-            "texte": "Appel d'hameçonnage vocal"
-          },
-          {
-            "de": "usr",
-            "vers": "cloud",
-            "etape": 1,
-            "texte": "Accès à l'infrastructure cloud obtenu"
-          },
-          {
-            "de": "cloud",
-            "vers": "data",
-            "etape": 2,
-            "texte": "Données téléchargées entre le 7 et le 12 mai"
-          }
-        ]
-      },
-      "limites": "Les sources ne précisent ni l'identité de l'attaquant ni qui a été appelé [1, 2]. Elles divergent sur le nombre de personnes touchées [1, 2].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Non identifié, la source parle seulement d'un pirate [1]"
-      ],
-      "cibles": [
-        "Boston Scientific, fabricant de dispositifs médicaux [1, 2]",
-        "117 789 personnes selon le procureur général du Texas [1], plus de 177 000 selon SecurityWeek, dont 12 269 au Texas [2]"
-      ],
-      "abreviations": [],
-      "sources": [
-        {
-          "titre": "New Boston Scientific data breach exposes personal, medical info",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/new-boston-scientific-data-breach-exposes-personal-medical-info/",
-          "date": "2026-11-27"
-        },
-        {
-          "titre": "Boston Scientific Data Breach Exposes 177,000 People",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/boston-scientific-data-breach-exposes-177000-people/",
-          "date": "2026-11-30",
-          "image": "https://www.securityweek.com/wp-content/uploads/2023/01/Cybersecurity_News-SecurityWeek.jpg"
-        }
-      ]
     },
     {
       "schema": 3,
@@ -58254,114 +58346,6 @@
         "Municipalités et parcs utilisant la plateforme [1]"
       ],
       "abreviations": [],
-      "sources": [
-        {
-          "titre": "ThreatsDay: Ransomware Affiliate Betrayal, WhatsApp RAT, Exposed Hacker Tools and 12 More Stories",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/10/threatsday-ransomware-affiliate.html",
-          "date": "2026-10-08",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgR_DE5ORKWCpLgZgXBuH-MFmuqfxFNnkGQxremc0ffY4dopMHnx-2HvgZTMh48BvVr8k22lGaM__jTS83DuXnLpF4NC9u4bsQF-8_K34gZU0kJS_-10pUSL7WNxecJG0pCiHyNFiqxXEqWP7NqUK2-uvwzo8-ETqwZkPWdNOjhNn5S1Y0uFQX2HGBE5_5J/s1700-nu-rw-lo-l85-e365/t-day.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-08-powerbi-phishing-screenconnect",
-      "title": "Phishing hébergé sur Power BI pour installer ScreenConnect",
-      "created": "2026-10-08T19:09:11+00:00",
-      "updated": "2026-10-08T19:09:11+00:00",
-      "version": 1,
-      "resume": "Une campagne de phishing utilise des domaines Power BI légitimes pour faire télécharger de faux installateurs ScreenConnect [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Email de phishing menant à un faux document de référence hébergé sur Power BI [1]."
-        },
-        {
-          "etape": "Redirection",
-          "texte": "Le bouton « Download Reference » ouvre un site contrôlé par l'attaquant, qui empreinte les victimes [1]."
-        },
-        {
-          "etape": "Livraison de l'outil",
-          "texte": "Après un délai, téléchargement d'un faux installateur ScreenConnect → accès à distance au poste [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "msg",
-            "type": "messagerie",
-            "zone": "victime",
-            "nom": "Boîte mail de la victime",
-            "note": ""
-          },
-          {
-            "id": "pbi",
-            "type": "application",
-            "zone": "internet",
-            "nom": "Faux document Power BI",
-            "note": ""
-          },
-          {
-            "id": "site",
-            "type": "application",
-            "zone": "internet",
-            "nom": "Site de l'attaquant",
-            "note": ""
-          },
-          {
-            "id": "poste",
-            "type": "poste",
-            "zone": "victime",
-            "nom": "Poste de la victime",
-            "note": "ScreenConnect"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "msg",
-            "etape": 1,
-            "texte": "Email de phishing"
-          },
-          {
-            "de": "msg",
-            "vers": "pbi",
-            "etape": 1,
-            "texte": "Lien vers le faux document"
-          },
-          {
-            "de": "pbi",
-            "vers": "site",
-            "etape": 2,
-            "texte": "Bouton « Download Reference »"
-          },
-          {
-            "de": "site",
-            "vers": "poste",
-            "etape": 3,
-            "texte": "Installateur ScreenConnect téléchargé"
-          }
-        ]
-      },
-      "limites": "Les sources ne nomment pas l'acteur et ne disent pas ce que les attaquants font après l'installation [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [],
-      "cibles": [],
-      "abreviations": [
-        {
-          "sigle": "BI",
-          "definition": "Business Intelligence : informatique décisionnelle, dans Power BI"
-        }
-      ],
       "sources": [
         {
           "titre": "ThreatsDay: Ransomware Affiliate Betrayal, WhatsApp RAT, Exposed Hacker Tools and 12 More Stories",

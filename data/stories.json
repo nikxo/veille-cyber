@@ -2,6 +2,169 @@
   "stories": [
     {
       "schema": 3,
+      "id": "2026-11-30-threatbook-cyberstrikeai-intrusion-cloud",
+      "title": "CyberStrikeAI : ThreatBook retire l'outil après son détournement, dont une intrusion dans sept clusters Amazon EKS",
+      "created": "2026-11-30T12:20:00+00:00",
+      "updated": "2026-11-30T12:20:00+00:00",
+      "version": 1,
+      "resume": "ThreatBook arrête la version open source de CyberStrikeAI après son détournement par des attaquants [1]. L'outil aurait piloté une intrusion touchant deux comptes AWS et sept clusters Amazon EKS [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Session volée d'un exécuteur Terraform → accès initial, CyberStrikeAI servant de serveur de commande et de contrôle [1]."
+        },
+        {
+          "etape": "Accès au cluster",
+          "texte": "Lecture du fichier kubeconfig du kubelet puis création d'un pod privilégié [1]."
+        },
+        {
+          "etape": "Exécution de code",
+          "texte": "Exécution de code à distance sur un contrôleur Jenkins [1]."
+        },
+        {
+          "etape": "Persistance",
+          "texte": "Évasion d'un pod → rootkit en espace utilisateur déposé sur les nœuds [1]."
+        },
+        {
+          "etape": "Vol d'identifiants",
+          "texte": "Extraction d'identifiants et de clés d'API [1]."
+        },
+        {
+          "etape": "Recherche d'identifiants",
+          "texte": "Fouille des historiques de sessions d'assistants de code IA à la recherche d'identifiants de connexion unique de production [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": "Pilotage par CyberStrikeAI"
+          },
+          {
+            "id": "tf",
+            "type": "serveur",
+            "zone": "victime",
+            "nom": "Exécuteur Terraform",
+            "note": "Session volée"
+          },
+          {
+            "id": "pod",
+            "type": "serveur",
+            "zone": "victime",
+            "nom": "Pod privilégié",
+            "note": "Créé par l'attaquant"
+          },
+          {
+            "id": "jk",
+            "type": "serveur",
+            "zone": "victime",
+            "nom": "Contrôleur Jenkins",
+            "note": ""
+          },
+          {
+            "id": "nd",
+            "type": "postes",
+            "zone": "victime",
+            "nom": "Nœuds",
+            "note": "Rootkit en espace utilisateur"
+          },
+          {
+            "id": "sec",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Identifiants et clés d'API",
+            "note": ""
+          },
+          {
+            "id": "hist",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Historiques d'assistants IA",
+            "note": ""
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "tf",
+            "etape": 1,
+            "texte": "Session Terraform volée"
+          },
+          {
+            "de": "att",
+            "vers": "pod",
+            "etape": 2,
+            "texte": "Lecture du kubeconfig, pod privilégié créé"
+          },
+          {
+            "de": "att",
+            "vers": "jk",
+            "etape": 3,
+            "texte": "Exécution de code à distance"
+          },
+          {
+            "de": "att",
+            "vers": "nd",
+            "etape": 4,
+            "texte": "Évasion de pod, rootkit déposé"
+          },
+          {
+            "de": "att",
+            "vers": "sec",
+            "etape": 5,
+            "texte": "Extraction d'identifiants et de clés"
+          },
+          {
+            "de": "att",
+            "vers": "hist",
+            "etape": 6,
+            "texte": "Recherche d'identifiants de production"
+          }
+        ]
+      },
+      "limites": "La source ne nomme ni la victime ni l'auteur de l'intrusion, et ne dit pas comment la session Terraform a été volée [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Auteur de l'intrusion dans les comptes AWS non nommé [1]"
+      ],
+      "cibles": [
+        "Deux comptes AWS et sept clusters Amazon EKS [1]",
+        "Établissements d'enseignement en Afrique et en Amérique latine, visés avec CyberStrikeAI selon Kaspersky [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "AWS",
+          "definition": "Amazon Web Services : plateforme de services cloud d'Amazon"
+        },
+        {
+          "sigle": "EKS",
+          "definition": "Elastic Kubernetes Service : service Kubernetes géré d'Amazon"
+        },
+        {
+          "sigle": "API",
+          "definition": "Interface de programmation permettant à des logiciels de dialoguer"
+        },
+        {
+          "sigle": "IA",
+          "definition": "Intelligence artificielle"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "ThreatBook Kills Open-Source Version of CyberStrikeAI After Hackers Use It to Automate Attacks",
+          "site": "The Hacker News",
+          "url": "https://thehackernews.com/2026/11/threatbook-kills-open-source-version-of.html",
+          "date": "2026-11-30",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEihlNUzjWAY_QykmrTP0aDu2ATGVPIg-xBZzyBdYqfRqARShZdL0-GpGlmj8KKNHQ-l6Yhzy1UEciyX1cGQYpYUx0soXN37ICfPhH7-TDrlLQHoI0bCKZ9YaLBvWbhlYvjtNpO7EHLHWx9upzVovS5zGXgLdbXumvGsAris9utNvZQUh0zBXRCVbQ8o-e-J/s1700-nu-rw-lo-l85-e365/CyberStrikeAI.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
       "id": "2026-11-30-jagex-runescape-fuite-joueurs",
       "title": "Jagex (RuneScape) : intrusion dans ses systèmes, adresses email et mots de passe hachés de joueurs touchés",
       "created": "2026-11-30T11:20:00+00:00",
@@ -58252,100 +58415,6 @@
           "definition": "Microsoft SQL Server : serveur de bases de données de Microsoft"
         }
       ],
-      "sources": [
-        {
-          "titre": "ThreatsDay: Ransomware Affiliate Betrayal, WhatsApp RAT, Exposed Hacker Tools and 12 More Stories",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/10/threatsday-ransomware-affiliate.html",
-          "date": "2026-10-08",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgR_DE5ORKWCpLgZgXBuH-MFmuqfxFNnkGQxremc0ffY4dopMHnx-2HvgZTMh48BvVr8k22lGaM__jTS83DuXnLpF4NC9u4bsQF-8_K34gZU0kJS_-10pUSL7WNxecJG0pCiHyNFiqxXEqWP7NqUK2-uvwzo8-ETqwZkPWdNOjhNn5S1Y0uFQX2HGBE5_5J/s1700-nu-rw-lo-l85-e365/t-day.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-08-loisirs-faille-televersement",
-      "title": "Faille de téléversement dans un logiciel de gestion de loisirs : trois serveurs compromis",
-      "created": "2026-10-08T19:09:11+00:00",
-      "updated": "2026-10-08T19:09:11+00:00",
-      "version": 1,
-      "resume": "Une faille de téléversement de fichiers dans une plateforme web de gestion de loisirs, utilisée par des municipalités et des parcs, a permis de compromettre trois serveurs [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Création d'un compte sur la plateforme, puis exploitation de sa fonction de téléversement de fichiers [1]."
-        },
-        {
-          "etape": "Exécution",
-          "texte": "Téléversement de web shells, puis de scripts PowerShell sur les serveurs [1]."
-        },
-        {
-          "etape": "Vol de données",
-          "texte": "Vol de données de paiement [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "app",
-            "type": "application",
-            "zone": "victime",
-            "nom": "Plateforme de gestion de loisirs",
-            "note": ""
-          },
-          {
-            "id": "srv",
-            "type": "serveur",
-            "zone": "victime",
-            "nom": "Trois serveurs compromis",
-            "note": "Web shells, PowerShell"
-          },
-          {
-            "id": "data",
-            "type": "donnees",
-            "zone": "victime",
-            "nom": "Données de paiement",
-            "note": ""
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "app",
-            "etape": 1,
-            "texte": "Compte créé, faille de téléversement exploitée"
-          },
-          {
-            "de": "app",
-            "vers": "srv",
-            "etape": 2,
-            "texte": "Web shells et scripts PowerShell déposés"
-          },
-          {
-            "de": "data",
-            "vers": "att",
-            "etape": 3,
-            "texte": "Données de paiement volées"
-          }
-        ]
-      },
-      "limites": "Les sources ne nomment ni le produit ni l'acteur ; l'article le suppose basé en Chine d'après des user-agents [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Origine chinoise supposée par l'article, d'après des user-agents [1]"
-      ],
-      "cibles": [
-        "Municipalités et parcs utilisant la plateforme [1]"
-      ],
-      "abreviations": [],
       "sources": [
         {
           "titre": "ThreatsDay: Ransomware Affiliate Betrayal, WhatsApp RAT, Exposed Hacker Tools and 12 More Stories",

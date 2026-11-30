@@ -2,6 +2,208 @@
   "stories": [
     {
       "schema": 3,
+      "id": "2026-11-30-tchequie-portails-publics-coupes",
+      "title": "Tchéquie : portails publics et identité numérique eDoklady coupés après une tentative de cyberattaque, sites défigurés en Andorre et au Portugal",
+      "created": "2026-11-30T14:20:00+00:00",
+      "updated": "2026-11-30T20:20:00+00:00",
+      "version": 2,
+      "resume": "La Tchéquie a suspendu trois services numériques publics, dont l'application d'identité eDoklady, après une tentative d'intrusion contre le portail citoyen, sans fuite de données constatée à ce stade ; des sites andorrans et portugais ont aussi été défigurés [1, 2].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1, 2]."
+        },
+        {
+          "etape": "Défiguration en Tchéquie",
+          "texte": "Tentative d'intrusion contre le portail citoyen, détectée samedi matin [1] ou dimanche 29 novembre [2] ; l'en-tête de page aurait été modifié [1]."
+        },
+        {
+          "etape": "Défiguration en Andorre",
+          "texte": "Site de la police nationale andorrane : contenu remplacé par l'image d'un cochon en uniforme de police, avec un message présenté comme venant de Gothic Panda [1]."
+        },
+        {
+          "etape": "Coupure des services",
+          "texte": "Portail citoyen, portail de l'administration publique et eDoklady suspendus par précaution ; lundi, toujours coupés [1] mais techniquement prêts à reprendre après vérifications [2]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": ""
+          },
+          {
+            "id": "cz",
+            "type": "application",
+            "zone": "victime",
+            "nom": "Portail citoyen tchèque",
+            "note": "En-tête modifié selon rapports"
+          },
+          {
+            "id": "svc",
+            "type": "application",
+            "zone": "victime",
+            "nom": "Portails publics et eDoklady",
+            "note": "Mis hors ligne"
+          },
+          {
+            "id": "ad",
+            "type": "application",
+            "zone": "victime",
+            "nom": "Site de la police andorrane",
+            "note": "Défiguré"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "cz",
+            "etape": 2,
+            "texte": "Tentative d'attaque, en-tête qui aurait été modifié"
+          },
+          {
+            "de": "att",
+            "vers": "ad",
+            "etape": 3,
+            "texte": "Contenu remplacé par une image"
+          },
+          {
+            "de": "cz",
+            "vers": "svc",
+            "etape": 4,
+            "texte": "Services coupés par précaution"
+          }
+        ]
+      },
+      "limites": "Les sources ne disent pas comment les attaquants sont entrés, divergent sur le jour de détection et ne relient pas avec certitude les incidents tchèque, andorran et portugais [1, 2].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Signature « Gothic Panda », nom associé à APT3 ; aucune attribution officielle, les autorités tchèques n'ont établi aucun lien avec la Chine [1, 2]"
+      ],
+      "cibles": [
+        "Tchéquie : portail citoyen, portail de l'administration publique, application d'identité numérique eDoklady [1]",
+        "Andorre : site de la police nationale, sites gouvernementaux mis hors ligne, journal Diari d'Andorra défiguré [1]",
+        "Portugal : sites de la municipalité de Porto et du Parquet défigurés plus tôt en novembre [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "APT",
+          "definition": "Advanced Persistent Threat : groupe d'attaquants persistant, souvent lié à un État"
+        },
+        {
+          "sigle": "APT3",
+          "definition": "Groupe d'attaquants lié selon la source au ministère chinois de la Sécurité d'État"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Czechia suspends government portals, digital ID service after cyberattack",
+          "site": "The Record",
+          "url": "https://therecord.media/czechia-cyberattack-europe-hackers",
+          "date": "2026-11-30",
+          "image": "https://cms.therecord.media/uploads/Czechia_EU_f762bb1279.jpg"
+        },
+        {
+          "titre": "Cyberattaque en Tchéquie : trois services publics suspendus",
+          "site": "ZATAZ",
+          "url": "https://www.zataz.com/cyberattaque-en-tchequie-trois-services-publics-suspendus/",
+          "date": "2026-11-30",
+          "image": "https://www.zataz.com/wp-content/uploads/bandit_panda_titre.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-11-30-grenoble-acces-fortigate-vente",
+      "title": "Grenoble : un accès administrateur au pare-feu Fortinet d'une entreprise financière mis en vente",
+      "created": "2026-11-30T20:20:00+00:00",
+      "updated": "2026-11-30T20:20:00+00:00",
+      "version": 1,
+      "resume": "Un pirate vend 9 500 dollars un accès administrateur au pare-feu Fortinet d'une entreprise grenobloise d'assurance et de services financiers ; il revendique d'autres accès en France, aux États-Unis, au Japon, en Corée du Sud et aux Émirats [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1]."
+        },
+        {
+          "etape": "Prise du pare-feu",
+          "texte": "Compromission revendiquée d'un pare-feu FortiGate → accès administrateur et plusieurs identifiants administrateur [1]."
+        },
+        {
+          "etape": "Inventaire du réseau",
+          "texte": "58 équipements recensés selon le vendeur, dont des postes Windows et Ubuntu, avec des services ressources humaines et finances cités [1]."
+        },
+        {
+          "etape": "Revente de l'accès",
+          "texte": "Accès mis en vente le 30 novembre pour 9 500 dollars, avec un intermédiaire pour sécuriser la transaction [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant (vendeur d'accès)",
+            "note": "Revend l'accès"
+          },
+          {
+            "id": "fw",
+            "type": "passerelle",
+            "zone": "victime",
+            "nom": "Pare-feu FortiGate",
+            "note": "Identifiants administrateur obtenus"
+          },
+          {
+            "id": "pc",
+            "type": "postes",
+            "zone": "victime",
+            "nom": "Équipements du réseau",
+            "note": "58 recensés"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "fw",
+            "etape": 2,
+            "texte": "Compromission revendiquée, accès administrateur"
+          },
+          {
+            "de": "fw",
+            "vers": "pc",
+            "etape": 3,
+            "texte": "Équipements et services internes recensés"
+          }
+        ]
+      },
+      "limites": "La compromission n'est pas vérifiée ; la source ignore son origine (faille, identifiants volés ou mauvaise configuration) et sa date [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Pirate vendeur d'accès repéré par ZATAZ, auteur de 12 annonces revendiquant au moins 13 accès, dont sept mentionnent FortiGate [1]"
+      ],
+      "cibles": [
+        "Entreprise grenobloise d'assurance, d'évaluation des risques et de services financiers [1]",
+        "Autres accès revendiqués : santé, pharmacie, machines industrielles, agroalimentaire, distribution, finance, dans au moins cinq pays [1]"
+      ],
+      "abreviations": [],
+      "sources": [
+        {
+          "titre": "Grenoble : un accès à un pare-feu Fortinet mis en vente",
+          "site": "ZATAZ",
+          "url": "https://www.zataz.com/grenoble-un-acces-a-un-pare-feu-fortinet-mis-en-vente/",
+          "date": "2026-11-30",
+          "image": "https://www.zataz.com/wp-content/uploads/tableau_pirate_1ucifer_titre.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
       "id": "2026-11-28-college-board-mots-de-passe",
       "title": "College Board : intrusion dans les systèmes de création de comptes, attribuée à des outils d'IA, mots de passe d'étudiants changés",
       "created": "2026-11-28T18:20:00+00:00",
@@ -1442,115 +1644,6 @@
           "url": "https://therecord.media/russia-post-cyberattack-sentencing",
           "date": "2026-11-30",
           "image": "https://cms.therecord.media/uploads/Russian_Post_8095ef7036.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-11-30-tchequie-portails-publics-coupes",
-      "title": "Tchéquie : portails publics et identité numérique eDoklady coupés après une tentative de cyberattaque, sites défigurés en Andorre et au Portugal",
-      "created": "2026-11-30T14:20:00+00:00",
-      "updated": "2026-11-30T14:20:00+00:00",
-      "version": 1,
-      "resume": "La Tchéquie a mis hors ligne trois services numériques publics, dont l'application d'identité eDoklady, après une tentative d'attaque contre le portail citoyen, sans fuite de données constatée ; des sites publics andorrans et portugais ont aussi été défigurés [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Non précisé par les sources [1]."
-        },
-        {
-          "etape": "Défiguration en Tchéquie",
-          "texte": "Tentative d'attaque détectée samedi matin contre le portail citoyen, dont l'en-tête de page aurait été modifié [1]."
-        },
-        {
-          "etape": "Défiguration en Andorre",
-          "texte": "Site de la police nationale andorrane : contenu remplacé par une image et le même message, présenté comme venant de Gothic Panda [1]."
-        },
-        {
-          "etape": "Coupure des services",
-          "texte": "Portail citoyen, portail de l'administration publique et application eDoklady mis hors ligne par précaution, toujours coupés lundi matin [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "cz",
-            "type": "application",
-            "zone": "victime",
-            "nom": "Portail citoyen tchèque",
-            "note": "En-tête modifié selon rapports"
-          },
-          {
-            "id": "svc",
-            "type": "application",
-            "zone": "victime",
-            "nom": "Portails publics et eDoklady",
-            "note": "Mis hors ligne"
-          },
-          {
-            "id": "ad",
-            "type": "application",
-            "zone": "victime",
-            "nom": "Site de la police andorrane",
-            "note": "Défiguré"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "cz",
-            "etape": 2,
-            "texte": "Tentative d'attaque, en-tête qui aurait été modifié"
-          },
-          {
-            "de": "att",
-            "vers": "ad",
-            "etape": 3,
-            "texte": "Contenu remplacé par une image"
-          },
-          {
-            "de": "cz",
-            "vers": "svc",
-            "etape": 4,
-            "texte": "Services coupés par précaution"
-          }
-        ]
-      },
-      "limites": "La source ne dit pas comment les attaquants sont entrés et ne relie pas avec certitude les incidents tchèque, andorran et portugais à un même auteur [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Message « Hacked by Gothic Panda enterprises », nom associé au groupe APT3 ; aucune attribution officielle ni preuve confirmée de ce lien [1]"
-      ],
-      "cibles": [
-        "Tchéquie : portail citoyen, portail de l'administration publique, application d'identité numérique eDoklady [1]",
-        "Andorre : site de la police nationale, sites gouvernementaux mis hors ligne, journal Diari d'Andorra défiguré [1]",
-        "Portugal : sites de la municipalité de Porto et du Parquet défigurés plus tôt en novembre [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "APT",
-          "definition": "Advanced Persistent Threat : groupe d'attaquants persistant, souvent lié à un État"
-        },
-        {
-          "sigle": "APT3",
-          "definition": "Groupe d'attaquants lié selon la source au ministère chinois de la Sécurité d'État"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "Czechia suspends government portals, digital ID service after cyberattack",
-          "site": "The Record",
-          "url": "https://therecord.media/czechia-cyberattack-europe-hackers",
-          "date": "2026-11-30",
-          "image": "https://cms.therecord.media/uploads/Czechia_EU_f762bb1279.jpg"
         }
       ]
     },
@@ -58159,104 +58252,6 @@
           "url": "https://www.bleepingcomputer.com/news/security/hacker-used-artex-ai-and-claude-agents-to-target-south-korean-banks/",
           "date": "2026-10-10",
           "image": "https://www.bleepstatic.com/content/hl-images/2026/10/09/robot-hacker.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-06-ingenieur-verrouillage-reseau-employeur",
-      "title": "Un ingénieur interne verrouille des milliers de machines de son employeur et réclame une rançon",
-      "created": "2026-10-06T09:30:00+00:00",
-      "updated": "2026-10-10T11:30:00+00:00",
-      "version": 2,
-      "resume": "Un ancien ingénieur d'une entreprise industrielle du New Jersey a verrouillé plus de 3 000 appareils du réseau de son employeur, puis réclamé 20 bitcoins. Il a été condamné à 32 mois de prison [1, 2].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Connexion à distance au réseau de l'employeur avec un compte administrateur, selon [1] ; vecteur d'accès initial non mentionné par [2]."
-        },
-        {
-          "etape": "Prise de contrôle",
-          "texte": "Tâches planifiées sur le contrôleur de domaine → 13 comptes d'administrateur de domaine supprimés, 301 mots de passe d'utilisateurs changés [2]."
-        },
-        {
-          "etape": "Perte d'accès",
-          "texte": "Mots de passe de comptes administrateur local changés → 254 serveurs et 3 284 postes de travail touchés, accès aux systèmes perdu [1, 2]."
-        },
-        {
-          "etape": "Demande de rançon",
-          "texte": "Courriel « Your Network Has Been Penetrated » le 25 novembre → demande de 20 bitcoins et menace d'éteindre 40 serveurs par jour [1, 2]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant (ancien ingénieur)",
-            "note": ""
-          },
-          {
-            "id": "res",
-            "type": "annuaire",
-            "zone": "victime",
-            "nom": "Domaine de l'employeur",
-            "note": "Comptes supprimés"
-          },
-          {
-            "id": "pc",
-            "type": "postes",
-            "zone": "victime",
-            "nom": "Serveurs et postes",
-            "note": "Accès perdu"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "res",
-            "etape": 1,
-            "texte": "Connexion à distance avec un compte administrateur"
-          },
-          {
-            "de": "att",
-            "vers": "res",
-            "etape": 2,
-            "texte": "Tâches planifiées : comptes supprimés, mots de passe changés"
-          },
-          {
-            "de": "res",
-            "vers": "pc",
-            "etape": 3,
-            "texte": "Mots de passe administrateur local changés"
-          }
-        ]
-      },
-      "limites": "Les sources ne disent pas comment l'accès au compte administrateur a été obtenu ; [1] décrit une extinction de machines, [2] un changement de mots de passe [1, 2].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Daniel Rhyne, ancien ingénieur de l'entreprise, 57 ans selon [1], 59 ans selon [2]"
-      ],
-      "cibles": [
-        "Entreprise industrielle du New Jersey [1], comté de Somerset [2]"
-      ],
-      "abreviations": [],
-      "sources": [
-        {
-          "titre": "Engineer sentenced for locking over 3,000 devices on employer network",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/engineer-sentenced-for-locking-thousands-of-devices-on-employer-network/",
-          "date": "2026-10-06",
-          "image": "https://www.bleepstatic.com/content/hl-images/2025/11/10/Hacker_IAB.jpg"
-        },
-        {
-          "titre": "Insider Cyber Extortion Plot Against Industrial Firm Lands Engineer in Prison",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/insider-cyber-extortion-plot-against-industrial-firm-lands-engineer-in-prison/",
-          "date": "2026-10-10",
-          "image": "https://www.securityweek.com/wp-content/uploads/2024/03/hacker-sentenced-prison.jpeg"
         }
       ]
     }

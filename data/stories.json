@@ -2,6 +2,474 @@
   "stories": [
     {
       "schema": 3,
+      "id": "2026-11-30-wp-rocket-cve-2026-125812",
+      "title": "WP Rocket : une faille critique du module de cache WordPress exploitée pour exécuter du code sur des sites",
+      "created": "2026-11-30T17:10:00+00:00",
+      "updated": "2026-11-30T17:10:00+00:00",
+      "version": 1,
+      "resume": "Plusieurs attaquants exploitent une faille critique du module WordPress WP Rocket pour exécuter du code PHP sur des sites ; Patchstack dit avoir bloqué plus de 25 000 requêtes malveillantes [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Requêtes non authentifiées vers un point d'accès public du module, visant les deux options vulnérables à la fois → exploitation quelle que soit l'option activée [1]."
+        },
+        {
+          "etape": "Exécution de code",
+          "texte": "Code PHP téléchargé depuis des serveurs externes, dont d'autres sites WordPress, puis écrit et exécuté sur le site visé [1]."
+        },
+        {
+          "etape": "Persistance",
+          "texte": "Fichiers déposés sur le site → ils restent en place même après la mise à jour du module [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquants multiples",
+            "note": ""
+          },
+          {
+            "id": "heb",
+            "type": "serveur",
+            "zone": "internet",
+            "nom": "Serveurs hébergeant le code",
+            "note": "Tunnels, sites WordPress"
+          },
+          {
+            "id": "wp",
+            "type": "application",
+            "zone": "victime",
+            "nom": "Site WordPress avec WP Rocket",
+            "note": "Fichiers déposés"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "wp",
+            "etape": 1,
+            "texte": "Requêtes vers le point d'accès public"
+          },
+          {
+            "de": "heb",
+            "vers": "wp",
+            "etape": 2,
+            "texte": "Code PHP téléchargé puis exécuté"
+          }
+        ]
+      },
+      "limites": "La source ne dit pas ce que font les attaquants une fois le code exécuté, ni combien de sites ont été compromis [1].",
+      "cves": [
+        {
+          "id": "CVE-2026-125812",
+          "explication": "WP Rocket avant 3.24.2, options de chargement différé des images de fond ou d'hébergement local des polices actives : validation insuffisante permettant d'exécuter du PHP sans authentification, critique [1]."
+        }
+      ],
+      "mitre": [],
+      "acteurs": [
+        "Plusieurs attaquants non identifiés ; tentatives manuelles dès le 25 novembre, attaques automatisées à grande échelle dès le 26 novembre [1]"
+      ],
+      "cibles": [
+        "Sites WordPress utilisant WP Rocket, module présent sur plus de 5,6 millions de sites [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "PHP",
+          "definition": "Langage de programmation côté serveur utilisé par WordPress"
+        },
+        {
+          "sigle": "WP",
+          "definition": "Abréviation de WordPress dans le nom du module WP Rocket"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Hackers exploit critical WordPress WP Rocket flaw to breach sites",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/",
+          "date": "2026-11-30",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/11/30/wordpressrockets.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-11-30-trojanpony-outils-codage-ia",
+      "title": "TrojanPony : des compétences et extensions piégées d'agents de codage IA diffusent un logiciel malveillant dans plus de 400 dépôts",
+      "created": "2026-11-30T17:10:00+00:00",
+      "updated": "2026-11-30T17:10:00+00:00",
+      "version": 1,
+      "resume": "TrojanPony vise les outils de codage par IA et a propagé un logiciel malveillant dans plus de 400 dépôts de code [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Compétences et extensions piégées pour agents de codage → menace sur la chaîne d'approvisionnement logicielle [1]."
+        },
+        {
+          "etape": "Propagation",
+          "texte": "Logiciel malveillant diffusé dans plus de 400 dépôts de code [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant (TrojanPony)",
+            "note": ""
+          },
+          {
+            "id": "ext",
+            "type": "application",
+            "zone": "internet",
+            "nom": "Extensions d'agents de codage",
+            "note": "Piégées"
+          },
+          {
+            "id": "rep",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Plus de 400 dépôts",
+            "note": "Logiciel malveillant"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "ext",
+            "etape": 1,
+            "texte": "Compétences et extensions piégées"
+          },
+          {
+            "de": "ext",
+            "vers": "rep",
+            "etape": 2,
+            "texte": "Logiciel malveillant propagé"
+          }
+        ]
+      },
+      "limites": "L'article n'a pas pu être lu en entier ; seul son résumé est disponible, sans détail sur le fonctionnement du logiciel malveillant ni sur ses auteurs [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "TrojanPony, nature non précisée par le résumé disponible [1]"
+      ],
+      "cibles": [
+        "Outils de codage par IA et dépôts de code [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "IA",
+          "definition": "Intelligence artificielle"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "'TrojanPony' Targets AI Coding Tools, Sends Malware Galloping Across 400+ Repos",
+          "site": "Dark Reading",
+          "url": "https://www.darkreading.com/application-security/trojanpony-ai-coding-tools-malware-400-repos",
+          "date": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-11-30-easydns-compte-aws-donnees-clients",
+      "title": "easyDNS : intrusion via un système de surveillance interne, données clients et clés AWS volées",
+      "created": "2026-11-30T09:10:00+00:00",
+      "updated": "2026-11-30T17:10:00+00:00",
+      "version": 2,
+      "resume": "Le bureau d'enregistrement de noms de domaine canadien easyDNS a été piraté : données personnelles et clés AWS de clients ont été volées, ces clés ont été utilisées, et des mots de passe de messagerie hachés ont été exposés [1, 2].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Accès à un système de surveillance interne le 25 novembre au matin → commandes lancées sur plusieurs serveurs grâce à ses fonctions d'administration [1]."
+        },
+        {
+          "etape": "Vol de données",
+          "texte": "Plus tard le même jour, copie de tables de la base de données clients et lecture de clés d'API AWS [1]."
+        },
+        {
+          "etape": "Abus des clés",
+          "texte": "Connexion non autorisée au compte AWS d'easyDNS et usage de clés AWS stockées par des clients, constatés le 26 novembre au matin [1]."
+        },
+        {
+          "etape": "Exposition de données",
+          "texte": "Coordonnées et données de facturation partielles des clients exposées, ainsi que les mots de passe easyMail hachés en SHA-256 sans sel [2]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": "Non identifié"
+          },
+          {
+            "id": "mon",
+            "type": "serveur",
+            "zone": "victime",
+            "nom": "Système de surveillance interne",
+            "note": "Point d'entrée"
+          },
+          {
+            "id": "srv",
+            "type": "postes",
+            "zone": "victime",
+            "nom": "Serveurs d'easyDNS",
+            "note": "Commandes exécutées"
+          },
+          {
+            "id": "db",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Base de données clients",
+            "note": "Tables copiées"
+          },
+          {
+            "id": "aws",
+            "type": "cloud",
+            "zone": "victime",
+            "nom": "Compte AWS d'easyDNS",
+            "note": "Clés clients stockées"
+          },
+          {
+            "id": "mail",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Comptes easyMail",
+            "note": "Hachés sans sel"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "mon",
+            "etape": 1,
+            "texte": "Accès au système de surveillance"
+          },
+          {
+            "de": "mon",
+            "vers": "srv",
+            "etape": 1,
+            "texte": "Commandes lancées via les fonctions d'administration"
+          },
+          {
+            "de": "srv",
+            "vers": "db",
+            "etape": 2,
+            "texte": "Copie de tables clients"
+          },
+          {
+            "de": "att",
+            "vers": "aws",
+            "etape": 3,
+            "texte": "Connexion non autorisée, clés clients utilisées"
+          },
+          {
+            "de": "srv",
+            "vers": "mail",
+            "etape": 4,
+            "texte": "Hachés des mots de passe exposés"
+          }
+        ]
+      },
+      "limites": "Les sources ne précisent ni comment les attaquants ont accédé au système de surveillance interne, ni leur identité, ni ce qu'ils ont fait dans les comptes AWS des clients [1, 2].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [],
+      "cibles": [
+        "Environ 100 000 utilisateurs actifs prévenus, ainsi qu'environ 550 autres clients, prévenus dès le 26 novembre, pour quelque 600 clés (BYOK) [1]",
+        "28 941 boîtes easyMail dont les mots de passe, hachés sans sel, ont été exposés [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "AWS",
+          "definition": "Amazon Web Services : plateforme d'informatique en nuage d'Amazon"
+        },
+        {
+          "sigle": "API",
+          "definition": "Interface de programmation permettant à un logiciel d'appeler un service"
+        },
+        {
+          "sigle": "SHA-256",
+          "definition": "Fonction de hachage cryptographique produisant une empreinte de 256 bits"
+        },
+        {
+          "sigle": "BYOK",
+          "definition": "Bring Your Own Key : clés fournies par le client lui-même"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "easyDNS data breach exposes customer personal info, AWS keys",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/easydns-data-breach-exposes-customer-personal-info-aws-keys/",
+          "date": "2026-11-30",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/11/30/easyDNS-headpic.jpg"
+        },
+        {
+          "titre": "easyDNS Breach Exposes Customer AWS Keys and Mail Password Hashes, with Key Misuse Reported",
+          "site": "The Hacker News",
+          "url": "https://thehackernews.com/2026/11/easydns-breach-exposes-customer-aws.html",
+          "date": "2026-11-30",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgg4VFZs-B9AodfkZcWrIXqMNzrAymUhBpV3_ISWPWd0DF987B-zgYMRnQntmomihCcD4qSHByTi0hLNNeD8dlgodjol7ouXK-HWFIZET3JlspWuD5bY-n6toeptVq19M31V-ZtBeEI47On913GJOjLHvEpmzxcqHCnWfTUFvaq1fM651ezkqp0O6V-ppI/s1700-nu-rw-lo-l85-e365/easydns.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-11-28-college-board-mots-de-passe",
+      "title": "College Board : intrusion dans les systèmes de création de comptes, attribuée à des outils d'IA, mots de passe d'étudiants changés",
+      "created": "2026-11-28T18:20:00+00:00",
+      "updated": "2026-11-30T17:10:00+00:00",
+      "version": 2,
+      "resume": "College Board confirme une intrusion dans ses systèmes de création de comptes et de demande d'aide financière, qui a permis de réinitialiser des mots de passe et d'accéder à des informations d'utilisateurs [1, 2].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Exploitation d'une faille de la page d'inscription des comptes professionnels → accès aux systèmes de création de comptes et de demande d'aide financière [1]."
+        },
+        {
+          "etape": "Prise de contrôle",
+          "texte": "Réinitialisations de mots de passe lancées pour certains utilisateurs → étudiants privés de leur mot de passe d'origine [1, 2]."
+        },
+        {
+          "etape": "Accès aux données",
+          "texte": "Accès à des informations de base des utilisateurs, comme les noms et adresses email [1, 2]."
+        },
+        {
+          "etape": "Atteinte d'un prestataire",
+          "texte": "Brèche distincte, jugée liée, chez un prestataire stockant les informations d'aide financière → données consultées encore en cours d'examen [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": ""
+          },
+          {
+            "id": "insc",
+            "type": "application",
+            "zone": "victime",
+            "nom": "Page d'inscription professionnelle",
+            "note": "Faille exploitée"
+          },
+          {
+            "id": "sys",
+            "type": "application",
+            "zone": "victime",
+            "nom": "Systèmes de comptes et d'aide",
+            "note": ""
+          },
+          {
+            "id": "cpt",
+            "type": "utilisateur",
+            "zone": "victime",
+            "nom": "Comptes d'étudiants",
+            "note": "Mots de passe réinitialisés"
+          },
+          {
+            "id": "don",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Noms et adresses email",
+            "note": "Accessibles"
+          },
+          {
+            "id": "pre",
+            "type": "serveur",
+            "zone": "victime",
+            "nom": "Prestataire tiers",
+            "note": "Données d'aide financière"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "insc",
+            "etape": 1,
+            "texte": "Exploitation d'une faille"
+          },
+          {
+            "de": "insc",
+            "vers": "sys",
+            "etape": 1,
+            "texte": "Accès aux systèmes"
+          },
+          {
+            "de": "sys",
+            "vers": "cpt",
+            "etape": 2,
+            "texte": "Réinitialisation des mots de passe"
+          },
+          {
+            "de": "sys",
+            "vers": "don",
+            "etape": 3,
+            "texte": "Accès aux données d'inscription"
+          },
+          {
+            "de": "att",
+            "vers": "pre",
+            "etape": 4,
+            "texte": "Brèche distincte jugée liée"
+          }
+        ]
+      },
+      "limites": "Les sources ne précisent ni le nombre de comptes touchés ni la nature exacte de la faille ; College Board dit n'avoir aucune preuve d'accès aux résultats d'examens [1, 2].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Non identifié ; College Board parle d'outils d'intelligence artificielle sophistiqués et évoque la plateforme d'automatisation d'intrusions ARTEX [1, 2]"
+      ],
+      "cibles": [
+        "Étudiants utilisant les services de College Board ; réinitialisations prévues aussi pour les surveillants d'examen et autres professionnels [1]",
+        "Établissements utilisant le service d'aide financière CSS Profile, prévenus par College Board [2]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "IA",
+          "definition": "Intelligence artificielle"
+        },
+        {
+          "sigle": "CSS Profile",
+          "definition": "Formulaire de College Board pour demander une aide financière aux universités"
+        },
+        {
+          "sigle": "ARTEX",
+          "definition": "Plateforme d'IA capable d'automatiser plusieurs phases d'une intrusion"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "College Board confirms data breach after unauthorized password changes",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/",
+          "date": "2026-11-28",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/11/28/0_college-board-attack.jpg"
+        },
+        {
+          "titre": "College Board says ‘sophisticated AI tools’ used to breach user accounts",
+          "site": "The Record",
+          "url": "https://therecord.media/cyberattack-college-board-ai",
+          "date": "2026-11-30",
+          "image": "https://cms.therecord.media/uploads/SAT_exam_d1090126c2.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
       "id": "2026-11-30-bilimclass-kazakhstan-intrusion",
       "title": "BilimClass : des pirates renomment des matières sur la plateforme éducative kazakhe, l'accès suspendu",
       "created": "2026-11-30T16:07:04+00:00",
@@ -981,121 +1449,6 @@
     },
     {
       "schema": 3,
-      "id": "2026-11-30-easydns-compte-aws-donnees-clients",
-      "title": "easyDNS : intrusion via un système de surveillance interne, données clients et clés AWS volées",
-      "created": "2026-11-30T09:10:00+00:00",
-      "updated": "2026-11-30T09:10:00+00:00",
-      "version": 1,
-      "resume": "Le bureau d'enregistrement de noms de domaine canadien easyDNS a été piraté : données personnelles et clés AWS de clients ont été volées, et des mots de passe de messagerie hachés ont été exposés [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Accès à un système de surveillance interne le 25 novembre au matin → commandes lancées sur plusieurs serveurs grâce à ses fonctions d'administration [1]."
-        },
-        {
-          "etape": "Vol de données",
-          "texte": "Plus tard le même jour, copie de tables de la base de données clients et lecture de clés d'API AWS [1]."
-        },
-        {
-          "etape": "Abus des clés",
-          "texte": "Connexion non autorisée au compte AWS d'easyDNS et usage de clés AWS de clients, constatés le 26 novembre au matin [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": "Non identifié"
-          },
-          {
-            "id": "mon",
-            "type": "serveur",
-            "zone": "victime",
-            "nom": "Système de surveillance interne",
-            "note": "Point d'entrée"
-          },
-          {
-            "id": "srv",
-            "type": "postes",
-            "zone": "victime",
-            "nom": "Serveurs d'easyDNS",
-            "note": "Commandes exécutées"
-          },
-          {
-            "id": "db",
-            "type": "donnees",
-            "zone": "victime",
-            "nom": "Base de données clients",
-            "note": "Tables copiées"
-          },
-          {
-            "id": "aws",
-            "type": "cloud",
-            "zone": "victime",
-            "nom": "Compte AWS d'easyDNS",
-            "note": "Clés clients stockées"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "mon",
-            "etape": 1,
-            "texte": "Accès au système de surveillance"
-          },
-          {
-            "de": "mon",
-            "vers": "srv",
-            "etape": 1,
-            "texte": "Commandes lancées via les fonctions d'administration"
-          },
-          {
-            "de": "srv",
-            "vers": "db",
-            "etape": 2,
-            "texte": "Copie de tables clients"
-          },
-          {
-            "de": "att",
-            "vers": "aws",
-            "etape": 3,
-            "texte": "Connexion non autorisée, clés clients utilisées"
-          }
-        ]
-      },
-      "limites": "La source ne précise ni comment les attaquants ont obtenu l'accès au système de surveillance interne, ni leur identité [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [],
-      "cibles": [
-        "Environ 100 000 utilisateurs actifs prévenus, ainsi qu'environ 550 autres clients, prévenus dès le 26 novembre, pour quelque 600 clés AWS [1]",
-        "28 941 boîtes easyMail dont les mots de passe, hachés sans sel, ont été exposés [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "AWS",
-          "definition": "Amazon Web Services : plateforme d'informatique en nuage d'Amazon"
-        },
-        {
-          "sigle": "API",
-          "definition": "Interface de programmation permettant à un logiciel d'appeler un service"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "easyDNS data breach exposes customer personal info, AWS keys",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/easydns-data-breach-exposes-customer-personal-info-aws-keys/",
-          "date": "2026-11-30",
-          "image": "https://www.bleepstatic.com/content/hl-images/2026/11/30/easyDNS-headpic.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
       "id": "2026-11-30-godfather-tech-android-banques",
       "title": "Godfather Tech : logiciel malveillant Android vendu sur Telegram contre 182 banques, avec tri des victimes par IA",
       "created": "2026-11-30T09:10:00+00:00",
@@ -1434,131 +1787,6 @@
           "url": "https://www.securityweek.com/hackers-got-into-the-air-force-cloud-computing-system-but-critical-parts-not-impacted/",
           "date": "2026-11-29",
           "image": "https://www.securityweek.com/wp-content/uploads/2024/03/Pentagon.jpeg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-11-28-college-board-mots-de-passe",
-      "title": "College Board : une faille de la page d'inscription exploitée pour changer des mots de passe d'étudiants",
-      "created": "2026-11-28T18:20:00+00:00",
-      "updated": "2026-11-28T18:20:00+00:00",
-      "version": 1,
-      "resume": "College Board confirme une intrusion dans ses systèmes de création de comptes et de demande d'aide financière, qui a permis de lancer des réinitialisations de mots de passe et d'accéder à des noms et adresses email [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Exploitation d'une faille de la page d'inscription des comptes professionnels → accès aux systèmes de création de comptes et de demande d'aide financière [1]."
-        },
-        {
-          "etape": "Prise de contrôle",
-          "texte": "Réinitialisations de mots de passe lancées pour certains utilisateurs ; des étudiants ne pouvaient plus se connecter avec leur mot de passe d'origine [1]."
-        },
-        {
-          "etape": "Accès aux données",
-          "texte": "Accès aux informations saisies à l'inscription, comme les noms et adresses email [1]."
-        },
-        {
-          "etape": "Atteinte d'un prestataire",
-          "texte": "Brèche distincte, jugée liée, chez un prestataire stockant les informations d'aide financière → données consultées encore en cours d'examen [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "insc",
-            "type": "application",
-            "zone": "victime",
-            "nom": "Page d'inscription professionnelle",
-            "note": "Faille exploitée"
-          },
-          {
-            "id": "sys",
-            "type": "application",
-            "zone": "victime",
-            "nom": "Systèmes de comptes et d'aide",
-            "note": ""
-          },
-          {
-            "id": "cpt",
-            "type": "utilisateur",
-            "zone": "victime",
-            "nom": "Comptes d'étudiants",
-            "note": "Mots de passe réinitialisés"
-          },
-          {
-            "id": "don",
-            "type": "donnees",
-            "zone": "victime",
-            "nom": "Noms et adresses email",
-            "note": "Accessibles"
-          },
-          {
-            "id": "pre",
-            "type": "serveur",
-            "zone": "victime",
-            "nom": "Prestataire tiers",
-            "note": "Données d'aide financière"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "insc",
-            "etape": 1,
-            "texte": "Exploitation d'une faille"
-          },
-          {
-            "de": "insc",
-            "vers": "sys",
-            "etape": 1,
-            "texte": "Accès aux systèmes"
-          },
-          {
-            "de": "sys",
-            "vers": "cpt",
-            "etape": 2,
-            "texte": "Réinitialisation des mots de passe"
-          },
-          {
-            "de": "sys",
-            "vers": "don",
-            "etape": 3,
-            "texte": "Accès aux données d'inscription"
-          },
-          {
-            "de": "att",
-            "vers": "pre",
-            "etape": 4,
-            "texte": "Brèche distincte jugée liée"
-          }
-        ]
-      },
-      "limites": "College Board n'a pas indiqué combien de comptes sont touchés, seulement une petite partie des utilisateurs ; la source ne nomme pas la faille ni depuis quand l'accès existait [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Non identifié, aucune revendication ; selon College Board, la faille aurait été découverte avec des outils d'intelligence artificielle [1]"
-      ],
-      "cibles": [
-        "Étudiants utilisant les services de College Board ; réinitialisations prévues aussi pour les surveillants d'examen et autres professionnels de la plateforme [1]",
-        "Services d'aide financière utilisés par les universités pour évaluer l'éligibilité des étudiants [1]"
-      ],
-      "abreviations": [],
-      "sources": [
-        {
-          "titre": "College Board confirms data breach after unauthorized password changes",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/",
-          "date": "2026-11-28",
-          "image": "https://www.bleepstatic.com/content/hl-images/2026/11/28/0_college-board-attack.jpg"
         }
       ]
     },
@@ -58209,221 +58437,6 @@
           "url": "https://thehackernews.com/2026/10/flax-typhoon-exploits-five-flaws-as.html",
           "date": "2026-10-09",
           "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj7eHv-Bv5ZZISuomW-aV50jkJ7Aqg-S56iEuV2y8Kl9w7SB4cp-zTDj8WicvMzPcw5tXuq-o5rIG0KPPmKxPZPcR5V47hVwbGvi7aLNE_1wgq_iDkNERTzz5kc9ivagiHEKM9BcsYjJRRB0_HWk_gsi9jzHudV_-4Ax4dUFaV5vpDlUnW2PywmEZHzN8mm/s1700-nu-rw-lo-l85-e365/kevs.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-09-cctld-gh-sl-as-google",
-      "title": "Détournement des domaines nationaux .gh, .sl et .as : certificats HTTPS obtenus pour des domaines Google",
-      "created": "2026-10-09T12:30:00+00:00",
-      "updated": "2026-10-09T12:30:00+00:00",
-      "version": 1,
-      "resume": "Des attaquants ont détourné les suffixes de domaine .gh, .sl et .as et obtenu des certificats HTTPS pour plusieurs domaines Google et d'autres organisations [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Non précisé par les sources [1]."
-        },
-        {
-          "etape": "Prise de contrôle",
-          "texte": "Détournement des suffixes nationaux .gh, .sl et .as → contrôle des domaines placés sous ces suffixes [1]."
-        },
-        {
-          "etape": "Falsification du DNS",
-          "texte": "Modification des enregistrements DNS faisant autorité → contrôle de la résolution des domaines concernés [1]."
-        },
-        {
-          "etape": "Certificats frauduleux",
-          "texte": "Obtention de certificats HTTPS pour des domaines Google et d'autres organisations [1]."
-        },
-        {
-          "etape": "Réaction de Google",
-          "texte": "Blocage des certificats dans Chrome et révocation avec les autorités émettrices ; les journaux de transparence révèlent d'autres organisations touchées [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "reg",
-            "type": "inconnu",
-            "zone": "internet",
-            "nom": "Registres .gh, .sl, .as",
-            "note": ""
-          },
-          {
-            "id": "dns",
-            "type": "serveur",
-            "zone": "internet",
-            "nom": "DNS des domaines visés",
-            "note": "Enregistrements modifiés"
-          },
-          {
-            "id": "ca",
-            "type": "cloud",
-            "zone": "internet",
-            "nom": "Autorités de certification",
-            "note": "Certificats émis"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "reg",
-            "etape": 2,
-            "texte": "Détournement des suffixes nationaux"
-          },
-          {
-            "de": "reg",
-            "vers": "dns",
-            "etape": 3,
-            "texte": "Modification des enregistrements DNS"
-          },
-          {
-            "de": "att",
-            "vers": "ca",
-            "etape": 4,
-            "texte": "Obtention de certificats HTTPS"
-          }
-        ]
-      },
-      "limites": "Les sources ne disent ni comment les registres ont été compromis, ni qui est l'acteur, ni quelles autres organisations sont touchées [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Non nommé par la source [1]"
-      ],
-      "cibles": [
-        "Domaines Google ; autres organisations non nommées, dont des marques mondiales et des services en ligne populaires [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "DNS",
-          "definition": "Système qui traduit un nom de domaine en adresse IP"
-        },
-        {
-          "sigle": "HTTPS",
-          "definition": "Version chiffrée du protocole web, prouvée par un certificat"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "Google Domains Impacted by Recent ccTLD Hijacks",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/google-domains-impacted-by-recent-cctld-domain-hijacks/",
-          "date": "2026-10-09",
-          "image": "https://www.securityweek.com/wp-content/uploads/2026/05/Underminr-DNS-vulnerability.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-09-poellm-poeme-github",
-      "title": "PoeLLM : un botnet cache l'adresse de son serveur de contrôle dans un poème GitHub",
-      "created": "2026-10-09T12:30:00+00:00",
-      "updated": "2026-10-09T12:30:00+00:00",
-      "version": 1,
-      "resume": "Le logiciel malveillant PoeLLM, actif depuis au moins avril 2026, vise des services exposés d'IA et open source pour miner de la cryptomonnaie et étendre son botnet [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Ciblage de services exposés (LiteLLM, Ollama, Gotenberg, Gitea) ; le mode d'intrusion n'est pas précisé [1]."
-        },
-        {
-          "etape": "Localisation du contrôle",
-          "texte": "Les machines infectées extraient quatre mots d'un poème hébergé sur GitHub → conversion en adresse IP du serveur de contrôle [1]."
-        },
-        {
-          "etape": "Changement de serveur",
-          "texte": "L'opérateur modifie les mots du poème → changement de serveur sans toucher aux machines infectées [1]."
-        },
-        {
-          "etape": "Objectif",
-          "texte": "Minage de cryptomonnaie et extension du botnet [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant (opérateur PoeLLM)",
-            "note": ""
-          },
-          {
-            "id": "svc",
-            "type": "serveur",
-            "zone": "expose",
-            "nom": "Services IA et open source",
-            "note": "LiteLLM, Ollama, Gitea"
-          },
-          {
-            "id": "gh",
-            "type": "application",
-            "zone": "internet",
-            "nom": "Poème sur GitHub",
-            "note": "Modifié 11 fois"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "svc",
-            "etape": 1,
-            "texte": "Ciblage de services exposés"
-          },
-          {
-            "de": "svc",
-            "vers": "gh",
-            "etape": 2,
-            "texte": "Quatre mots lus dans le poème"
-          },
-          {
-            "de": "att",
-            "vers": "gh",
-            "etape": 3,
-            "texte": "Mots modifiés pour changer de serveur"
-          }
-        ]
-      },
-      "limites": "La source ne précise ni la faille utilisée, ni le nombre de machines infectées [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Opérateur supposé parler italien, qui a modifié le poème 11 fois [1]"
-      ],
-      "cibles": [
-        "Machines disposant de services d'IA ou open source exposés ; nombre non précisé [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "botnet",
-          "definition": "Réseau de machines infectées contrôlées à distance par un attaquant"
-        },
-        {
-          "sigle": "IA",
-          "definition": "Intelligence artificielle : programmes capables de tâches dites intelligentes"
-        },
-        {
-          "sigle": "IP",
-          "definition": "Internet Protocol : adresse qui identifie une machine sur un réseau"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "In Other News: AI Used in Korean Bank Breaches, Poem-Guided Botnet, Empire Admin Gets 40 Years",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/in-other-news-ai-used-in-korean-bank-breaches-poem-guided-botnet-empire-admin-gets-40-years/",
-          "date": "2026-10-09",
-          "image": "https://www.securityweek.com/wp-content/uploads/2023/10/cybersecurity-news.jpg"
         }
       ]
     }

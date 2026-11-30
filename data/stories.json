@@ -2,6 +2,314 @@
   "stories": [
     {
       "schema": 3,
+      "id": "2026-11-30-easydns-compte-aws-donnees-clients",
+      "title": "easyDNS : intrusion via un système de surveillance interne, données clients et clés AWS volées",
+      "created": "2026-11-30T09:10:00+00:00",
+      "updated": "2026-11-30T09:10:00+00:00",
+      "version": 1,
+      "resume": "Le bureau d'enregistrement de noms de domaine canadien easyDNS a été piraté : données personnelles et clés AWS de clients ont été volées, et des mots de passe de messagerie hachés ont été exposés [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Accès à un système de surveillance interne le 25 novembre au matin → commandes lancées sur plusieurs serveurs grâce à ses fonctions d'administration [1]."
+        },
+        {
+          "etape": "Vol de données",
+          "texte": "Plus tard le même jour, copie de tables de la base de données clients et lecture de clés d'API AWS [1]."
+        },
+        {
+          "etape": "Abus des clés",
+          "texte": "Connexion non autorisée au compte AWS d'easyDNS et usage de clés AWS de clients, constatés le 26 novembre au matin [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": "Non identifié"
+          },
+          {
+            "id": "mon",
+            "type": "serveur",
+            "zone": "victime",
+            "nom": "Système de surveillance interne",
+            "note": "Point d'entrée"
+          },
+          {
+            "id": "srv",
+            "type": "postes",
+            "zone": "victime",
+            "nom": "Serveurs d'easyDNS",
+            "note": "Commandes exécutées"
+          },
+          {
+            "id": "db",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Base de données clients",
+            "note": "Tables copiées"
+          },
+          {
+            "id": "aws",
+            "type": "cloud",
+            "zone": "victime",
+            "nom": "Compte AWS d'easyDNS",
+            "note": "Clés clients stockées"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "mon",
+            "etape": 1,
+            "texte": "Accès au système de surveillance"
+          },
+          {
+            "de": "mon",
+            "vers": "srv",
+            "etape": 1,
+            "texte": "Commandes lancées via les fonctions d'administration"
+          },
+          {
+            "de": "srv",
+            "vers": "db",
+            "etape": 2,
+            "texte": "Copie de tables clients"
+          },
+          {
+            "de": "att",
+            "vers": "aws",
+            "etape": 3,
+            "texte": "Connexion non autorisée, clés clients utilisées"
+          }
+        ]
+      },
+      "limites": "La source ne précise ni comment les attaquants ont obtenu l'accès au système de surveillance interne, ni leur identité [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [],
+      "cibles": [
+        "Environ 100 000 utilisateurs actifs prévenus, ainsi qu'environ 550 autres clients, prévenus dès le 26 novembre, pour quelque 600 clés AWS [1]",
+        "28 941 boîtes easyMail dont les mots de passe, hachés sans sel, ont été exposés [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "AWS",
+          "definition": "Amazon Web Services : plateforme d'informatique en nuage d'Amazon"
+        },
+        {
+          "sigle": "API",
+          "definition": "Interface de programmation permettant à un logiciel d'appeler un service"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "easyDNS data breach exposes customer personal info, AWS keys",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/easydns-data-breach-exposes-customer-personal-info-aws-keys/",
+          "date": "2026-11-30",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/11/30/easyDNS-headpic.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-11-30-godfather-tech-android-banques",
+      "title": "Godfather Tech : logiciel malveillant Android vendu sur Telegram contre 182 banques, avec tri des victimes par IA",
+      "created": "2026-11-30T09:10:00+00:00",
+      "updated": "2026-11-30T09:10:00+00:00",
+      "version": 1,
+      "resume": "Selon CloudSEK, le logiciel malveillant Android Godfather Tech, vendu sur Telegram, imite 182 banques et 38 plateformes crypto et de paiement pour voler identifiants et argent, et utilise l'IA pour repérer les victimes les plus riches [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Applications piégées produites par un générateur, diffusées avec des thèmes adultes, rencontres, streaming ou jeux d'argent et des leurres comme Google Chrome ou Google Play [1]."
+        },
+        {
+          "etape": "Prise de contrôle",
+          "texte": "Demande des accès accessibilité, SMS, notifications et administrateur de l'appareil, ainsi que des permissions de démarrage automatique et d'arrière-plan propres à chaque fabricant [1]."
+        },
+        {
+          "etape": "Repérage des cibles",
+          "texte": "Liste des applications installées envoyée au panneau de contrôle pour la comparer aux banques visées ; SMS soumis à un modèle d'IA pour estimer la situation financière [1]."
+        },
+        {
+          "etape": "Vol d'identifiants",
+          "texte": "Fausse page superposée à l'application bancaire ouverte → vol d'identifiants, numéros de carte, codes de paiement ou phrases de récupération de portefeuille [1]."
+        },
+        {
+          "etape": "Fraude",
+          "texte": "Contrôle de l'écran à distance et codes à usage unique interceptés ; code de paiement collecté pour autoriser des virements frauduleux [1]."
+        },
+        {
+          "etape": "Effacement des traces",
+          "texte": "Icône masquée, désinstallation entravée et commande « destroy » envoyée depuis le panneau de contrôle pour effacer les traces [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Opérateur Godfather Tech",
+            "note": "Panneau de contrôle"
+          },
+          {
+            "id": "tel",
+            "type": "poste",
+            "zone": "victime",
+            "nom": "Téléphone Android de la victime",
+            "note": "Application piégée"
+          },
+          {
+            "id": "bk",
+            "type": "application",
+            "zone": "victime",
+            "nom": "Applications bancaires et crypto",
+            "note": "Fausse page superposée"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "tel",
+            "etape": 1,
+            "texte": "Application piégée diffusée par des leurres"
+          },
+          {
+            "de": "tel",
+            "vers": "att",
+            "etape": 3,
+            "texte": "Liste des applications installées envoyée"
+          },
+          {
+            "de": "tel",
+            "vers": "bk",
+            "etape": 4,
+            "texte": "Fausse page volant les identifiants"
+          },
+          {
+            "de": "att",
+            "vers": "tel",
+            "etape": 5,
+            "texte": "Contrôle à distance, virements frauduleux"
+          }
+        ]
+      },
+      "limites": "La source ne dit pas si des victimes réelles de Godfather Tech ont été constatées [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Vendeur « Godfather Tech » sur Telegram ; son logiciel est distinct de GodFather, cheval de Troie bancaire Android actif depuis fin 2022 [1]",
+        "Outil lié à Flying Eagle, constructeur d'applications malveillantes dont le code source a été volé début 2026 [1]"
+      ],
+      "cibles": [
+        "182 banques dans 56 pays et territoires et 38 plateformes crypto et de paiement, dont JPMorgan Chase, Bank of America, Binance et Coinbase [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "SMS",
+          "definition": "Short Message Service : message texte reçu sur un téléphone"
+        },
+        {
+          "sigle": "IA",
+          "definition": "Intelligence artificielle"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Android Malware Targets 182 Banks and Uses AI to Find Victims With the Most Money",
+          "site": "The Hacker News",
+          "url": "https://thehackernews.com/2026/11/android-malware-targets-182-banks-and.html",
+          "date": "2026-11-30",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjdXD_6WFJuQRa-JsiOMUM5sTWr6pK5VGRLdNfvn3leJlrHqI04TAgHA2Y6SuCVKVrGy-rTe83tiaNHAYqfdjjtg6bdHg6e17LIrBqO0ff3nSX3ZHvAYO0msokLYC4neEAO-NWHpoiUUwJkxVdz4JvE1s6uTEd8vmf9Kpesn9DTil5gwMZ8L8LS1jMBnNBH/s1700-nu-rw-lo-l85-e365/android-trojan.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-11-27-dwp-royaume-uni-services-hors-ligne",
+      "title": "Royaume-Uni : le ministère du Travail et des Pensions coupe des services en ligne après un incident de cybersécurité",
+      "created": "2026-11-27T11:07:00+00:00",
+      "updated": "2026-11-30T09:10:00+00:00",
+      "version": 2,
+      "resume": "Le ministère britannique du Travail et des Pensions (DWP) a coupé des services en ligne après une cyberattaque délibérée ; selon lui, rien n'indique que des données personnelles aient été compromises, et les paiements continuent [1, 2].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Tentative d'accès non autorisé aux systèmes du ministère, détectée un jeudi soir ; vecteur non précisé [2]."
+        },
+        {
+          "etape": "Réponse de la victime",
+          "texte": "Mise hors ligne par précaution de plusieurs services, certains encore coupés le samedi ; enquête et rétablissement menés avec le NCSC et le Government Cyber Coordination Centre [1, 2]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": "Non identifié"
+          },
+          {
+            "id": "dwp",
+            "type": "inconnu",
+            "zone": "victime",
+            "nom": "Systèmes du DWP",
+            "note": "Services coupés"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "dwp",
+            "etape": 1,
+            "texte": "Tentative d'accès non autorisé, vecteur non précisé"
+          }
+        ]
+      },
+      "limites": "Les sources ne précisent ni le vecteur, ni l'auteur, ni les services coupés, ni si la tentative d'accès a réussi [1, 2].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [],
+      "cibles": [
+        "Department for Work and Pensions, premier ministère britannique par les dépenses, chargé des retraites d'État et de plusieurs prestations [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "DWP",
+          "definition": "Department for Work and Pensions : ministère britannique du Travail et des Pensions"
+        },
+        {
+          "sigle": "NCSC",
+          "definition": "National Cyber Security Centre : agence britannique de cybersécurité"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "British government takes services offline following ‘cyber incident’",
+          "site": "The Record",
+          "url": "https://therecord.media/uk-department-work-pensions-cyber-incident",
+          "date": "2026-11-27",
+          "image": "https://cms.therecord.media/uploads/Screenshot_2026_11_27_at_10_31_16_df724c9ca7.png"
+        },
+        {
+          "titre": "UK’s Biggest-Spending Government Department Confirms It Was Hit by a Cyberattack",
+          "site": "SecurityWeek",
+          "url": "https://www.securityweek.com/uks-biggest-spending-government-department-confirms-it-was-hit-by-a-cyberattack/",
+          "date": "2026-11-30",
+          "image": "https://www.securityweek.com/wp-content/uploads/2025/06/UK_Cyberwarfare.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
       "id": "2026-11-29-new-balance-japon-fuite-clients",
       "title": "New Balance Japon : une fuite chez un tiers expose 3,74 millions de fiches clients de la boutique en ligne",
       "created": "2026-11-29T16:20:00+00:00",
@@ -72,6 +380,81 @@
           "url": "https://www.bleepingcomputer.com/news/security/new-balance-japan-suffers-breach-exposing-37-million-customer-records/",
           "date": "2026-11-29",
           "image": "https://www.bleepstatic.com/content/hl-images/2026/11/27/newbalance.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-11-27-us-air-force-cloud-one",
+      "title": "Armée de l'air américaine : la plateforme Cloud One aurait été piratée via une faille logicielle",
+      "created": "2026-11-27T16:10:00+00:00",
+      "updated": "2026-11-29T09:20:00+00:00",
+      "version": 2,
+      "resume": "Selon Reuters, des pirates ont pénétré Cloud One, plateforme infonuagique de l'armée de l'air américaine ; un vol de données n'est pas établi [1]. Selon une source anonyme, aucun système critique ou classifié n'a été touché [2].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Exploitation d'une faille logicielle non identifiée, selon une source de Reuters [1]."
+        },
+        {
+          "etape": "Découverte",
+          "texte": "Intrusion découverte lors d'une mise à niveau de la plateforme, mise à niveau qui perturbe les migrations d'applications et les mises à jour logicielles [1]."
+        },
+        {
+          "etape": "Réponse",
+          "texte": "Le commandement cyberdéfensif du Pentagone a neutralisé la menace sur Cloud One, selon une source anonyme [2]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": "Non identifié"
+          },
+          {
+            "id": "c1",
+            "type": "cloud",
+            "zone": "victime",
+            "nom": "Plateforme Cloud One",
+            "note": "Intrusion découverte"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "c1",
+            "etape": 1,
+            "texte": "Exploitation d'une faille logicielle"
+          }
+        ]
+      },
+      "limites": "Les sources ne précisent ni l'auteur, ni les actions des pirates [1, 2]. La première ignore si l'intrusion est liée aux autres piratages fédéraux récents ou si Artex a servi [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Non identifiés [1]"
+      ],
+      "cibles": [
+        "Armée de l'air américaine : Cloud One, utilisée pour opérations, logistique, maintenance, suivi des armes et données du personnel [1, 2]"
+      ],
+      "abreviations": [],
+      "sources": [
+        {
+          "titre": "US Air Force cloud platform reportedly hacked in latest federal breach",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/us-air-force-cloud-platform-reportedly-hacked-in-latest-federal-breach/",
+          "date": "2026-11-27",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/11/27/air-force-red-blue-2.jpg"
+        },
+        {
+          "titre": "Hackers Got Into the Air Force Cloud Computing System but Critical Parts Not Impacted",
+          "site": "SecurityWeek",
+          "url": "https://www.securityweek.com/hackers-got-into-the-air-force-cloud-computing-system-but-critical-parts-not-impacted/",
+          "date": "2026-11-29",
+          "image": "https://www.securityweek.com/wp-content/uploads/2024/03/Pentagon.jpeg"
         }
       ]
     },
@@ -202,6 +585,139 @@
     },
     {
       "schema": 3,
+      "id": "2026-11-27-softwareok-q-dir-desktopok-pieges",
+      "title": "SoftwareOK : les installateurs officiels de Q-Dir et DesktopOK piégés pour installer un logiciel de contrôle à distance",
+      "created": "2026-11-27T12:07:35+00:00",
+      "updated": "2026-11-28T16:07:02+00:00",
+      "version": 2,
+      "resume": "Les programmes d'installation de Q-Dir et DesktopOK diffusés par le site officiel SoftwareOK ont été piégés pour installer un cheval de Troie de contrôle à distance écrit en Python [1, 2].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Installateurs piégés, signés d'un certificat au nom du développeur, sur le site officiel, au téléchargement comme lors des mises à jour → exécution chez l'utilisateur [1, 2]."
+        },
+        {
+          "etape": "Diversion et téléchargement",
+          "texte": "Lancement du vrai logiciel pour réduire les soupçons et, en même temps, téléchargement de 7zr.exe et d'une archive depuis mail.c1a2[.]top [1]."
+        },
+        {
+          "etape": "Installation",
+          "texte": "Extraction de l'archive avec 7zr.exe → cheval de Troie et environnement Python exécutés sur la machine [1]."
+        },
+        {
+          "etape": "Persistance",
+          "texte": "Tâche planifiée se faisant passer pour Microsoft Edge → relance du script py_client_dsv2.py [1]. Désinstaller le logiciel piégé ne garantit pas le retrait du cheval de Troie [2]."
+        },
+        {
+          "etape": "Contrôle à distance",
+          "texte": "Connexion au serveur de commande 8.210.69[.]51 → commandes, code Python, transferts de fichiers et captures d'écran [1]."
+        },
+        {
+          "etape": "Repérage des défenses",
+          "texte": "Processus comparés à une liste de produits de sécurité [1], dont 1 206 noms de processus d'antivirus [2], résultat envoyé au serveur pour agir sans être détectés [1, 2]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": ""
+          },
+          {
+            "id": "site",
+            "type": "application",
+            "zone": "internet",
+            "nom": "Site officiel SoftwareOK",
+            "note": "Installateurs piégés"
+          },
+          {
+            "id": "dl",
+            "type": "serveur",
+            "zone": "internet",
+            "nom": "Serveur mail.c1a2[.]top",
+            "note": "Héberge l'archive"
+          },
+          {
+            "id": "c2",
+            "type": "serveur",
+            "zone": "internet",
+            "nom": "Serveur de commande",
+            "note": "8.210.69[.]51"
+          },
+          {
+            "id": "pc",
+            "type": "poste",
+            "zone": "victime",
+            "nom": "Machine de l'utilisateur",
+            "note": "Tâche planifiée"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "site",
+            "etape": 1,
+            "texte": "Installateurs remplacés par des versions piégées"
+          },
+          {
+            "de": "site",
+            "vers": "pc",
+            "etape": 1,
+            "texte": "Téléchargement ou mise à jour piégée"
+          },
+          {
+            "de": "dl",
+            "vers": "pc",
+            "etape": 2,
+            "texte": "Envoi de 7zr.exe et de l'archive"
+          },
+          {
+            "de": "c2",
+            "vers": "pc",
+            "etape": 5,
+            "texte": "Commandes, fichiers, captures d'écran"
+          },
+          {
+            "de": "pc",
+            "vers": "c2",
+            "etape": 6,
+            "texte": "Liste des produits de sécurité envoyée"
+          }
+        ]
+      },
+      "limites": "Les sources ne disent pas comment les installateurs du site officiel ont été remplacés ni combien d'utilisateurs sont touchés [1, 2]. Des utilisateurs signalaient des problèmes environ deux semaines avant la parution de l'article [2].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Non attribué ; AhnLab relève des commentaires en chinois dans le code [1]"
+      ],
+      "cibles": [
+        "Utilisateurs de Q-Dir 12.83.0.0, 12.84.0.0, 12.85.0.0 et DesktopOK 12.82.0.0, 12.85.0.0 [1, 2]",
+        "Professionnels de l'informatique, utilisateurs avancés et administrateurs système [2]"
+      ],
+      "abreviations": [],
+      "sources": [
+        {
+          "titre": "Hackers Trojanize Official Q-Dir and DesktopOK Downloads to Deliver Remote Access Malware",
+          "site": "The Hacker News",
+          "url": "https://thehackernews.com/2026/11/hackers-trojanize-official-q-dir-and.html",
+          "date": "2026-11-27",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhSXVfewkMqSKHEHRrAVXFHFOsMisOpBVnJ_sWbNNQQXuSWTHU5Y8AZW18gdQq7eI5N4l1dXoeBXVuqGGNClEK0U55LHgLYUxmopN9JHaMrYtrt4QrtWmk3uIvX8FzE2jL7Rf-oOG2fiDzj4g99wYn1Ih9uAOmyD0DtWN7ZqkG5UTd3xRYSRnIurQuT437O/s1700-nu-rw-lo-l85-e365/trojan.jpg"
+        },
+        {
+          "titre": "Q-Dir and DesktopOK Windows utilities compromised to push Python RAT",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/",
+          "date": "2026-11-28",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/11/27/malware.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
       "id": "2026-11-27-pcloud-pass-adresses-exposees",
       "title": "pCloud Pass : cyberattaque, adresses email exposées et tentatives de connexion",
       "created": "2026-11-27T20:20:00+00:00",
@@ -321,6 +837,315 @@
           "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEizySCkvtf5mXH_3zoxzuk-QyEdUnYmspglEsVYdqRITloUFrUDZCQJcwtQG09teFmXo2IJOknOQb7CXhUpjKjGnadD6TuOIvVWIoWmKcaxb8-1uwf-3AiXZPYCFf2RzDkHNZ06d2Q5OS6AcCV7JHjTACCJH2f5aipC8vllpOwj1dSBYQJtqJ_wDc5nXQwU/s1700-nu-rw-lo-l85-e365/pcloud.jpg"
         }
       ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-11-24-drupal-core-cve-2026-132165-kev",
+      "title": "Drupal Core : la faille Fail2Install (CVE-2026-132165) puis CVE-2026-136716 exploitées pour prendre le contrôle de sites",
+      "created": "2026-11-24T22:20:00+00:00",
+      "updated": "2026-11-27T21:06:27+00:00",
+      "version": 8,
+      "resume": "La faille CVE-2026-132165 de l'installeur de Drupal Core permet, sans authentification, de prendre le contrôle d'un site ou d'y exécuter du code, et a été exploitée dès le 19 novembre [2, 3, 4]. Une seconde faille, CVE-2026-136716, est aussi exploitée [5, 7, 8].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Épuisement des ressources du serveur → Drupal croit le site non installé et, grâce à une condition de concurrence, son installeur install.php reprend sur le site existant [4]."
+        },
+        {
+          "etape": "Dépôt du code",
+          "texte": "Base SQLite créée à un chemin finissant par .php sous la racine du site, code PHP saisi comme nom du site → code écrit dans ce fichier [4]."
+        },
+        {
+          "etape": "Neutralisation des protections",
+          "texte": "Faiblesse de gestion des chemins dans une règle de réécriture Apache → fichier accessible malgré le .htaccess par défaut de Drupal [4]."
+        },
+        {
+          "etape": "Prise de contrôle",
+          "texte": "Résultat : exécution de code PHP arbitraire et création d'un compte administrateur contrôlé par l'attaquant [4]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": "Non identifié"
+          },
+          {
+            "id": "web",
+            "type": "serveur",
+            "zone": "victime",
+            "nom": "Serveur du site Drupal",
+            "note": "Installeur relancé"
+          },
+          {
+            "id": "php",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Base SQLite en .php",
+            "note": "Code PHP injecté"
+          },
+          {
+            "id": "adm",
+            "type": "utilisateur",
+            "zone": "victime",
+            "nom": "Compte administrateur",
+            "note": "Créé par l'attaquant"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "web",
+            "etape": 1,
+            "texte": "Ressources épuisées, installeur relancé"
+          },
+          {
+            "de": "web",
+            "vers": "php",
+            "etape": 2,
+            "texte": "Base SQLite créée avec code PHP"
+          },
+          {
+            "de": "att",
+            "vers": "php",
+            "etape": 3,
+            "texte": "Accès direct via faiblesse de réécriture Apache"
+          },
+          {
+            "de": "php",
+            "vers": "adm",
+            "etape": 4,
+            "texte": "Code PHP exécuté, compte administrateur créé"
+          }
+        ]
+      },
+      "limites": "Les sources ne précisent ni les attaquants, ni les victimes, ni le nombre de sites touchés [1, 2, 3, 4, 5, 6, 7], ni comment CVE-2026-136716 est exploitée [5, 6, 7].",
+      "cves": [
+        {
+          "id": "CVE-2026-132165",
+          "explication": "Drupal Core, installeur : échec non sécurisé permettant sans authentification de prendre le contrôle d'un site ou d'exécuter du code ; CVSS 9,8 [4], « très critique » [2]."
+        },
+        {
+          "id": "CVE-2026-136716",
+          "explication": "Drupal Core : contournement d'accès ; des sites dans un état d'installation incomplet, même en production, restent exposés à une prise de contrôle [5, 6, 7] ; gravité CMSS 21 sur 25 [6]."
+        }
+      ],
+      "mitre": [],
+      "acteurs": [],
+      "cibles": [
+        "Sites utilisant Drupal Core ; victimes et nombre de sites non précisés [1, 2, 3]",
+        "Environ 55 800 sites Drupal exposés sur Internet, et 31 500 services sur des branches vulnérables à CVE-2026-132165, selon StepSecurity [5]",
+        "Sites ayant laissé leur installeur accessible à distance après le premier avis de Drupal, possiblement compromis selon l'éditeur [7]",
+        "La CISA a ajouté CVE-2026-136716 à son catalogue des failles exploitées le 27 novembre 2026 ; victimes non précisées [8]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "CISA",
+          "definition": "Agence américaine de cybersécurité et de sécurité des infrastructures"
+        },
+        {
+          "sigle": "PHP",
+          "definition": "Langage de programmation utilisé pour les sites web, exécuté par le serveur"
+        },
+        {
+          "sigle": "SQLite",
+          "definition": "Base de données stockée dans un simple fichier"
+        },
+        {
+          "sigle": "CVSS",
+          "definition": "Common Vulnerability Scoring System : note de gravité d'une faille sur 10"
+        },
+        {
+          "sigle": "CMSS",
+          "definition": "Common Misuse Scoring System : note de gravité utilisée dans les avis de Drupal"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+          "site": "CISA Advisories",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/11/24/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+          "date": "2026-11-24"
+        },
+        {
+          "titre": "Drupal Flaw Found by Anthropic Scanner Exploited in Attacks",
+          "site": "SecurityWeek",
+          "url": "https://www.securityweek.com/drupal-flaw-found-by-anthropic-scanner-exploited-in-attacks/",
+          "date": "2026-11-25",
+          "image": "https://www.securityweek.com/wp-content/uploads/2026/05/Drupal.jpg"
+        },
+        {
+          "titre": "Hackers now exploit critical Drupal RCE flaw to hijack sites",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-now-exploit-critical-drupal-rce-flaw-to-hijack-sites/",
+          "date": "2026-11-25",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/11/19/Drupal-headpic.jpg"
+        },
+        {
+          "titre": "Drupal Fail2Install Exploit Details Emerge as Critical RCE Flaw Faces Active Exploitation",
+          "site": "The Hacker News",
+          "url": "https://thehackernews.com/2026/11/drupal-fail2install-exploit-details.html",
+          "date": "2026-11-25",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhbChdPRqvJHt9cIG4Z1W9o12tl4thtxIDNNcntDjmIytSIC1PWvOytT0JjY0OJtnba6UVJcEmqNxgOMuWxX2pvNJzjQ70-CIeruqZEDdgaDG66Lv2T6lLMv8cEhrXRie1gcaLz6OoNw6f2822s2yz8jl958kok6WpHmZ7p_n3TRWTdEWSpr1le5T28kFQO/s1700-nu-rw-lo-l85-e365/drupal.gif"
+        },
+        {
+          "titre": "Drupal Warns of New Highly Critical Site Takeover Vulnerability Under Active Exploitation",
+          "site": "The Hacker News",
+          "url": "https://thehackernews.com/2026/11/drupal-warns-of-new-highly-critical.html",
+          "date": "2026-11-26",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiy2EcytpsKiKLhUfvQEADKBG6Ht2NprR2VIhIXPJcNQMIGqKT20l0afBPUVhehKFhRzpkHvl3Qu_qaPjFL3L4UsLYH3L4C1DM63zqskhJV1UAjaPqONaEbNkBFsxVDX2jpPZrMym52WvBx2pHktUiRfdXOcp_23xjTdUOxxjxJtI906XLMmw258Bjah1J2/s1700-nu-rw-lo-l85-e365/drupal-rce.png"
+        },
+        {
+          "titre": "Drupal Installer Patch Left a Gap Attackers Are Already Exploiting",
+          "site": "SecurityWeek",
+          "url": "https://www.securityweek.com/drupal-installer-patch-left-a-gap-attackers-are-already-exploiting/",
+          "date": "2026-11-26",
+          "image": "https://www.securityweek.com/wp-content/uploads/2026/05/Drupal.jpg"
+        },
+        {
+          "titre": "Drupal warns of new site takeover flaw exploited in attacks",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/drupal-warns-of-new-access-bypass-flaw-exploited-in-attacks/",
+          "date": "2026-11-27",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/11/27/Drupal_headpic.jpg"
+        },
+        {
+          "titre": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+          "site": "CISA Advisories",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/11/27/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+          "date": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-11-25-geoserver-failles-exploitees",
+      "title": "GeoServer : deux failles récemment corrigées exploitées, des chaînes d'exécution de code sans authentification décrites",
+      "resume": "watchTowr observe des tentatives d'exploitation de deux failles récemment corrigées de GeoServer ; des chercheurs de Rapid7 et d'Eye Security décrivent comment les enchaîner jusqu'à l'exécution de code sans authentification [1, 2].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Exploitation de CVE-2026-120705 et CVE-2026-129243, sans authentification ; sondes d'erreur créant puis appelant des requêtes stockées pour vérifier la vulnérabilité [1, 2]."
+        },
+        {
+          "etape": "Scénario des chercheurs",
+          "texte": "Non observé : fichiers de clé et mot de passe lus, cookie administrateur forgé, puis code exécuté via une base de données téléversée [1]."
+        },
+        {
+          "etape": "Scénario d'Eye Security",
+          "texte": "Non observé : CVE-2026-120705, CVE-2026-129245 et CVE-2026-120704 enchaînées → exécution de code sans authentification sous Linux et Windows [2]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquants",
+            "note": "Non nommés"
+          },
+          {
+            "id": "geo",
+            "type": "application",
+            "zone": "victime",
+            "nom": "Serveur GeoServer",
+            "note": "Non mis à jour"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "geo",
+            "etape": 1,
+            "texte": "Sondes créant et appelant des requêtes stockées"
+          },
+          {
+            "de": "att",
+            "vers": "geo",
+            "etape": 2,
+            "texte": "Scénario non observé : cookie administrateur forgé, code exécuté"
+          },
+          {
+            "de": "att",
+            "vers": "geo",
+            "etape": 3,
+            "texte": "Scénario non observé : trois failles enchaînées, code exécuté"
+          }
+        ]
+      },
+      "limites": "Les sources ne décrivent aucune compromission réelle ni victime ; watchTowr n'a signalé aucune exécution de code réussie, les chaînes complètes restent des scénarios de chercheurs [1, 2].",
+      "cves": [
+        {
+          "id": "CVE-2026-120705",
+          "explication": "GeoServer : injection XML permettant, sans authentification, de lire des fichiers et d'envoyer des requêtes sortantes, gravité 8,6 sur 10 [1, 2] ; exploitée dans la nature [1, 2, 3]."
+        },
+        {
+          "id": "CVE-2026-129243",
+          "explication": "GeoServer : contrôle d'accès contourné permettant d'appeler des opérations réservées aux administrateurs, gravité 8,8 sur 10 [1, 2] ; exploitée dans la nature [1, 2, 3]."
+        },
+        {
+          "id": "CVE-2026-129245",
+          "explication": "GeoServer : clé de signature codée en dur pour la connexion persistante, permettant de forger une authentification administrateur, gravité 9,2 sur 10 [1]."
+        },
+        {
+          "id": "CVE-2026-129244",
+          "explication": "GeoServer : l'erreur d'une requête stockée révèle le chemin du répertoire de données, gravité 6,9 sur 10 [1]."
+        },
+        {
+          "id": "CVE-2026-120704",
+          "explication": "GeoServer : un administrateur peut exécuter du code arbitraire avec les droits du processus GeoServer, gravité 7,2 sur 10 [1]."
+        },
+        {
+          "id": "CVE-2026-129242",
+          "explication": "GeoServer : désérialisation permettant à un administrateur d'exécuter du code, gravité 8,6 sur 10 [1]."
+        }
+      ],
+      "mitre": [],
+      "acteurs": [],
+      "cibles": [
+        "Serveurs GeoServer non mis à jour vers 2.27.7, 2.28.6 ou 3.0.2 ; victimes non précisées [1]",
+        "Plus de 3 000 instances GeoServer accessibles sur Internet, selon Eye Security [2]",
+        "La CISA a ajouté CVE-2026-120705 et CVE-2026-129243 à son catalogue des failles exploitées le 27 novembre 2026 ; victimes non précisées [3]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "XML",
+          "definition": "Format de texte balisé servant à structurer et échanger des données"
+        },
+        {
+          "sigle": "CISA",
+          "definition": "Agence américaine de cybersécurité et de sécurité des infrastructures"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Hackers Exploit Two GeoServer Flaws as Researchers Warn of Unauthenticated RCE Chains",
+          "site": "The Hacker News",
+          "url": "https://thehackernews.com/2026/11/hackers-exploit-two-geoserver-flaws-as.html",
+          "date": "2026-11-25",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhi8jBS9UW1bUouUo2cLun5A5rtqPOFJoVQctV4ZsoX9uuMottAxM0HLjLZrvTVGU1GtrewszjOwVMBkvHgyFIBsOndc049nwMidNiVnnoKCOePOhy-XDsjiVjxFvubbxn-Z6ca8VJAxxgLmyQ9KGYBRMWV5GP2et02dmXzcG3jKJw1p_njPdaPuJAaxAz1/s1700-nu-rw-lo-l85-e365/geoserver.png"
+        },
+        {
+          "titre": "Two Newly Disclosed GeoServer Vulnerabilities Under Attack",
+          "site": "SecurityWeek",
+          "url": "https://www.securityweek.com/two-newly-disclosed-geoserver-vulnerabilities-under-attack/",
+          "date": "2026-11-25",
+          "image": "https://www.securityweek.com/wp-content/uploads/2024/04/Vulnerability-Databases.jpg"
+        },
+        {
+          "titre": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+          "site": "CISA Advisories",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/11/27/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+          "date": "2026-11-27"
+        }
+      ],
+      "created": "2026-11-25T14:20:00+00:00",
+      "updated": "2026-11-27T21:06:27+00:00",
+      "version": 3
     },
     {
       "schema": 3,
@@ -759,81 +1584,6 @@
     },
     {
       "schema": 3,
-      "id": "2026-11-27-us-air-force-cloud-one",
-      "title": "Armée de l'air américaine : la plateforme Cloud One aurait été piratée via une faille logicielle",
-      "created": "2026-11-27T16:10:00+00:00",
-      "updated": "2026-11-29T09:20:00+00:00",
-      "version": 2,
-      "resume": "Selon Reuters, des pirates ont pénétré Cloud One, plateforme infonuagique de l'armée de l'air américaine ; un vol de données n'est pas établi [1]. Selon une source anonyme, aucun système critique ou classifié n'a été touché [2].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Exploitation d'une faille logicielle non identifiée, selon une source de Reuters [1]."
-        },
-        {
-          "etape": "Découverte",
-          "texte": "Intrusion découverte lors d'une mise à niveau de la plateforme, mise à niveau qui perturbe les migrations d'applications et les mises à jour logicielles [1]."
-        },
-        {
-          "etape": "Réponse",
-          "texte": "Le commandement cyberdéfensif du Pentagone a neutralisé la menace sur Cloud One, selon une source anonyme [2]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": "Non identifié"
-          },
-          {
-            "id": "c1",
-            "type": "cloud",
-            "zone": "victime",
-            "nom": "Plateforme Cloud One",
-            "note": "Intrusion découverte"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "c1",
-            "etape": 1,
-            "texte": "Exploitation d'une faille logicielle"
-          }
-        ]
-      },
-      "limites": "Les sources ne précisent ni l'auteur, ni les actions des pirates [1, 2]. La première ignore si l'intrusion est liée aux autres piratages fédéraux récents ou si Artex a servi [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Non identifiés [1]"
-      ],
-      "cibles": [
-        "Armée de l'air américaine : Cloud One, utilisée pour opérations, logistique, maintenance, suivi des armes et données du personnel [1, 2]"
-      ],
-      "abreviations": [],
-      "sources": [
-        {
-          "titre": "US Air Force cloud platform reportedly hacked in latest federal breach",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/us-air-force-cloud-platform-reportedly-hacked-in-latest-federal-breach/",
-          "date": "2026-11-27",
-          "image": "https://www.bleepstatic.com/content/hl-images/2026/11/27/air-force-red-blue-2.jpg"
-        },
-        {
-          "titre": "Hackers Got Into the Air Force Cloud Computing System but Critical Parts Not Impacted",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/hackers-got-into-the-air-force-cloud-computing-system-but-critical-parts-not-impacted/",
-          "date": "2026-11-29",
-          "image": "https://www.securityweek.com/wp-content/uploads/2024/03/Pentagon.jpeg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
       "id": "2026-11-27-japon-mext-systeme-marches-publics",
       "title": "Japon : le ministère de l'Éducation signale l'intrusion de pirates dans son système de marchés publics",
       "created": "2026-11-27T15:30:00+00:00",
@@ -1146,139 +1896,6 @@
     },
     {
       "schema": 3,
-      "id": "2026-11-27-softwareok-q-dir-desktopok-pieges",
-      "title": "SoftwareOK : les installateurs officiels de Q-Dir et DesktopOK piégés pour installer un logiciel de contrôle à distance",
-      "created": "2026-11-27T12:07:35+00:00",
-      "updated": "2026-11-28T16:07:02+00:00",
-      "version": 2,
-      "resume": "Les programmes d'installation de Q-Dir et DesktopOK diffusés par le site officiel SoftwareOK ont été piégés pour installer un cheval de Troie de contrôle à distance écrit en Python [1, 2].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Installateurs piégés, signés d'un certificat au nom du développeur, sur le site officiel, au téléchargement comme lors des mises à jour → exécution chez l'utilisateur [1, 2]."
-        },
-        {
-          "etape": "Diversion et téléchargement",
-          "texte": "Lancement du vrai logiciel pour réduire les soupçons et, en même temps, téléchargement de 7zr.exe et d'une archive depuis mail.c1a2[.]top [1]."
-        },
-        {
-          "etape": "Installation",
-          "texte": "Extraction de l'archive avec 7zr.exe → cheval de Troie et environnement Python exécutés sur la machine [1]."
-        },
-        {
-          "etape": "Persistance",
-          "texte": "Tâche planifiée se faisant passer pour Microsoft Edge → relance du script py_client_dsv2.py [1]. Désinstaller le logiciel piégé ne garantit pas le retrait du cheval de Troie [2]."
-        },
-        {
-          "etape": "Contrôle à distance",
-          "texte": "Connexion au serveur de commande 8.210.69[.]51 → commandes, code Python, transferts de fichiers et captures d'écran [1]."
-        },
-        {
-          "etape": "Repérage des défenses",
-          "texte": "Processus comparés à une liste de produits de sécurité [1], dont 1 206 noms de processus d'antivirus [2], résultat envoyé au serveur pour agir sans être détectés [1, 2]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "site",
-            "type": "application",
-            "zone": "internet",
-            "nom": "Site officiel SoftwareOK",
-            "note": "Installateurs piégés"
-          },
-          {
-            "id": "dl",
-            "type": "serveur",
-            "zone": "internet",
-            "nom": "Serveur mail.c1a2[.]top",
-            "note": "Héberge l'archive"
-          },
-          {
-            "id": "c2",
-            "type": "serveur",
-            "zone": "internet",
-            "nom": "Serveur de commande",
-            "note": "8.210.69[.]51"
-          },
-          {
-            "id": "pc",
-            "type": "poste",
-            "zone": "victime",
-            "nom": "Machine de l'utilisateur",
-            "note": "Tâche planifiée"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "site",
-            "etape": 1,
-            "texte": "Installateurs remplacés par des versions piégées"
-          },
-          {
-            "de": "site",
-            "vers": "pc",
-            "etape": 1,
-            "texte": "Téléchargement ou mise à jour piégée"
-          },
-          {
-            "de": "dl",
-            "vers": "pc",
-            "etape": 2,
-            "texte": "Envoi de 7zr.exe et de l'archive"
-          },
-          {
-            "de": "c2",
-            "vers": "pc",
-            "etape": 5,
-            "texte": "Commandes, fichiers, captures d'écran"
-          },
-          {
-            "de": "pc",
-            "vers": "c2",
-            "etape": 6,
-            "texte": "Liste des produits de sécurité envoyée"
-          }
-        ]
-      },
-      "limites": "Les sources ne disent pas comment les installateurs du site officiel ont été remplacés ni combien d'utilisateurs sont touchés [1, 2]. Des utilisateurs signalaient des problèmes environ deux semaines avant la parution de l'article [2].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Non attribué ; AhnLab relève des commentaires en chinois dans le code [1]"
-      ],
-      "cibles": [
-        "Utilisateurs de Q-Dir 12.83.0.0, 12.84.0.0, 12.85.0.0 et DesktopOK 12.82.0.0, 12.85.0.0 [1, 2]",
-        "Professionnels de l'informatique, utilisateurs avancés et administrateurs système [2]"
-      ],
-      "abreviations": [],
-      "sources": [
-        {
-          "titre": "Hackers Trojanize Official Q-Dir and DesktopOK Downloads to Deliver Remote Access Malware",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/11/hackers-trojanize-official-q-dir-and.html",
-          "date": "2026-11-27",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhSXVfewkMqSKHEHRrAVXFHFOsMisOpBVnJ_sWbNNQQXuSWTHU5Y8AZW18gdQq7eI5N4l1dXoeBXVuqGGNClEK0U55LHgLYUxmopN9JHaMrYtrt4QrtWmk3uIvX8FzE2jL7Rf-oOG2fiDzj4g99wYn1Ih9uAOmyD0DtWN7ZqkG5UTd3xRYSRnIurQuT437O/s1700-nu-rw-lo-l85-e365/trojan.jpg"
-        },
-        {
-          "titre": "Q-Dir and DesktopOK Windows utilities compromised to push Python RAT",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/",
-          "date": "2026-11-28",
-          "image": "https://www.bleepstatic.com/content/hl-images/2026/11/27/malware.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
       "id": "2026-11-27-afp-forum-cyberattaque",
       "title": "Agence France-Presse : une intrusion force la mise hors ligne d'AFP Forum, sa plateforme de diffusion aux médias",
       "created": "2026-11-27T12:07:35+00:00",
@@ -1373,259 +1990,6 @@
           "url": "https://therecord.media/france-afp-hit-by-cyberattack",
           "date": "2026-11-27",
           "image": "https://cms.therecord.media/uploads/paris_france_558ae68906.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-11-27-dwp-royaume-uni-services-hors-ligne",
-      "title": "Royaume-Uni : le ministère du Travail et des Pensions coupe des services en ligne après un incident de cybersécurité",
-      "created": "2026-11-27T11:07:00+00:00",
-      "updated": "2026-11-27T11:07:00+00:00",
-      "version": 1,
-      "resume": "Le ministère britannique du Travail et des Pensions (DWP) a subi un incident de cybersécurité et a coupé par précaution certains services en ligne ; les paiements de prestations et de retraites ne sont pas touchés [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Non précisé par les sources [1]."
-        },
-        {
-          "etape": "Réponse de la victime",
-          "texte": "Mise hors ligne par précaution de certains services en ligne, avec l'appui du NCSC et du Government Cyber Coordination Centre pour les rétablir [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": "Non identifié"
-          },
-          {
-            "id": "dwp",
-            "type": "inconnu",
-            "zone": "victime",
-            "nom": "Systèmes du DWP",
-            "note": "Services coupés"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "dwp",
-            "etape": 1,
-            "texte": "Incident, vecteur non précisé"
-          }
-        ]
-      },
-      "limites": "La source ne précise ni la nature de l'incident, ni le vecteur d'accès, ni l'auteur, ni les services coupés [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [],
-      "cibles": [
-        "Department for Work and Pensions, premier ministère britannique par les dépenses, chargé des retraites d'État et de plusieurs prestations [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "DWP",
-          "definition": "Department for Work and Pensions : ministère britannique du Travail et des Pensions"
-        },
-        {
-          "sigle": "NCSC",
-          "definition": "National Cyber Security Centre : agence britannique de cybersécurité"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "British government takes services offline following ‘cyber incident’",
-          "site": "The Record",
-          "url": "https://therecord.media/uk-department-work-pensions-cyber-incident",
-          "date": "2026-11-27",
-          "image": "https://cms.therecord.media/uploads/Screenshot_2026_11_27_at_10_31_16_df724c9ca7.png"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-11-24-drupal-core-cve-2026-132165-kev",
-      "title": "Drupal Core : la faille Fail2Install (CVE-2026-132165) puis CVE-2026-136716 exploitées pour prendre le contrôle de sites",
-      "created": "2026-11-24T22:20:00+00:00",
-      "updated": "2026-11-27T21:06:27+00:00",
-      "version": 8,
-      "resume": "La faille CVE-2026-132165 de l'installeur de Drupal Core permet, sans authentification, de prendre le contrôle d'un site ou d'y exécuter du code, et a été exploitée dès le 19 novembre [2, 3, 4]. Une seconde faille, CVE-2026-136716, est aussi exploitée [5, 7, 8].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Épuisement des ressources du serveur → Drupal croit le site non installé et, grâce à une condition de concurrence, son installeur install.php reprend sur le site existant [4]."
-        },
-        {
-          "etape": "Dépôt du code",
-          "texte": "Base SQLite créée à un chemin finissant par .php sous la racine du site, code PHP saisi comme nom du site → code écrit dans ce fichier [4]."
-        },
-        {
-          "etape": "Neutralisation des protections",
-          "texte": "Faiblesse de gestion des chemins dans une règle de réécriture Apache → fichier accessible malgré le .htaccess par défaut de Drupal [4]."
-        },
-        {
-          "etape": "Prise de contrôle",
-          "texte": "Résultat : exécution de code PHP arbitraire et création d'un compte administrateur contrôlé par l'attaquant [4]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": "Non identifié"
-          },
-          {
-            "id": "web",
-            "type": "serveur",
-            "zone": "victime",
-            "nom": "Serveur du site Drupal",
-            "note": "Installeur relancé"
-          },
-          {
-            "id": "php",
-            "type": "donnees",
-            "zone": "victime",
-            "nom": "Base SQLite en .php",
-            "note": "Code PHP injecté"
-          },
-          {
-            "id": "adm",
-            "type": "utilisateur",
-            "zone": "victime",
-            "nom": "Compte administrateur",
-            "note": "Créé par l'attaquant"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "web",
-            "etape": 1,
-            "texte": "Ressources épuisées, installeur relancé"
-          },
-          {
-            "de": "web",
-            "vers": "php",
-            "etape": 2,
-            "texte": "Base SQLite créée avec code PHP"
-          },
-          {
-            "de": "att",
-            "vers": "php",
-            "etape": 3,
-            "texte": "Accès direct via faiblesse de réécriture Apache"
-          },
-          {
-            "de": "php",
-            "vers": "adm",
-            "etape": 4,
-            "texte": "Code PHP exécuté, compte administrateur créé"
-          }
-        ]
-      },
-      "limites": "Les sources ne précisent ni les attaquants, ni les victimes, ni le nombre de sites touchés [1, 2, 3, 4, 5, 6, 7], ni comment CVE-2026-136716 est exploitée [5, 6, 7].",
-      "cves": [
-        {
-          "id": "CVE-2026-132165",
-          "explication": "Drupal Core, installeur : échec non sécurisé permettant sans authentification de prendre le contrôle d'un site ou d'exécuter du code ; CVSS 9,8 [4], « très critique » [2]."
-        },
-        {
-          "id": "CVE-2026-136716",
-          "explication": "Drupal Core : contournement d'accès ; des sites dans un état d'installation incomplet, même en production, restent exposés à une prise de contrôle [5, 6, 7] ; gravité CMSS 21 sur 25 [6]."
-        }
-      ],
-      "mitre": [],
-      "acteurs": [],
-      "cibles": [
-        "Sites utilisant Drupal Core ; victimes et nombre de sites non précisés [1, 2, 3]",
-        "Environ 55 800 sites Drupal exposés sur Internet, et 31 500 services sur des branches vulnérables à CVE-2026-132165, selon StepSecurity [5]",
-        "Sites ayant laissé leur installeur accessible à distance après le premier avis de Drupal, possiblement compromis selon l'éditeur [7]",
-        "La CISA a ajouté CVE-2026-136716 à son catalogue des failles exploitées le 27 novembre 2026 ; victimes non précisées [8]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "CISA",
-          "definition": "Agence américaine de cybersécurité et de sécurité des infrastructures"
-        },
-        {
-          "sigle": "PHP",
-          "definition": "Langage de programmation utilisé pour les sites web, exécuté par le serveur"
-        },
-        {
-          "sigle": "SQLite",
-          "definition": "Base de données stockée dans un simple fichier"
-        },
-        {
-          "sigle": "CVSS",
-          "definition": "Common Vulnerability Scoring System : note de gravité d'une faille sur 10"
-        },
-        {
-          "sigle": "CMSS",
-          "definition": "Common Misuse Scoring System : note de gravité utilisée dans les avis de Drupal"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
-          "site": "CISA Advisories",
-          "url": "https://www.cisa.gov/news-events/alerts/2026/11/24/cisa-adds-three-known-exploited-vulnerabilities-catalog",
-          "date": "2026-11-24"
-        },
-        {
-          "titre": "Drupal Flaw Found by Anthropic Scanner Exploited in Attacks",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/drupal-flaw-found-by-anthropic-scanner-exploited-in-attacks/",
-          "date": "2026-11-25",
-          "image": "https://www.securityweek.com/wp-content/uploads/2026/05/Drupal.jpg"
-        },
-        {
-          "titre": "Hackers now exploit critical Drupal RCE flaw to hijack sites",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/hackers-now-exploit-critical-drupal-rce-flaw-to-hijack-sites/",
-          "date": "2026-11-25",
-          "image": "https://www.bleepstatic.com/content/hl-images/2026/11/19/Drupal-headpic.jpg"
-        },
-        {
-          "titre": "Drupal Fail2Install Exploit Details Emerge as Critical RCE Flaw Faces Active Exploitation",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/11/drupal-fail2install-exploit-details.html",
-          "date": "2026-11-25",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhbChdPRqvJHt9cIG4Z1W9o12tl4thtxIDNNcntDjmIytSIC1PWvOytT0JjY0OJtnba6UVJcEmqNxgOMuWxX2pvNJzjQ70-CIeruqZEDdgaDG66Lv2T6lLMv8cEhrXRie1gcaLz6OoNw6f2822s2yz8jl958kok6WpHmZ7p_n3TRWTdEWSpr1le5T28kFQO/s1700-nu-rw-lo-l85-e365/drupal.gif"
-        },
-        {
-          "titre": "Drupal Warns of New Highly Critical Site Takeover Vulnerability Under Active Exploitation",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/11/drupal-warns-of-new-highly-critical.html",
-          "date": "2026-11-26",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiy2EcytpsKiKLhUfvQEADKBG6Ht2NprR2VIhIXPJcNQMIGqKT20l0afBPUVhehKFhRzpkHvl3Qu_qaPjFL3L4UsLYH3L4C1DM63zqskhJV1UAjaPqONaEbNkBFsxVDX2jpPZrMym52WvBx2pHktUiRfdXOcp_23xjTdUOxxjxJtI906XLMmw258Bjah1J2/s1700-nu-rw-lo-l85-e365/drupal-rce.png"
-        },
-        {
-          "titre": "Drupal Installer Patch Left a Gap Attackers Are Already Exploiting",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/drupal-installer-patch-left-a-gap-attackers-are-already-exploiting/",
-          "date": "2026-11-26",
-          "image": "https://www.securityweek.com/wp-content/uploads/2026/05/Drupal.jpg"
-        },
-        {
-          "titre": "Drupal warns of new site takeover flaw exploited in attacks",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/drupal-warns-of-new-access-bypass-flaw-exploited-in-attacks/",
-          "date": "2026-11-27",
-          "image": "https://www.bleepstatic.com/content/hl-images/2026/11/27/Drupal_headpic.jpg"
-        },
-        {
-          "titre": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
-          "site": "CISA Advisories",
-          "url": "https://www.cisa.gov/news-events/alerts/2026/11/27/cisa-adds-three-known-exploited-vulnerabilities-catalog",
-          "date": "2026-11-27"
         }
       ]
     },
@@ -3511,133 +3875,6 @@
           "image": "https://www.bleepstatic.com/content/hl-images/2026/11/25/paloalto.jpg"
         }
       ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-11-25-geoserver-failles-exploitees",
-      "title": "GeoServer : deux failles récemment corrigées exploitées, des chaînes d'exécution de code sans authentification décrites",
-      "resume": "watchTowr observe des tentatives d'exploitation de deux failles récemment corrigées de GeoServer ; des chercheurs de Rapid7 et d'Eye Security décrivent comment les enchaîner jusqu'à l'exécution de code sans authentification [1, 2].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Exploitation de CVE-2026-120705 et CVE-2026-129243, sans authentification ; sondes d'erreur créant puis appelant des requêtes stockées pour vérifier la vulnérabilité [1, 2]."
-        },
-        {
-          "etape": "Scénario des chercheurs",
-          "texte": "Non observé : fichiers de clé et mot de passe lus, cookie administrateur forgé, puis code exécuté via une base de données téléversée [1]."
-        },
-        {
-          "etape": "Scénario d'Eye Security",
-          "texte": "Non observé : CVE-2026-120705, CVE-2026-129245 et CVE-2026-120704 enchaînées → exécution de code sans authentification sous Linux et Windows [2]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquants",
-            "note": "Non nommés"
-          },
-          {
-            "id": "geo",
-            "type": "application",
-            "zone": "victime",
-            "nom": "Serveur GeoServer",
-            "note": "Non mis à jour"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "geo",
-            "etape": 1,
-            "texte": "Sondes créant et appelant des requêtes stockées"
-          },
-          {
-            "de": "att",
-            "vers": "geo",
-            "etape": 2,
-            "texte": "Scénario non observé : cookie administrateur forgé, code exécuté"
-          },
-          {
-            "de": "att",
-            "vers": "geo",
-            "etape": 3,
-            "texte": "Scénario non observé : trois failles enchaînées, code exécuté"
-          }
-        ]
-      },
-      "limites": "Les sources ne décrivent aucune compromission réelle ni victime ; watchTowr n'a signalé aucune exécution de code réussie, les chaînes complètes restent des scénarios de chercheurs [1, 2].",
-      "cves": [
-        {
-          "id": "CVE-2026-120705",
-          "explication": "GeoServer : injection XML permettant, sans authentification, de lire des fichiers et d'envoyer des requêtes sortantes, gravité 8,6 sur 10 [1, 2] ; exploitée dans la nature [1, 2, 3]."
-        },
-        {
-          "id": "CVE-2026-129243",
-          "explication": "GeoServer : contrôle d'accès contourné permettant d'appeler des opérations réservées aux administrateurs, gravité 8,8 sur 10 [1, 2] ; exploitée dans la nature [1, 2, 3]."
-        },
-        {
-          "id": "CVE-2026-129245",
-          "explication": "GeoServer : clé de signature codée en dur pour la connexion persistante, permettant de forger une authentification administrateur, gravité 9,2 sur 10 [1]."
-        },
-        {
-          "id": "CVE-2026-129244",
-          "explication": "GeoServer : l'erreur d'une requête stockée révèle le chemin du répertoire de données, gravité 6,9 sur 10 [1]."
-        },
-        {
-          "id": "CVE-2026-120704",
-          "explication": "GeoServer : un administrateur peut exécuter du code arbitraire avec les droits du processus GeoServer, gravité 7,2 sur 10 [1]."
-        },
-        {
-          "id": "CVE-2026-129242",
-          "explication": "GeoServer : désérialisation permettant à un administrateur d'exécuter du code, gravité 8,6 sur 10 [1]."
-        }
-      ],
-      "mitre": [],
-      "acteurs": [],
-      "cibles": [
-        "Serveurs GeoServer non mis à jour vers 2.27.7, 2.28.6 ou 3.0.2 ; victimes non précisées [1]",
-        "Plus de 3 000 instances GeoServer accessibles sur Internet, selon Eye Security [2]",
-        "La CISA a ajouté CVE-2026-120705 et CVE-2026-129243 à son catalogue des failles exploitées le 27 novembre 2026 ; victimes non précisées [3]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "XML",
-          "definition": "Format de texte balisé servant à structurer et échanger des données"
-        },
-        {
-          "sigle": "CISA",
-          "definition": "Agence américaine de cybersécurité et de sécurité des infrastructures"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "Hackers Exploit Two GeoServer Flaws as Researchers Warn of Unauthenticated RCE Chains",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/11/hackers-exploit-two-geoserver-flaws-as.html",
-          "date": "2026-11-25",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhi8jBS9UW1bUouUo2cLun5A5rtqPOFJoVQctV4ZsoX9uuMottAxM0HLjLZrvTVGU1GtrewszjOwVMBkvHgyFIBsOndc049nwMidNiVnnoKCOePOhy-XDsjiVjxFvubbxn-Z6ca8VJAxxgLmyQ9KGYBRMWV5GP2et02dmXzcG3jKJw1p_njPdaPuJAaxAz1/s1700-nu-rw-lo-l85-e365/geoserver.png"
-        },
-        {
-          "titre": "Two Newly Disclosed GeoServer Vulnerabilities Under Attack",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/two-newly-disclosed-geoserver-vulnerabilities-under-attack/",
-          "date": "2026-11-25",
-          "image": "https://www.securityweek.com/wp-content/uploads/2024/04/Vulnerability-Databases.jpg"
-        },
-        {
-          "titre": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
-          "site": "CISA Advisories",
-          "url": "https://www.cisa.gov/news-events/alerts/2026/11/27/cisa-adds-three-known-exploited-vulnerabilities-catalog",
-          "date": "2026-11-27"
-        }
-      ],
-      "created": "2026-11-25T14:20:00+00:00",
-      "updated": "2026-11-27T21:06:27+00:00",
-      "version": 3
     },
     {
       "schema": 3,
@@ -58121,214 +58358,6 @@
           "url": "https://thehackernews.com/2026/10/threatsday-ransomware-affiliate.html",
           "date": "2026-10-08",
           "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgR_DE5ORKWCpLgZgXBuH-MFmuqfxFNnkGQxremc0ffY4dopMHnx-2HvgZTMh48BvVr8k22lGaM__jTS83DuXnLpF4NC9u4bsQF-8_K34gZU0kJS_-10pUSL7WNxecJG0pCiHyNFiqxXEqWP7NqUK2-uvwzo8-ETqwZkPWdNOjhNn5S1Y0uFQX2HGBE5_5J/s1700-nu-rw-lo-l85-e365/t-day.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-08-fakegit-smartloader-stealc",
-      "title": "Campagne FakeGit : 17 610 faux dépôts GitHub diffusent SmartLoader et StealC",
-      "created": "2026-10-08T18:20:00+00:00",
-      "updated": "2026-10-08T18:20:00+00:00",
-      "version": 1,
-      "resume": "Selon Apiiro, le réseau FakeGit compte 17 610 dépôts GitHub frauduleux qui diffusent SmartLoader, relancé début octobre pour distribuer le voleur d'informations StealC [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Faux dépôts GitHub dont le README propose un bouton de téléchargement → archive ZIP qui installe SmartLoader quand la victime la télécharge [1]."
-        },
-        {
-          "etape": "Charge finale",
-          "texte": "SmartLoader sert à distribuer d'autres logiciels malveillants → livraison du voleur d'informations StealC [1]."
-        },
-        {
-          "etape": "Résistance aux suppressions",
-          "texte": "Liens redirigés vers des copies de secours (forks, anciennes archives, dépôts d'hébergement séparés) → l'opérateur continue malgré les retraits [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant (opérateur FakeGit)",
-            "note": ""
-          },
-          {
-            "id": "gh",
-            "type": "application",
-            "zone": "internet",
-            "nom": "Faux dépôts GitHub",
-            "note": "17 610 dépôts"
-          },
-          {
-            "id": "pc",
-            "type": "poste",
-            "zone": "victime",
-            "nom": "Poste de la victime",
-            "note": "SmartLoader puis StealC"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "gh",
-            "etape": 1,
-            "texte": "Publication de faux dépôts avec bouton de téléchargement"
-          },
-          {
-            "de": "gh",
-            "vers": "pc",
-            "etape": 1,
-            "texte": "Archive ZIP téléchargée, SmartLoader installé"
-          },
-          {
-            "de": "att",
-            "vers": "pc",
-            "etape": 2,
-            "texte": "SmartLoader livre le voleur StealC"
-          }
-        ]
-      },
-      "limites": "Les sources ne nomment pas d'acteur, ne donnent ni nombre de victimes ni secteur, et ne décrivent pas ce que fait StealC sur le poste [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Non nommé : l'article parle d'un opérateur [1]"
-      ],
-      "cibles": [
-        "Utilisateurs qui téléchargent des archives depuis ces dépôts ; victimes non précisées [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "README",
-          "definition": "Fichier de présentation affiché en page d'accueil d'un dépôt"
-        },
-        {
-          "sigle": "ZIP",
-          "definition": "Format d'archive qui regroupe des fichiers compressés"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "FakeGit malware campaign returns with 17,610 malicious GitHub repos",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/fakegit-malware-campaign-returns-with-17-610-malicious-github-repos/",
-          "date": "2026-10-08",
-          "image": "https://www.bleepstatic.com/content/hl-images/2026/10/08/github.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-08-japon-fuites-api-mobiles-metabase",
-      "title": "Japon : fuites de données via API d'applications mobiles et faille Metabase",
-      "created": "2026-10-08T18:20:00+00:00",
-      "updated": "2026-10-08T18:20:00+00:00",
-      "version": 1,
-      "resume": "Le JPCERT/CC attribue une série de fuites de données personnelles d'organisations japonaises à l'abus d'API d'applications mobiles et à des failles connues, dont une faille de Metabase [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Analyse d'une application mobile publique, ou clés d'API volées ailleurs, ou mots de passe d'administration faibles, ou failles connues → accès aux services [1]."
-        },
-        {
-          "etape": "Abus de l'API",
-          "texte": "Appels à des API internes → modification de privilèges, création de comptes non autorisés, données de comptes obtenues [1]."
-        },
-        {
-          "etape": "Exploitation de Metabase",
-          "texte": "Injection SQL dans la base de Metabase (CVE-2026-72898) → accès administrateur, vol des identifiants des bases connectées, export de leurs données [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant (non nommé)",
-            "note": ""
-          },
-          {
-            "id": "app",
-            "type": "application",
-            "zone": "victime",
-            "nom": "Application mobile et API",
-            "note": ""
-          },
-          {
-            "id": "mb",
-            "type": "application",
-            "zone": "victime",
-            "nom": "Outil Metabase",
-            "note": "Accès administrateur"
-          },
-          {
-            "id": "db",
-            "type": "donnees",
-            "zone": "victime",
-            "nom": "Bases de données connectées",
-            "note": "Données exportées"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "app",
-            "etape": 2,
-            "texte": "Appels à des API internes"
-          },
-          {
-            "de": "att",
-            "vers": "mb",
-            "etape": 3,
-            "texte": "Injection SQL (CVE-2026-72898)"
-          },
-          {
-            "de": "mb",
-            "vers": "db",
-            "etape": 3,
-            "texte": "Identifiants volés, données lues et exportées"
-          }
-        ]
-      },
-      "limites": "L'alerte est décrite comme limitée et fragmentaire, et une même méthode n'a pas servi dans tous les cas [1].",
-      "cves": [
-        {
-          "id": "CVE-2026-72898",
-          "explication": "Metabase, outil d'analyse de données : injection SQL dans la base applicative pouvant donner un accès administrateur, sans compte requis, gravité 10 sur 10, exploitée avant correctif [1]."
-        }
-      ],
-      "mitre": [],
-      "acteurs": [
-        "Aucun groupe nommé par le JPCERT/CC ni par Macnica [1]"
-      ],
-      "cibles": [
-        "Boutiques en ligne, services aux membres, Park24 (Times Car), Monogatari (Yakiniku King), AhaSlides [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "API",
-          "definition": "Interface qui permet à des programmes d'échanger des données"
-        },
-        {
-          "sigle": "SQL",
-          "definition": "Langage d'interrogation des bases de données"
-        },
-        {
-          "sigle": "JPCERT/CC",
-          "definition": "Centre japonais de coordination qui reçoit les signalements d'incidents"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "Japan Sees Sharp Rise in Web Data Leaks Amid Mobile API Abuse and Metabase Attacks",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/10/japan-sees-sharp-rise-in-web-data-leaks.html",
-          "date": "2026-10-08",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgCKjRUY0kVdYD5knK69g1IBPPL21WViperTcXNtjnWiYjNuL6GsohD9A6Q_SpyDpAT6mNMjLTZGOJ_eB1FIMUllxUVEnkUXA1zTWGU1aw5LYJrVZu5gNxH1zSpxX5elSBB-f2OG4LjdhzWTX97lT16uAdvKClT_gP4ucRJjKAXKU4a-3KxbbNLU5RdwKc/s1700-nu-rw-lo-l85-e365/japan.jpg"
         }
       ]
     }

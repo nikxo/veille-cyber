@@ -1595,8 +1595,8 @@
       "id": "2026-11-30-easydns-compte-aws-donnees-clients",
       "title": "easyDNS : intrusion via un système de surveillance interne, données clients et clés AWS volées",
       "created": "2026-11-30T09:10:00+00:00",
-      "updated": "2026-11-30T17:10:00+00:00",
-      "version": 2,
+      "updated": "2026-12-01T14:20:00+00:00",
+      "version": 3,
       "resume": "Le bureau d'enregistrement de noms de domaine canadien easyDNS a été piraté : données personnelles et clés AWS de clients ont été volées, ces clés ont été utilisées, et des mots de passe de messagerie hachés ont été exposés [1, 2].",
       "chaine": [
         {
@@ -1613,7 +1613,7 @@
         },
         {
           "etape": "Exposition de données",
-          "texte": "Coordonnées et données de facturation partielles des clients exposées, ainsi que les mots de passe easyMail hachés en SHA-256 sans sel [2]."
+          "texte": "Coordonnées et données de facturation partielles des clients exposées, mots de passe easyMail hachés en SHA-256 sans sel [2, 3], et 6 413 mots de passe SMTP de comptes inactifs [3]."
         }
       ],
       "parcours": {
@@ -1694,7 +1694,7 @@
           }
         ]
       },
-      "limites": "Les sources ne précisent ni comment les attaquants ont accédé au système de surveillance interne, ni leur identité, ni ce qu'ils ont fait dans les comptes AWS des clients [1, 2].",
+      "limites": "Les sources ne précisent ni comment les attaquants ont accédé au système de surveillance interne, ni leur identité, ni ce qu'ils ont fait dans les comptes AWS des clients [1, 2, 3].",
       "cves": [],
       "mitre": [],
       "acteurs": [],
@@ -1718,6 +1718,10 @@
         {
           "sigle": "BYOK",
           "definition": "Bring Your Own Key : clés fournies par le client lui-même"
+        },
+        {
+          "sigle": "SMTP",
+          "definition": "Simple Mail Transfer Protocol : protocole d'envoi des courriers électroniques"
         }
       ],
       "sources": [
@@ -1734,6 +1738,13 @@
           "url": "https://thehackernews.com/2026/11/easydns-breach-exposes-customer-aws.html",
           "date": "2026-11-30",
           "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgg4VFZs-B9AodfkZcWrIXqMNzrAymUhBpV3_ISWPWd0DF987B-zgYMRnQntmomihCcD4qSHByTi0hLNNeD8dlgodjol7ouXK-HWFIZET3JlspWuD5bY-n6toeptVq19M31V-ZtBeEI47On913GJOjLHvEpmzxcqHCnWfTUFvaq1fM651ezkqp0O6V-ppI/s1700-nu-rw-lo-l85-e365/easydns.jpg"
+        },
+        {
+          "titre": "easyDNS Data Breach Impacts Customer Information",
+          "site": "SecurityWeek",
+          "url": "https://www.securityweek.com/easydns-data-breach-impacts-customer-information/",
+          "date": "2026-12-01",
+          "image": "https://www.securityweek.com/wp-content/uploads/2026/05/Underminr-DNS-vulnerability.jpg"
         }
       ]
     },
@@ -6863,8 +6874,8 @@
       "id": "2026-11-24-gt13-check-point-campagne-ia",
       "title": "GT13 : des serveurs de gestion Check Point compromis dans une campagne assistée par intelligence artificielle",
       "created": "2026-11-24T15:10:00+00:00",
-      "updated": "2026-12-01T06:07:33+00:00",
-      "version": 5,
+      "updated": "2026-12-01T14:20:00+00:00",
+      "version": 6,
       "resume": "Selon GreyNoise, l'acteur GT13 a compromis des serveurs de gestion Check Point de 22 organisations dans 17 pays [1, 4], 24 serveurs au total selon [5], avec des outils offensifs assistés par intelligence artificielle [1].",
       "chaine": [
         {
@@ -6986,7 +6997,9 @@
       ],
       "cibles": [
         "Au moins 22 organisations : énergie, ingénierie, finance, administration, industrie, mines, transport [1]",
-        "États-Unis, Royaume-Uni, Australie, Autriche, Chine, France, Allemagne, Hong Kong, Pays-Bas, Corée du Sud et d'autres [1] ; 17 pays au total [4]"
+        "États-Unis, Royaume-Uni, Australie, Autriche, Chine, France, Allemagne, Hong Kong, Pays-Bas, Corée du Sud et d'autres [1] ; 17 pays au total [4]",
+        "Plus de 900 serveurs Rejetto HFS exposés en ligne selon Shadowserver, surtout en Chine (205) et aux États-Unis (121) [8]",
+        "Agences fédérales civiles américaines : correction de Rejetto HFS exigée par la CISA avant le jeudi 3 décembre [8]"
       ],
       "abreviations": [
         {
@@ -7062,6 +7075,13 @@
           "url": "https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html",
           "date": "2026-12-01",
           "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhduix_BoU74-W3_CAP_JZj6x8gpCgJE_PasM8nMrlWGeyS3Ocuo5QuJZdIO6LWWbAUP-kZI9rWUzBBwQefs8if9RGkKf1mrTCcKTUg403Nisnr5ro7KkqTHLkG1bqiPqGcrpx5St7lwhJ1Qg37Cd16AAOedrK33dMuwM4oIwHO6C_9ZJfXWdQqXQfmuUPf/s1700-nu-rw-lo-l85-e365/cisa.png"
+        },
+        {
+          "titre": "CISA orders federal agencies to patch HFS servers by Thursday",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-patch-critical-hfs-flaw-exploited-in-attacks-by-thursday/",
+          "date": "2026-12-01",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/12/01/0_CISA.jpg"
         }
       ]
     },
@@ -57578,162 +57598,12 @@
     },
     {
       "schema": 3,
-      "id": "2026-10-12-apex-accelerator-npm",
-      "title": "Apex Accelerator : paquets npm piégés visant des start-ups crypto",
-      "created": "2026-10-12T16:30:00+00:00",
-      "updated": "2026-10-12T16:30:00+00:00",
-      "version": 1,
-      "resume": "Une opération suivie sous le nom REF8801 propose de faux outils d'audit et d'IA via des paquets npm piégés, visant des start-ups et fondateurs de cryptomonnaies. Ils installent un voleur d'informations sous Windows et macOS [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Installation des paquets npm @apexacc/cli et @apexacc/audit, présentés comme outils d'IA ou d'audit → lanceurs qui téléchargent des exécutables depuis GitHub [1]."
-        },
-        {
-          "etape": "Commande à distance",
-          "texte": "Le programme contacte vrf.apexaccs[.]org et exécute la commande reçue → exécution de commandes choisies à distance [1]."
-        },
-        {
-          "etape": "Neutralisation des défenses",
-          "texte": "Le paquet audit ajoute une exclusion Defender et tente de désactiver Smart App Control → exécution du voleur d'informations Windows [1]."
-        },
-        {
-          "etape": "Vol de données",
-          "texte": "Le voleur collecte portefeuilles, navigateurs, messageries et configurations de clients IA, puis envoie une archive sur Telegram → mots de passe, cookies et historiques récupérés [1]."
-        },
-        {
-          "etape": "Détournement du trafic IA",
-          "texte": "Variables OPENROUTER_* redirigées vers arena.apexaccs[.]org → prompts, historique et extraits de code transitent par l'infrastructure de l'acteur [1]."
-        },
-        {
-          "etape": "Cas macOS",
-          "texte": "Fausse boîte de dialogue demandant le mot de passe administrateur → malware CloudSyncD qui contacte son serveur pour recevoir des tâches [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant (REF8801)",
-            "note": ""
-          },
-          {
-            "id": "npm",
-            "type": "application",
-            "zone": "internet",
-            "nom": "Paquets npm @apexacc",
-            "note": "Faux outils d'audit"
-          },
-          {
-            "id": "pc",
-            "type": "postes",
-            "zone": "victime",
-            "nom": "Postes des victimes",
-            "note": "Windows et macOS"
-          },
-          {
-            "id": "c2",
-            "type": "serveur",
-            "zone": "internet",
-            "nom": "Infrastructure de l'attaquant",
-            "note": "vrf.apexaccs[.]org"
-          },
-          {
-            "id": "tg",
-            "type": "cloud",
-            "zone": "internet",
-            "nom": "Telegram",
-            "note": ""
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "npm",
-            "etape": 1,
-            "texte": "Paquets présentés comme outils d'IA ou d'audit"
-          },
-          {
-            "de": "npm",
-            "vers": "pc",
-            "etape": 1,
-            "texte": "Installation, exécutables téléchargés depuis GitHub"
-          },
-          {
-            "de": "pc",
-            "vers": "c2",
-            "etape": 2,
-            "texte": "Commande reçue et exécutée"
-          },
-          {
-            "de": "pc",
-            "vers": "tg",
-            "etape": 4,
-            "texte": "Archive de données volées envoyée"
-          },
-          {
-            "de": "pc",
-            "vers": "c2",
-            "etape": 5,
-            "texte": "Trafic IA redirigé vers arena.apexaccs[.]org"
-          },
-          {
-            "de": "pc",
-            "vers": "c2",
-            "etape": 6,
-            "texte": "CloudSyncD reçoit des tâches"
-          }
-        ]
-      },
-      "limites": "Les sources ne nomment aucune victime compromise ni l'acteur ; les commentaires en russe n'établissent ni nationalité ni attribution [1].",
-      "cves": [],
-      "mitre": [
-        "T1548 : Abuse Elevation Control Mechanism, technique citée par la source [1].",
-        "T1555.003 : Credentials from Web Browsers, technique citée par la source [1].",
-        "T1567 : Exfiltration Over Web Service, technique citée par la source [1].",
-        "T1105 : Ingress Tool Transfer, technique citée par la source [1].",
-        "T1059 : Command and Scripting Interpreter, technique citée par la source [1]."
-      ],
-      "acteurs": [
-        "REF8801, nom donné par Elastic ; aucune attribution établie [1]"
-      ],
-      "cibles": [
-        "Start-ups et fondateurs de cryptomonnaies [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "npm",
-          "definition": "Gestionnaire de paquets JavaScript où chacun publie des bibliothèques"
-        },
-        {
-          "sigle": "IA",
-          "definition": "Intelligence artificielle"
-        },
-        {
-          "sigle": "REF8801",
-          "definition": "Nom de suivi donné par Elastic à cette opération"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "Auditing the auditor: Unmasking Apex Accelerator",
-          "site": "Elastic Security Labs",
-          "url": "https://www.elastic.co/security-labs/threat-command/apex-accelerator-malicious-npm-packages",
-          "date": "2026-10-12",
-          "image": "https://static-www.elastic.co/v3/assets/bltefdd0b53724fa2ce/bltf966eb742fc2053d/6acc88d16d19162285159a77/image16.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
       "id": "2026-11-30-typo3-cve-2026-125160-exploitee",
       "title": "TYPO3 : une faille de divulgation d'informations exploitée activement, selon la CISA",
       "created": "2026-11-30T22:20:00+00:00",
-      "updated": "2026-12-01T06:07:33+00:00",
-      "version": 2,
-      "resume": "CVE-2026-125160, une divulgation d'informations dans TYPO3 CMS, est exploitée activement : TYPO3 l'a reconnu dans un avis du 17 novembre 2026 [3] et la CISA l'a ajoutée à son catalogue des failles exploitées [1]. Ni attaquant ni victime ne sont nommés [1].",
+      "updated": "2026-12-01T14:20:00+00:00",
+      "version": 3,
+      "resume": "CVE-2026-125160, dans TYPO3, est exploitée activement : TYPO3 l'a reconnu dans un avis du 17 novembre 2026 [3] et la CISA l'a inscrite à son catalogue des failles exploitées [1], laissant deux semaines aux agences fédérales pour corriger [4]. Attaquants et victimes restent inconnus [1, 4].",
       "chaine": [
         {
           "etape": "Accès initial",
@@ -57745,7 +57615,7 @@
         },
         {
           "etape": "Suite possible",
-          "texte": "Adresse publique des fichiers déductible ; si le formulaire accepte du HTML, cross-site scripting possible sur les serveurs sans la politique de sécurité de contenu recommandée [2]."
+          "texte": "Adresse publique des fichiers déductible ; si le formulaire accepte du HTML, cross-site scripting possible sur les serveurs sans la politique de sécurité de contenu recommandée [2, 4]."
         }
       ],
       "parcours": {
@@ -57822,6 +57692,13 @@
           "url": "https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html",
           "date": "2026-12-01",
           "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhduix_BoU74-W3_CAP_JZj6x8gpCgJE_PasM8nMrlWGeyS3Ocuo5QuJZdIO6LWWbAUP-kZI9rWUzBBwQefs8if9RGkKf1mrTCcKTUg403Nisnr5ro7KkqTHLkG1bqiPqGcrpx5St7lwhJ1Qg37Cd16AAOedrK33dMuwM4oIwHO6C_9ZJfXWdQqXQfmuUPf/s1700-nu-rw-lo-l85-e365/cisa.png"
+        },
+        {
+          "titre": "Typo3 CMS Vulnerability Exploited in Attacks",
+          "site": "SecurityWeek",
+          "url": "https://www.securityweek.com/typo3-cms-vulnerability-exploited-in-attacks/",
+          "date": "2026-12-01",
+          "image": "https://www.securityweek.com/wp-content/uploads/2025/09/AI_Jailbreak-LLM.jpeg"
         }
       ]
     },
@@ -58336,6 +58213,134 @@
           "url": "https://thehackernews.com/2026/12/new-protopterus-windows-spyware-found.html",
           "date": "2026-12-01",
           "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh6Zb0DTLjMqP_w2mJaVQ732mWYaIZ0WN16FKqe7LoDMfD65s9NyErrDVSv_aY-Jo_r4S8hSc05MVWdGHFSrtBv4MtODuGS6NnxpYU7WE_3sFwg2yndMGC0PrnbpxaBX_BDDJI93bg5rW1yk2L24q_hg4pRlSthDJm1C3ci5DDN9gufsgJ81UhlDriz1KF3/s1700-nu-rw-lo-l85-e365/spyware.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-12-01-faux-cheats-hugging-face-github",
+      "title": "Hugging Face et GitHub : des milliers de fausses pages de triche de jeux mènent à un voleur de mots de passe",
+      "created": "2026-12-01T14:20:00+00:00",
+      "updated": "2026-12-01T14:20:00+00:00",
+      "version": 1,
+      "resume": "Selon JFrog, 3 501 pages Hugging Face Spaces liées à 1 559 dépôts GitHub proposent de fausses triches de jeux menant à un logiciel malveillant ; la seule charge récupérée vole mots de passe, cookies et sessions de jeu sous Windows [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Page Hugging Face Spaces de fausse triche → dépôt GitHub, dont le fichier de téléchargement renvoie vers une page externe déguisée en téléchargement Windows vérifié [1]."
+        },
+        {
+          "etape": "Exécution par la victime",
+          "texte": "La page fait copier une commande d'installation à coller après Win+R ; sinon, une archive protégée par un code contient un installateur [1]."
+        },
+        {
+          "etape": "Lancement du voleur",
+          "texte": "L'installateur, écrit en Go, décode un exécutable Windows caché → exécution en mémoire [1]."
+        },
+        {
+          "etape": "Collecte de données",
+          "texte": "Le voleur est conçu pour collecter mots de passe, cookies, historique et données d'extensions des navigateurs, sessions Roblox et Steam, texte du presse-papiers et captures d'écran [1]."
+        },
+        {
+          "etape": "Serveur de contrôle",
+          "texte": "Adresse du serveur lue dans un contrat stocké sur la chaîne de blocs Ethereum, méthode appelée EtherHiding [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": "Non identifié"
+          },
+          {
+            "id": "hf",
+            "type": "application",
+            "zone": "internet",
+            "nom": "Pages Hugging Face Spaces",
+            "note": "3 501 pages"
+          },
+          {
+            "id": "gh",
+            "type": "application",
+            "zone": "internet",
+            "nom": "Dépôts GitHub",
+            "note": "1 559 dépôts"
+          },
+          {
+            "id": "dl",
+            "type": "application",
+            "zone": "internet",
+            "nom": "Fausse page de téléchargement",
+            "note": ""
+          },
+          {
+            "id": "pc",
+            "type": "poste",
+            "zone": "victime",
+            "nom": "Ordinateur Windows du joueur",
+            "note": "Voleur de données"
+          },
+          {
+            "id": "eth",
+            "type": "cloud",
+            "zone": "internet",
+            "nom": "Contrat Ethereum",
+            "note": "Adresse du serveur"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "hf",
+            "etape": 1,
+            "texte": "Fausses pages de triche de jeux"
+          },
+          {
+            "de": "hf",
+            "vers": "gh",
+            "etape": 1,
+            "texte": "Renvoi vers un dépôt"
+          },
+          {
+            "de": "gh",
+            "vers": "dl",
+            "etape": 1,
+            "texte": "Fichier renvoyant vers la fausse page"
+          },
+          {
+            "de": "dl",
+            "vers": "pc",
+            "etape": 2,
+            "texte": "Commande à coller ou archive avec installateur"
+          },
+          {
+            "de": "pc",
+            "vers": "eth",
+            "etape": 5,
+            "texte": "Lecture de l'adresse du serveur de contrôle"
+          }
+        ]
+      },
+      "limites": "JFrog n'a pas observé ce qui se passe sur la machine d'une victime réelle, ni récupéré de seconde charge par la voie de la commande ; on ignore qui exploite le réseau [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Non identifié : on ignore qui exploite le réseau actuel [1]"
+      ],
+      "cibles": [
+        "Leurres présentés comme des triches, robots et outils similaires pour jeux ; le voleur vise notamment les sessions Roblox et Steam [1]"
+      ],
+      "abreviations": [],
+      "sources": [
+        {
+          "titre": "Hackers Flood Hugging Face and GitHub With 5,000+ Fake Game Cheat Malware Lures",
+          "site": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-flood-hugging-face-and-github.html",
+          "date": "2026-12-01",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi5hSqO-gBKfO7KCmp4i33pQvmhaceN8D3w_jEj9K9QEwkfYmgBBcPf2PXpQgFTT6zwi1voex8hyphenhyphenMbm3mBRFG7BcXTPnrOFlDEvXgx_p80tja-oMxnkJ8Rt4zUJoex5NWCjiF-SQL4OzLHigDMLvK0X0-l_aKUXIdTSYY9hUas4VlKCfWhT_0sG7pledzY/s1700-nu-rw-lo-l85-e365/hugging.jpg"
         }
       ]
     }

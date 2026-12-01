@@ -1943,17 +1943,17 @@
       "id": "2026-11-30-jera-acces-non-autorise",
       "title": "JERA : le premier producteur d'électricité du Japon confirme l'exfiltration de plus de 400 enregistrements",
       "created": "2026-11-30T14:20:00+00:00",
-      "updated": "2026-12-01T09:10:00+00:00",
-      "version": 2,
-      "resume": "JERA, premier producteur d'électricité du Japon, a signalé un accès non autorisé à ses systèmes [1, 2] : 428 éléments ont été consultés [1] et plus de 400 enregistrements exfiltrés [2]. La production et la fourniture d'électricité ne sont pas touchées [2].",
+      "updated": "2026-12-01T15:15:00+00:00",
+      "version": 3,
+      "resume": "JERA, premier producteur d'électricité du Japon, a subi un accès non autorisé [1, 2, 3] : 428 éléments consultés [1], plus de 400 enregistrements exfiltrés [2]. Production et fourniture d'électricité ne sont pas touchées [2, 3].",
       "chaine": [
         {
           "etape": "Accès initial",
-          "texte": "Non précisé par les sources [1, 2]."
+          "texte": "Non précisé par les sources [1, 2, 3]."
         },
         {
           "etape": "Vol de données",
-          "texte": "Accès non autorisé à un système → 428 éléments consultés [1], plus de 400 enregistrements exfiltrés [2], pouvant inclure adresses email et informations sur des partenaires commerciaux [1, 2]."
+          "texte": "Accès au réseau de JERA [3] → plus de 400 enregistrements exfiltrés [2], pouvant inclure des informations sur des partenaires commerciaux et des adresses email [2, 3]."
         }
       ],
       "parcours": {
@@ -1969,7 +1969,7 @@
             "id": "sys",
             "type": "inconnu",
             "zone": "victime",
-            "nom": "Système de JERA",
+            "nom": "Réseau de JERA",
             "note": ""
           },
           {
@@ -1985,7 +1985,7 @@
             "de": "att",
             "vers": "sys",
             "etape": 2,
-            "texte": "Accès non autorisé"
+            "texte": "Accès au réseau"
           },
           {
             "de": "sys",
@@ -1995,12 +1995,13 @@
           }
         ]
       },
-      "limites": "Les sources ne précisent ni le vecteur d'accès ni l'auteur [1, 2] ; SecurityWeek n'a vu aucune revendication, et JERA n'a pas encore déterminé l'étendue complète de la fuite [2].",
+      "limites": "Les sources ne précisent ni le vecteur d'accès ni l'auteur [1, 2, 3] ; SecurityWeek n'a vu aucune revendication, et JERA enquête encore sur l'étendue de la fuite [2, 3].",
       "cves": [],
       "mitre": [],
       "acteurs": [],
       "cibles": [
-        "JERA, producteur d'électricité basé à Tokyo [1, 2]"
+        "JERA, producteur d'électricité basé à Tokyo [1, 2]",
+        "Aucune information financière exposée, selon JERA [3]"
       ],
       "abreviations": [
         {
@@ -2022,6 +2023,13 @@
           "url": "https://www.securityweek.com/hackers-exfiltrate-data-from-japanese-power-giant-jera/",
           "date": "2026-12-01",
           "image": "https://www.securityweek.com/wp-content/uploads/2021/01/Powerplant.jpg"
+        },
+        {
+          "titre": "Japan's largest power company JERA hacked, operations unaffected",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/japans-largest-power-company-jera-confirms-breach-operations-unaffected/",
+          "date": "2026-12-01",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/12/01/Power_lines_towers_sun.jpg"
         }
       ]
     },
@@ -3823,17 +3831,17 @@
       "id": "2026-11-27-sap-github-jetons-code-source",
       "title": "SAP : une activité suspecte sur GitHub, des jetons d'employés volés auraient servi à copier et modifier du code source",
       "created": "2026-11-27T08:10:00+00:00",
-      "updated": "2026-11-27T14:20:00+00:00",
-      "version": 3,
-      "resume": "SAP confirme un incident après avoir détecté une activité suspecte ; selon Der Spiegel, des pirates ont utilisé des jetons d'employés volés pour copier et modifier du code source sur GitHub [1, 2, 3].",
+      "updated": "2026-12-01T15:15:00+00:00",
+      "version": 4,
+      "resume": "SAP confirme un incident après avoir détecté une activité suspecte ; selon Der Spiegel, des pirates ont utilisé des jetons d'employés volés pour copier et modifier du code source sur GitHub [1, 2, 3, 4].",
       "chaine": [
         {
           "etape": "Accès initial",
-          "texte": "Obtention de jetons d'authentification d'employés de SAP, selon Der Spiegel, sans précision sur la méthode [1, 3]."
+          "texte": "Obtention de jetons d'authentification d'employés de SAP, selon Der Spiegel, sans précision sur la méthode [1, 3, 4]."
         },
         {
           "etape": "Atteinte au code",
-          "texte": "Jetons utilisés dans l'environnement GitHub de SAP → code source copié puis modifié [1, 2, 3]."
+          "texte": "Jetons utilisés dans l'environnement GitHub de SAP → code source copié et modifié [1, 2, 3, 4]."
         },
         {
           "etape": "Réaction",
@@ -3847,7 +3855,7 @@
             "type": "attaquant",
             "zone": "internet",
             "nom": "Attaquant",
-            "note": "Non identifié"
+            "note": ""
           },
           {
             "id": "emp",
@@ -3860,7 +3868,7 @@
             "id": "gh",
             "type": "cloud",
             "zone": "internet",
-            "nom": "Dépôts GitHub de SAP",
+            "nom": "Environnement GitHub de SAP",
             "note": "Code copié, modifié"
           }
         ],
@@ -3879,15 +3887,16 @@
           }
         ]
       },
-      "limites": "Les sources ne disent pas comment les jetons ont été obtenus, ni si du code modifié a atteint des logiciels livrés aux clients [1, 3].",
+      "limites": "Les sources ne disent pas comment les jetons ont été obtenus, ni si du code modifié a atteint les clients [1, 3] ; SAP ne commente ni causes ni répercussions [4].",
       "cves": [],
       "mitre": [],
       "acteurs": [
-        "Attaquant non identifié ; une aide d'outils d'intelligence artificielle est évoquée par des sources internes, sans confirmation [1, 2]"
+        "Attaquant non identifié [3, 4] ; une aide d'outils d'intelligence artificielle est évoquée par des sources internes, sans confirmation [1, 2]"
       ],
       "cibles": [
         "SAP, éditeur de logiciels d'entreprise ; les mesures de réponse auraient affecté plusieurs équipes de développement [3]",
-        "Aucune preuve d'accès aux données métier des clients selon l'entreprise [1, 2, 3]"
+        "Aucune trace d'accès aux données métier des clients selon SAP [1, 2, 3], dont les vérifications ne sont pas terminées [4]",
+        "Clients de SAP : Onapsis conseille de vérifier les signatures des logiciels et de suspendre les mises à jour automatiques [4]"
       ],
       "abreviations": [
         {
@@ -3916,6 +3925,13 @@
           "url": "https://therecord.media/sap-germany-cyberattack-github",
           "date": "2026-11-27",
           "image": "https://cms.therecord.media/uploads/SAP_HQ_d46716f5d4.jpg"
+        },
+        {
+          "titre": "Des pirates auraient modifié du code source SAP : que faire pour se protéger ?",
+          "site": "LeMagIT",
+          "url": "https://www.lemagit.fr/actualites/366655548/Des-pirates-auraient-modifie-du-code-source-SAP-que-faire-pour-se-proteger",
+          "date": "2026-12-01",
+          "image": "https://www.lemagit.fr/visuals/German/article/software-piracy-2-fotolia.jpg"
         }
       ]
     },

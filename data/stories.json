@@ -1395,21 +1395,21 @@
       "id": "2026-11-30-wp-rocket-cve-2026-125812",
       "title": "WP Rocket : une faille critique du module de cache WordPress exploitée pour exécuter du code sur des sites",
       "created": "2026-11-30T17:10:00+00:00",
-      "updated": "2026-12-01T08:20:00+00:00",
-      "version": 2,
-      "resume": "Plusieurs attaquants exploitent une faille critique du module WordPress WP Rocket pour exécuter du code PHP sur des sites [1, 2] ; Patchstack dit avoir bloqué plus de 25 000 requêtes malveillantes [1].",
+      "updated": "2026-12-01T11:20:00+00:00",
+      "version": 3,
+      "resume": "Plusieurs attaquants exploitent une faille critique du module WordPress WP Rocket pour exécuter du code PHP sur des sites [1, 2, 3], moins d'une semaine après le correctif [3] ; Patchstack dit avoir bloqué plus de 25 000 requêtes malveillantes [1].",
       "chaine": [
         {
           "etape": "Accès initial",
-          "texte": "Requêtes non authentifiées vers le point d'accès public des rapports de mesure, visant les deux options vulnérables → téléchargement d'un contenu depuis un serveur de l'attaquant [1, 2]."
+          "texte": "Requêtes non authentifiées vers le point d'accès public des rapports de mesure, visant les deux options vulnérables → téléchargement d'un contenu depuis un serveur de l'attaquant [1, 2, 3]."
         },
         {
           "etape": "Exécution de code",
-          "texte": "Contenu venu de serveurs externes, dont d'autres sites WordPress, enregistré comme fichier PHP puis exécuté → exécution de code à distance sur le site [1, 2]."
+          "texte": "Contenu venu de serveurs externes, dont d'autres sites WordPress, enregistré comme fichier PHP puis exécuté → exécution de code à distance sur le site [1, 2, 3]."
         },
         {
           "etape": "Persistance",
-          "texte": "Fichiers déposés sur le site → ils restent en place même après la mise à jour du module [1, 2]."
+          "texte": "Fichiers déposés sur le site → ils restent en place après la mise à jour du module [1, 2], tout comme les comptes créés par les attaquants [3]."
         }
       ],
       "parcours": {
@@ -1451,19 +1451,20 @@
           }
         ]
       },
-      "limites": "Les sources ne disent pas ce que font les attaquants une fois le code exécuté, ni combien de sites ont été compromis [1, 2].",
+      "limites": "Hormis les fichiers et comptes créés, les sources ne détaillent pas l'activité des attaquants après compromission, ni le nombre de sites compromis [1, 2, 3].",
       "cves": [
         {
           "id": "CVE-2026-125812",
-          "explication": "WP Rocket avant 3.24.2, avec chargement différé des images de fond ou hébergement local des polices : adresses reçues mal validées, exécution de PHP sans authentification, gravité 9,8 [1, 2]."
+          "explication": "WP Rocket 3.15 à 3.24.1, avec chargement différé des images de fond ou hébergement local des polices : adresses mal validées, exécution de PHP sans authentification, gravité 9,8 [1, 2, 3]."
         }
       ],
       "mitre": [],
       "acteurs": [
-        "Plusieurs attaquants non identifiés ; premières tentatives manuelles le 25 novembre, campagnes entièrement automatisées dès le lendemain [1]"
+        "Plusieurs attaquants non identifiés ; premières tentatives manuelles le 25 novembre, campagnes entièrement automatisées dès le lendemain [1]",
+        "Plusieurs opérateurs indépendants selon Patchstack ; les dix adresses les plus actives totalisent environ la moitié des tentatives bloquées [3]"
       ],
       "cibles": [
-        "Sites WordPress utilisant WP Rocket : plus de 5,6 millions de sites [1], plus de 5,5 millions selon une autre source [2]"
+        "Sites WordPress utilisant WP Rocket : plus de 5,6 millions de sites [1, 3], plus de 5,5 millions selon une autre source [2]"
       ],
       "abreviations": [
         {
@@ -1489,6 +1490,13 @@
           "url": "https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html",
           "date": "2026-12-01",
           "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgQ8Gqcc-LJKQiuJzZ0y2tjBe9-S3iARnuDjopG63cfJniLMOvn0fBJiy9g4lkDvEhFXvTHHmrzIIM_jd6lfNV4Bo8pnD6o_TYPdrioKdsXxb1raPl36nwRbdWbliVmxsTjlCW-qF-hXcokJs0xv6BV2QdsgzXJ9Ep_jDVYPJ4mVn7Um1h48yu8kxz7qF0D/s1700-nu-rw-lo-l85-e365/wp-rocket.png"
+        },
+        {
+          "titre": "Critical WordPress WP Rocket Vulnerability Exploited Days After Patching",
+          "site": "SecurityWeek",
+          "url": "https://www.securityweek.com/critical-wordpress-wp-rocket-vulnerability-exploited-days-after-patching/",
+          "date": "2026-12-01",
+          "image": "https://www.securityweek.com/wp-content/uploads/2024/08/WordPress.jpeg"
         }
       ]
     },
@@ -2552,19 +2560,27 @@
     {
       "schema": 3,
       "id": "2026-11-27-dwp-royaume-uni-services-hors-ligne",
-      "title": "Royaume-Uni : le ministère du Travail et des Pensions coupe des services en ligne après un incident de cybersécurité",
+      "title": "Royaume-Uni : cyberattaque contre le ministère du Travail et des Pensions, menée avec des outils d'intelligence artificielle selon le Premier ministre",
       "created": "2026-11-27T11:07:00+00:00",
-      "updated": "2026-11-30T09:10:00+00:00",
-      "version": 2,
-      "resume": "Le ministère britannique du Travail et des Pensions (DWP) a coupé des services en ligne après une cyberattaque délibérée ; selon lui, rien n'indique que des données personnelles aient été compromises, et les paiements continuent [1, 2].",
+      "updated": "2026-12-01T11:20:00+00:00",
+      "version": 3,
+      "resume": "Le ministère britannique du Travail et des Pensions (DWP) a coupé des services en ligne après une cyberattaque délibérée [1, 2] ; le Premier ministre affirme qu'elle a été menée à l'aide d'outils d'intelligence artificielle [3]. Aucune preuve de vol de données personnelles à ce stade [2, 3].",
       "chaine": [
         {
           "etape": "Accès initial",
           "texte": "Tentative d'accès non autorisé aux systèmes du ministère, détectée un jeudi soir ; vecteur non précisé [2]."
         },
         {
+          "etape": "Outils d'intelligence artificielle",
+          "texte": "Selon le Premier ministre, la rapidité et la nature de l'activité observée indiquent une attaque menée à l'aide d'outils d'intelligence artificielle [3]."
+        },
+        {
           "etape": "Réponse de la victime",
           "texte": "Mise hors ligne par précaution de plusieurs services, certains encore coupés le samedi ; enquête et rétablissement menés avec le NCSC et le Government Cyber Coordination Centre [1, 2]."
+        },
+        {
+          "etape": "Suites",
+          "texte": "Services en ligne de retraites et d'aides toujours indisponibles, sans date de rétablissement annoncée ; le Premier ministre commande une revue rapide des défenses de tous les ministères [3]."
         }
       ],
       "parcours": {
@@ -2593,7 +2609,7 @@
           }
         ]
       },
-      "limites": "Les sources ne précisent ni le vecteur, ni l'auteur, ni les services coupés, ni si la tentative d'accès a réussi [1, 2].",
+      "limites": "Les sources ne précisent ni le vecteur, ni l'auteur, ni le rôle exact des outils d'intelligence artificielle dans l'attaque [1, 2, 3].",
       "cves": [],
       "mitre": [],
       "acteurs": [],
@@ -2624,6 +2640,13 @@
           "url": "https://www.securityweek.com/uks-biggest-spending-government-department-confirms-it-was-hit-by-a-cyberattack/",
           "date": "2026-11-30",
           "image": "https://www.securityweek.com/wp-content/uploads/2025/06/UK_Cyberwarfare.jpg"
+        },
+        {
+          "titre": "Cyberattack on British government was AI-enabled, Prime Minister says",
+          "site": "The Record",
+          "url": "https://therecord.media/cyberattack-on-dwp-was-AI-enabled-says-PM",
+          "date": "2026-12-01",
+          "image": "https://cms.therecord.media/uploads/Screenshot_2026_12_01_at_08_31_53_6d2028242a.png"
         }
       ]
     },
@@ -57696,117 +57719,6 @@
     },
     {
       "schema": 3,
-      "id": "2026-10-12-bricksforge-wordpress-cve-2026-85097",
-      "title": "Faille critique du plugin Bricksforge pour WordPress exploitée pour exécuter du code",
-      "created": "2026-10-12T10:30:00+00:00",
-      "updated": "2026-10-12T14:30:00+00:00",
-      "version": 2,
-      "resume": "Des attaquants exploitent sans authentification une faille du plugin Bricksforge pour WordPress afin d'exécuter du code PHP sur les sites vulnérables. Patchstack a vu les premières tentatives le 7 octobre [1, 2].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Appel d'un point d'accès du plugin ouvert sans authentification → obtention d'un jeton de sécurité valide pour soumettre des requêtes [1]."
-        },
-        {
-          "etape": "Dépôt du fichier piégé",
-          "texte": "Envoi d'un fichier à la fois image valide et code PHP → il passe la vérification du type et atterrit dans le répertoire temporaire [1]."
-        },
-        {
-          "etape": "Exécution de code",
-          "texte": "Formulaire dont le champ url se termine par une extension PHP → contenu écrit en fichier PHP, exécuté à son appel, donc exécution de code à distance [1]."
-        },
-        {
-          "etape": "Exploitation automatisée",
-          "texte": "Patchstack voit 44 adresses réseau envoyer 56 requêtes identiques en quelques secondes, et trois autres tester 25 variantes d'extensions PHP [2]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "wp",
-            "type": "application",
-            "zone": "victime",
-            "nom": "Site WordPress avec Bricksforge",
-            "note": "Versions jusqu'à 3.1.8.9"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "wp",
-            "etape": 1,
-            "texte": "Jeton valide obtenu sans authentification"
-          },
-          {
-            "de": "att",
-            "vers": "wp",
-            "etape": 2,
-            "texte": "Fichier image et PHP déposé"
-          },
-          {
-            "de": "att",
-            "vers": "wp",
-            "etape": 3,
-            "texte": "Écriture en PHP puis exécution de code"
-          },
-          {
-            "de": "att",
-            "vers": "wp",
-            "etape": 4,
-            "texte": "Requêtes identiques et variantes d'extensions PHP testées"
-          }
-        ]
-      },
-      "limites": "Les sources ne nomment aucun acteur ni aucune victime. Patchstack ne peut pas attribuer l'activité à un seul acteur [1]. La gravité est de 10 sur 10 pour [1] et de 9,8 pour [2].",
-      "cves": [
-        {
-          "id": "CVE-2026-85097",
-          "explication": "Plugin Bricksforge pour WordPress jusqu'à la 3.1.8.9 : envoi de fichier non authentifié menant à l'exécution de code PHP, gravité 10 sur 10 [1], 9,8 selon [2]."
-        }
-      ],
-      "mitre": [],
-      "acteurs": [
-        "Non attribué : Patchstack ne peut pas lier l'activité à un acteur unique [1]"
-      ],
-      "cibles": [
-        "Sites WordPress utilisant le plugin Bricksforge jusqu'à la version 3.1.8.9, environ 6 000 sites selon Patchstack [1, 2]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "PHP",
-          "definition": "Langage de programmation de scripts web"
-        },
-        {
-          "sigle": "WordPress",
-          "definition": "Système de gestion de sites web très répandu"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "Attackers Exploit CVSS 10.0 Bricksforge WordPress Flaw Enabling Unauthenticated RCE",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/10/attackers-exploit-cvss-100-bricksforge.html",
-          "date": "2026-10-12",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhrKeT1xQm0N8zjNRqWwsoqMm3kESRMqYnUJ9Wy6x9dEKlRVgZYDVqKqhu_2ZT7ZcCNd_RegNu2LtnUUQgL8R2OlK5LTyu9vKaCBRGTVrp05hGdB5wQrxFNi_eHnGxx-8yFR7maKT3tD_WBMVVBSeTyuku392tKdoOHIgvnj1tKQYU_Yq9anT5OKxUun4GW/s1700-nu-rw-lo-l85-e365/wp-php.jpg"
-        },
-        {
-          "titre": "Bricksforge WordPress Plugin Vulnerability Exploited in the Wild",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/bricksforge-wordpress-plugin-vulnerability-exploited-in-the-wild/",
-          "date": "2026-10-12",
-          "image": "https://www.securityweek.com/wp-content/uploads/2024/08/WordPress.jpeg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
       "id": "2026-11-30-typo3-cve-2026-125160-exploitee",
       "title": "TYPO3 : une faille de divulgation d'informations exploitée activement, selon la CISA",
       "created": "2026-11-30T22:20:00+00:00",
@@ -58290,21 +58202,29 @@
       "id": "2026-12-01-protopterus-societe-civile-azerbaidjan",
       "title": "Protopterus : un logiciel espion Windows inédit vise des proches de prisonniers politiques azerbaïdjanais",
       "created": "2026-12-01T09:10:00+00:00",
-      "updated": "2026-12-01T09:10:00+00:00",
-      "version": 1,
-      "resume": "Deux conjoints de prisonniers politiques azerbaïdjanais et plusieurs membres de l'association KharCenter, basée en République tchèque, ont été visés par Protopterus, un logiciel espion Windows inédit, selon une coalition menée par Access Now [1].",
+      "updated": "2026-12-01T11:20:00+00:00",
+      "version": 2,
+      "resume": "Deux conjoints de prisonniers politiques azerbaïdjanais et plusieurs membres de l'association KharCenter, basée en République tchèque, ont été visés par Protopterus, un logiciel espion Windows inédit, selon une coalition menée par Access Now [1, 2].",
       "chaine": [
         {
           "etape": "Accès initial",
-          "texte": "Emails de faux représentants du Comité pour la protection des journalistes et de l'European Endowment for Democracy, parfois après une approche sur Facebook et WhatsApp, contenant un lien malveillant [1]."
+          "texte": "Emails de faux représentants du Comité pour la protection des journalistes et de l'European Endowment for Democracy, parfois après approche sur Facebook et WhatsApp, avec lien ou archive malveillants [1, 2]."
         },
         {
           "etape": "Installation",
-          "texte": "Le lien renvoie vers le site piraté de la branche caucasienne de CARE International → téléchargement de fichiers supplémentaires qui déploient le logiciel malveillant sur l'appareil [1]."
+          "texte": "Renvoi vers le site piraté de CARE International Caucasus, où d'autres fichiers sont téléchargés [1, 2] ; ailleurs, un script télécharge un script PowerShell qui récupère previewer.exe, lancé via pcalua.exe [2]."
+        },
+        {
+          "etape": "Persistance",
+          "texte": "Clé de registre RunOnce pour se maintenir ; le logiciel s'autodétruit s'il détecte des outils d'analyse comme Wireshark [2]."
         },
         {
           "etape": "Espionnage",
-          "texte": "Protopterus permet à ses opérateurs de faire des captures d'écran, d'enregistrer les frappes au clavier et de réaliser des enregistrements audio à l'insu des victimes [1]."
+          "texte": "Captures d'écran, frappes au clavier et enregistrements audio [1, 2], presse-papiers collecté, données exfiltrées ; le serveur distant peut aussi faire exécuter fichiers et commandes [2]."
+        },
+        {
+          "etape": "Effacement",
+          "texte": "Une fois les données exfiltrées, le logiciel se supprime au bout de 2,5 heures [2]."
         }
       ],
       "parcours": {
@@ -58360,16 +58280,17 @@
           {
             "de": "att",
             "vers": "pc",
-            "etape": 3,
+            "etape": 4,
             "texte": "Captures d'écran, frappes clavier, enregistrements audio"
           }
         ]
       },
-      "limites": "La source évoque aussi un fichier malveillant joint aux emails ; elle ne dit pas qu'un appareil a été infecté et ne décrit ni persistance ni envoi des données [1].",
+      "limites": "Les deux tentatives visant les conjoints ont échoué et aucun employé de KharCenter ayant vu l'email n'aurait ouvert la pièce jointe ; la méthode d'exfiltration n'est pas précisée [2].",
       "cves": [],
       "mitre": [],
       "acteurs": [
-        "Non identifié ; les chercheurs estiment que l'auteur agissait pour le compte du gouvernement azerbaïdjanais [1]"
+        "Non identifié ; les chercheurs estiment que l'auteur agissait pour le compte du gouvernement azerbaïdjanais [1]",
+        "Citizen Lab : campagne très probablement associée à un acteur qui fait partie du gouvernement azerbaïdjanais ou en reçoit au moins certaines instructions [2]"
       ],
       "cibles": [
         "Deux conjoints de prisonniers politiques azerbaïdjanais, dont la journaliste Samira Gasimli [1]",
@@ -58388,6 +58309,13 @@
           "url": "https://therecord.media/azerbaijan-civil-society-windows-malware-spyware-capabilities",
           "date": "2026-12-01",
           "image": "https://cms.therecord.media/uploads/azerbaijan_protest_2023_pexels_fakhri_Baghirov_3c4144967f.jpg"
+        },
+        {
+          "titre": "New Protopterus Windows Spyware Found Targeting Families of Azerbaijani Political Prisoners",
+          "site": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/new-protopterus-windows-spyware-found.html",
+          "date": "2026-12-01",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh6Zb0DTLjMqP_w2mJaVQ732mWYaIZ0WN16FKqe7LoDMfD65s9NyErrDVSv_aY-Jo_r4S8hSc05MVWdGHFSrtBv4MtODuGS6NnxpYU7WE_3sFwg2yndMGC0PrnbpxaBX_BDDJI93bg5rW1yk2L24q_hg4pRlSthDJm1C3ci5DDN9gufsgJ81UhlDriz1KF3/s1700-nu-rw-lo-l85-e365/spyware.jpg"
         }
       ]
     }

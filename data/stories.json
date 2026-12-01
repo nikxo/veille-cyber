@@ -58414,6 +58414,138 @@
           "image": "https://www.securityweek.com/wp-content/uploads/2023/03/Meta-Facebook-e1739539212391.jpg"
         }
       ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-12-01-microsoft-store-faux-authentificateurs",
+      "title": "Microsoft Store : de faux authentificateurs et un outil d'images par intelligence artificielle cachaient des portes dérobées",
+      "created": "2026-12-01T21:15:00+00:00",
+      "updated": "2026-12-01T21:15:00+00:00",
+      "version": 1,
+      "resume": "Quatre fausses applications (trois authentificateurs à double facteur, un agrandisseur d'images par intelligence artificielle), disponibles sur le Microsoft Store entre septembre et novembre, cachaient des portes dérobées ; elles ont cumulé des centaines de téléchargements avant leur retrait [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Publicités malveillantes et résultats de recherche empoisonnés sur « authenticator » → liens vers les fausses applications du Microsoft Store [1]."
+        },
+        {
+          "etape": "Exécution",
+          "texte": "Seconde vague : capacité runFullTrust → code malveillant exécuté en arrière-plan hors du bac à sable Windows AppContainer, l'application fonctionnant normalement [1]."
+        },
+        {
+          "etape": "Commande et contrôle",
+          "texte": "Prise d'empreinte de la machine et utilisation de Telegram pour trouver les serveurs de commande et contrôle [1]."
+        },
+        {
+          "etape": "Neutralisation des défenses",
+          "texte": "Aucune action supplémentaire si un antivirus tiers est détecté ; sous Microsoft Defender, droits administrateur demandés puis tentative d'exclure le disque C: des analyses [1]."
+        },
+        {
+          "etape": "Charges supplémentaires",
+          "texte": "Script PowerShell → charges supplémentaires récupérées depuis GitHub ou des serveurs de l'attaquant [1]."
+        },
+        {
+          "etape": "Persistance",
+          "texte": "Tâches planifiées et entrées de registre → portes dérobées relancées à chaque session, déguisées en Boost Note ou GitHub Desktop [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": "Non nommé"
+          },
+          {
+            "id": "rech",
+            "type": "application",
+            "zone": "internet",
+            "nom": "Résultats de recherche piégés",
+            "note": "Publicités malveillantes"
+          },
+          {
+            "id": "store",
+            "type": "application",
+            "zone": "internet",
+            "nom": "Microsoft Store",
+            "note": "Quatre fausses applications"
+          },
+          {
+            "id": "pc",
+            "type": "poste",
+            "zone": "victime",
+            "nom": "Machine de l'utilisateur",
+            "note": "Portes dérobées persistantes"
+          },
+          {
+            "id": "tg",
+            "type": "application",
+            "zone": "internet",
+            "nom": "Telegram",
+            "note": "Découverte des serveurs"
+          },
+          {
+            "id": "c2",
+            "type": "serveur",
+            "zone": "internet",
+            "nom": "GitHub ou serveurs attaquant",
+            "note": "Charges supplémentaires"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "rech",
+            "etape": 1,
+            "texte": "Publicités et résultats de recherche empoisonnés"
+          },
+          {
+            "de": "rech",
+            "vers": "store",
+            "etape": 1,
+            "texte": "Liens vers les fausses applications"
+          },
+          {
+            "de": "store",
+            "vers": "pc",
+            "etape": 2,
+            "texte": "Installation, code exécuté hors du bac à sable"
+          },
+          {
+            "de": "pc",
+            "vers": "tg",
+            "etape": 3,
+            "texte": "Recherche des serveurs de commande"
+          },
+          {
+            "de": "c2",
+            "vers": "pc",
+            "etape": 5,
+            "texte": "Charges récupérées par script PowerShell"
+          }
+        ]
+      },
+      "limites": "La source ne nomme pas l'acteur et dit seulement ce que les portes dérobées pouvaient faire (exécuter commandes et fichiers), pas ce qu'elles ont fait chez les victimes [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Acteur non nommé par la source ; applications découvertes par Unit 42 de Palo Alto Networks [1]"
+      ],
+      "cibles": [
+        "Utilisateurs de Windows cherchant un « authenticator », et ceux ayant installé l'une des quatre applications [1]"
+      ],
+      "abreviations": [],
+      "sources": [
+        {
+          "titre": "Fake 2FA and AI apps on Microsoft Store hide backdoors",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/fake-2fa-and-ai-apps-on-microsoft-store-hide-backdoors/",
+          "date": "2026-12-01",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/12/01/windows.jpg"
+        }
+      ]
     }
   ]
 }

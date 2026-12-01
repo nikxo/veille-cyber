@@ -1395,21 +1395,21 @@
       "id": "2026-11-30-wp-rocket-cve-2026-125812",
       "title": "WP Rocket : une faille critique du module de cache WordPress exploitée pour exécuter du code sur des sites",
       "created": "2026-11-30T17:10:00+00:00",
-      "updated": "2026-11-30T17:10:00+00:00",
-      "version": 1,
-      "resume": "Plusieurs attaquants exploitent une faille critique du module WordPress WP Rocket pour exécuter du code PHP sur des sites ; Patchstack dit avoir bloqué plus de 25 000 requêtes malveillantes [1].",
+      "updated": "2026-12-01T08:20:00+00:00",
+      "version": 2,
+      "resume": "Plusieurs attaquants exploitent une faille critique du module WordPress WP Rocket pour exécuter du code PHP sur des sites [1, 2] ; Patchstack dit avoir bloqué plus de 25 000 requêtes malveillantes [1].",
       "chaine": [
         {
           "etape": "Accès initial",
-          "texte": "Requêtes non authentifiées vers un point d'accès public du module, visant les deux options vulnérables à la fois → exploitation quelle que soit l'option activée [1]."
+          "texte": "Requêtes non authentifiées vers le point d'accès public des rapports de mesure, visant les deux options vulnérables → téléchargement d'un contenu depuis un serveur de l'attaquant [1, 2]."
         },
         {
           "etape": "Exécution de code",
-          "texte": "Code PHP téléchargé depuis des serveurs externes, dont d'autres sites WordPress, puis écrit et exécuté sur le site visé [1]."
+          "texte": "Contenu venu de serveurs externes, dont d'autres sites WordPress, enregistré comme fichier PHP puis exécuté → exécution de code à distance sur le site [1, 2]."
         },
         {
           "etape": "Persistance",
-          "texte": "Fichiers déposés sur le site → ils restent en place même après la mise à jour du module [1]."
+          "texte": "Fichiers déposés sur le site → ils restent en place même après la mise à jour du module [1, 2]."
         }
       ],
       "parcours": {
@@ -1451,19 +1451,19 @@
           }
         ]
       },
-      "limites": "La source ne dit pas ce que font les attaquants une fois le code exécuté, ni combien de sites ont été compromis [1].",
+      "limites": "Les sources ne disent pas ce que font les attaquants une fois le code exécuté, ni combien de sites ont été compromis [1, 2].",
       "cves": [
         {
           "id": "CVE-2026-125812",
-          "explication": "WP Rocket avant 3.24.2, options de chargement différé des images de fond ou d'hébergement local des polices actives : validation insuffisante permettant d'exécuter du PHP sans authentification, critique [1]."
+          "explication": "WP Rocket avant 3.24.2, avec chargement différé des images de fond ou hébergement local des polices : adresses reçues mal validées, exécution de PHP sans authentification, gravité 9,8 [1, 2]."
         }
       ],
       "mitre": [],
       "acteurs": [
-        "Plusieurs attaquants non identifiés ; tentatives manuelles dès le 25 novembre, attaques automatisées à grande échelle dès le 26 novembre [1]"
+        "Plusieurs attaquants non identifiés ; premières tentatives manuelles le 25 novembre, campagnes entièrement automatisées dès le lendemain [1]"
       ],
       "cibles": [
-        "Sites WordPress utilisant WP Rocket, module présent sur plus de 5,6 millions de sites [1]"
+        "Sites WordPress utilisant WP Rocket : plus de 5,6 millions de sites [1], plus de 5,5 millions selon une autre source [2]"
       ],
       "abreviations": [
         {
@@ -1482,6 +1482,13 @@
           "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/",
           "date": "2026-11-30",
           "image": "https://www.bleepstatic.com/content/hl-images/2026/11/30/wordpressrockets.jpg"
+        },
+        {
+          "titre": "Hackers Target Critical WP Rocket Flaw Allowing Unauthenticated Remote Code Execution",
+          "site": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html",
+          "date": "2026-12-01",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgQ8Gqcc-LJKQiuJzZ0y2tjBe9-S3iARnuDjopG63cfJniLMOvn0fBJiy9g4lkDvEhFXvTHHmrzIIM_jd6lfNV4Bo8pnD6o_TYPdrioKdsXxb1raPl36nwRbdWbliVmxsTjlCW-qF-hXcokJs0xv6BV2QdsgzXJ9Ep_jDVYPJ4mVn7Um1h48yu8kxz7qF0D/s1700-nu-rw-lo-l85-e365/wp-rocket.png"
         }
       ]
     },
@@ -57793,75 +57800,6 @@
     },
     {
       "schema": 3,
-      "id": "2026-10-12-canonical-ddos",
-      "title": "Canonical : sites Ubuntu perturbés par une attaque DDoS",
-      "created": "2026-10-12T12:30:00+00:00",
-      "updated": "2026-10-12T12:30:00+00:00",
-      "version": 1,
-      "resume": "Canonical a confirmé le 8 octobre une attaque par déni de service distribué contre ses sites, dont ubuntu.com. C'est la deuxième de l'année [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Non précisé par les sources [1]."
-        },
-        {
-          "etape": "Saturation des sites",
-          "texte": "Attaque DDoS soutenue sur le forum Discourse puis d'autres sites → services parfois inaccessibles, interruption d'un peu plus de quatre heures selon un média [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "web",
-            "type": "application",
-            "zone": "expose",
-            "nom": "Sites Ubuntu et Canonical",
-            "note": "Blog, portail développeur"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "web",
-            "etape": 2,
-            "texte": "Attaque DDoS soutenue"
-          }
-        ]
-      },
-      "limites": "Origine, taille et technique de l'attaque non partagées ; nul ne l'a revendiquée, et le lien avec l'attaque d'avril n'est pas établi [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Non identifié ; l'attaque d'avril a été revendiquée par le groupe 313 Team [1]"
-      ],
-      "cibles": [
-        "ubuntu.com, canonical.com, blog et portail développeur, avis de sécurité Ubuntu ; Launchpad et Snap Store non touchés [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "DDoS",
-          "definition": "Déni de service distribué : saturer un service avec un flot de requêtes"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "Canonical Websites Disrupted in Second DDoS Attack This Year",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/canonical-websites-disrupted-in-second-ddos-attack-this-year/",
-          "date": "2026-10-12",
-          "image": "https://www.securityweek.com/wp-content/uploads/2023/01/Cybersecurity_News-SecurityWeek.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
       "id": "2026-11-30-typo3-cve-2026-125160-exploitee",
       "title": "TYPO3 : une faille de divulgation d'informations exploitée activement, selon la CISA",
       "created": "2026-11-30T22:20:00+00:00",
@@ -58260,6 +58198,83 @@
           "url": "https://therecord.media/ghana-cyberattack-financial-system",
           "date": "2026-11-30",
           "image": "https://cms.therecord.media/uploads/Ghana_banks_394bef972a.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-12-01-canada-nexcol-permis-exportation",
+      "title": "Canada : le système NEXCOL de permis d'exportation militaire piraté, des outils d'IA soupçonnés",
+      "created": "2026-12-01T08:20:00+00:00",
+      "updated": "2026-12-01T08:20:00+00:00",
+      "version": 1,
+      "resume": "Le système canadien NEXCOL, qui gère les permis d'exportation de biens militaires et stratégiques, a été piraté ; le gouvernement soupçonne l'usage d'outils d'intelligence artificielle et n'a pas dit si des informations ont été consultées ou volées [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1]."
+        },
+        {
+          "etape": "Découverte de l'intrusion",
+          "texte": "Brèche de NEXCOL découverte le mercredi précédant la publication, au cours de plusieurs semaines d'activité non autorisée sur les réseaux fédéraux [1]."
+        },
+        {
+          "etape": "Mise hors ligne",
+          "texte": "Le ministère des Affaires étrangères a mis NEXCOL hors ligne, puis l'a rétabli le samedi [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": ""
+          },
+          {
+            "id": "nex",
+            "type": "application",
+            "zone": "victime",
+            "nom": "Système NEXCOL",
+            "note": "Mis hors ligne"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "nex",
+            "etape": 1,
+            "texte": "Accès initial non précisé"
+          }
+        ]
+      },
+      "limites": "La source ne décrit ni le vecteur d'accès, ni les éléments justifiant le soupçon d'outils d'IA, ni si des informations ont été consultées ou volées [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Non identifiés ; selon la ministre des Affaires étrangères, l'incident semble dû à des acteurs malveillants utilisant des outils dotés d'IA [1]"
+      ],
+      "cibles": [
+        "Affaires mondiales Canada, le ministère des Affaires étrangères, et son système NEXCOL de permis d'exportation [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "NEXCOL",
+          "definition": "New Export Controls Online : système canadien en ligne de permis d'exportation"
+        },
+        {
+          "sigle": "IA",
+          "definition": "Intelligence artificielle"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Hackers Breach Canada's Military Export Permit System in Suspected AI-Assisted Attack",
+          "site": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html",
+          "date": "2026-12-01",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiuqNvzyG8EMb9y8dfQ6r3_UZ4Cn4uxU49w2sxcKzTf_WNXFY83OxFd10cvvYbwfENTgADaonT0B1jQlyqBGqXAMqNB4RvPb4DyFOa76OCM1RBdwW8fc6ydL-Jn1nN4WjtmVzC_etlvN4FszJPYXNIE7apZvJ9CsGPAr2dGqTC-oVZp37h2ozVhmzX2Iy8/s1700-nu-rw-lo-l85-e365/canada.jpg"
         }
       ]
     }

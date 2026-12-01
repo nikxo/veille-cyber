@@ -1913,19 +1913,19 @@
     {
       "schema": 3,
       "id": "2026-11-30-jera-acces-non-autorise",
-      "title": "JERA : le premier producteur d'électricité du Japon signale un accès non autorisé à ses systèmes",
+      "title": "JERA : le premier producteur d'électricité du Japon confirme l'exfiltration de plus de 400 enregistrements",
       "created": "2026-11-30T14:20:00+00:00",
-      "updated": "2026-11-30T14:20:00+00:00",
-      "version": 1,
-      "resume": "JERA, premier producteur d'électricité du Japon, a annoncé qu'un tiers non autorisé a accédé à ses systèmes et consulté 428 éléments ; elle n'a pas confirmé d'accès à des informations menaçant l'approvisionnement électrique [1].",
+      "updated": "2026-12-01T09:10:00+00:00",
+      "version": 2,
+      "resume": "JERA, premier producteur d'électricité du Japon, a signalé un accès non autorisé à ses systèmes [1, 2] : 428 éléments ont été consultés [1] et plus de 400 enregistrements exfiltrés [2]. La production et la fourniture d'électricité ne sont pas touchées [2].",
       "chaine": [
         {
           "etape": "Accès initial",
-          "texte": "Non précisé par les sources [1]."
+          "texte": "Non précisé par les sources [1, 2]."
         },
         {
-          "etape": "Accès aux données",
-          "texte": "Accès non autorisé aux systèmes → 428 éléments consultés, pouvant inclure des adresses email et des informations sur des partenaires commerciaux [1]."
+          "etape": "Vol de données",
+          "texte": "Accès non autorisé à un système → 428 éléments consultés [1], plus de 400 enregistrements exfiltrés [2], pouvant inclure adresses email et informations sur des partenaires commerciaux [1, 2]."
         }
       ],
       "parcours": {
@@ -1941,14 +1941,14 @@
             "id": "sys",
             "type": "inconnu",
             "zone": "victime",
-            "nom": "Systèmes de JERA",
+            "nom": "Système de JERA",
             "note": ""
           },
           {
             "id": "data",
             "type": "donnees",
             "zone": "victime",
-            "nom": "428 éléments consultés",
+            "nom": "Plus de 400 enregistrements",
             "note": "Emails, partenaires possibles"
           }
         ],
@@ -1963,16 +1963,16 @@
             "de": "sys",
             "vers": "data",
             "etape": 2,
-            "texte": "Consultation de 428 éléments"
+            "texte": "Enregistrements exfiltrés"
           }
         ]
       },
-      "limites": "La source ne précise ni le vecteur d'accès, ni l'auteur, ni la nature exacte des 428 éléments ; aucune revendication ni demande de rançon n'est mentionnée [1].",
+      "limites": "Les sources ne précisent ni le vecteur d'accès ni l'auteur [1, 2] ; SecurityWeek n'a vu aucune revendication, et JERA n'a pas encore déterminé l'étendue complète de la fuite [2].",
       "cves": [],
       "mitre": [],
       "acteurs": [],
       "cibles": [
-        "JERA, producteur d'électricité basé à Tokyo [1]"
+        "JERA, producteur d'électricité basé à Tokyo [1, 2]"
       ],
       "abreviations": [
         {
@@ -1987,6 +1987,13 @@
           "url": "https://therecord.media/japan-jera-cyberattack-energy",
           "date": "2026-11-30",
           "image": "https://cms.therecord.media/uploads/JERA_thermal_plant_8135922d11.jpg"
+        },
+        {
+          "titre": "Hackers Exfiltrate Data From Japanese Power Giant JERA",
+          "site": "SecurityWeek",
+          "url": "https://www.securityweek.com/hackers-exfiltrate-data-from-japanese-power-giant-jera/",
+          "date": "2026-12-01",
+          "image": "https://www.securityweek.com/wp-content/uploads/2021/01/Powerplant.jpg"
         }
       ]
     },
@@ -58275,6 +58282,112 @@
           "url": "https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html",
           "date": "2026-12-01",
           "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiuqNvzyG8EMb9y8dfQ6r3_UZ4Cn4uxU49w2sxcKzTf_WNXFY83OxFd10cvvYbwfENTgADaonT0B1jQlyqBGqXAMqNB4RvPb4DyFOa76OCM1RBdwW8fc6ydL-Jn1nN4WjtmVzC_etlvN4FszJPYXNIE7apZvJ9CsGPAr2dGqTC-oVZp37h2ozVhmzX2Iy8/s1700-nu-rw-lo-l85-e365/canada.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-12-01-protopterus-societe-civile-azerbaidjan",
+      "title": "Protopterus : un logiciel espion Windows inédit vise des proches de prisonniers politiques azerbaïdjanais",
+      "created": "2026-12-01T09:10:00+00:00",
+      "updated": "2026-12-01T09:10:00+00:00",
+      "version": 1,
+      "resume": "Deux conjoints de prisonniers politiques azerbaïdjanais et plusieurs membres de l'association KharCenter, basée en République tchèque, ont été visés par Protopterus, un logiciel espion Windows inédit, selon une coalition menée par Access Now [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Emails de faux représentants du Comité pour la protection des journalistes et de l'European Endowment for Democracy, parfois après une approche sur Facebook et WhatsApp, contenant un lien malveillant [1]."
+        },
+        {
+          "etape": "Installation",
+          "texte": "Le lien renvoie vers le site piraté de la branche caucasienne de CARE International → téléchargement de fichiers supplémentaires qui déploient le logiciel malveillant sur l'appareil [1]."
+        },
+        {
+          "etape": "Espionnage",
+          "texte": "Protopterus permet à ses opérateurs de faire des captures d'écran, d'enregistrer les frappes au clavier et de réaliser des enregistrements audio à l'insu des victimes [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": ""
+          },
+          {
+            "id": "mail",
+            "type": "messagerie",
+            "zone": "victime",
+            "nom": "Messagerie des cibles",
+            "note": ""
+          },
+          {
+            "id": "site",
+            "type": "application",
+            "zone": "internet",
+            "nom": "Site piraté de CARE International",
+            "note": "Branche caucasienne"
+          },
+          {
+            "id": "pc",
+            "type": "poste",
+            "zone": "victime",
+            "nom": "Appareil de la cible",
+            "note": "Protopterus"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "mail",
+            "etape": 1,
+            "texte": "Email avec lien malveillant"
+          },
+          {
+            "de": "mail",
+            "vers": "site",
+            "etape": 2,
+            "texte": "Lien renvoyant vers le site piraté"
+          },
+          {
+            "de": "site",
+            "vers": "pc",
+            "etape": 2,
+            "texte": "Fichiers téléchargés, logiciel malveillant déployé"
+          },
+          {
+            "de": "att",
+            "vers": "pc",
+            "etape": 3,
+            "texte": "Captures d'écran, frappes clavier, enregistrements audio"
+          }
+        ]
+      },
+      "limites": "La source évoque aussi un fichier malveillant joint aux emails ; elle ne dit pas qu'un appareil a été infecté et ne décrit ni persistance ni envoi des données [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Non identifié ; les chercheurs estiment que l'auteur agissait pour le compte du gouvernement azerbaïdjanais [1]"
+      ],
+      "cibles": [
+        "Deux conjoints de prisonniers politiques azerbaïdjanais, dont la journaliste Samira Gasimli [1]",
+        "Plusieurs membres de KharCenter, association basée en République tchèque [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "CARE",
+          "definition": "Nom de l'organisation CARE International, dont le site de la branche caucasienne a été piraté"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Azerbaijani civil society figures targeted with novel Windows malware made for spying",
+          "site": "The Record",
+          "url": "https://therecord.media/azerbaijan-civil-society-windows-malware-spyware-capabilities",
+          "date": "2026-12-01",
+          "image": "https://cms.therecord.media/uploads/azerbaijan_protest_2023_pexels_fakhri_Baghirov_3c4144967f.jpg"
         }
       ]
     }

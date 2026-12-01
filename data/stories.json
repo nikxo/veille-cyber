@@ -5,13 +5,13 @@
       "id": "2026-11-30-react2keys-react2shell-vol-identifiants",
       "title": "React2Keys : la faille React2Shell de Next.js exploitée pour voler plus de 50 000 clés et identifiants",
       "created": "2026-11-30T13:30:00+00:00",
-      "updated": "2026-11-30T21:07:39+00:00",
-      "version": 2,
-      "resume": "Une campagne automatisée baptisée React2Keys a volé plus de 50 000 identifiants sur 19 000 machines de 400 organisations [1]. Elle exploite la faille React2Shell de Next.js pour dérober des clés d'IA, de cloud, de bases de données et de cryptomonnaies [2].",
+      "updated": "2026-12-01T12:20:00+00:00",
+      "version": 3,
+      "resume": "La campagne automatisée React2Keys a volé plus de 50 000 identifiants sur plus de 19 000 serveurs Next.js et compromis plus de 400 organisations, avec une exploitation massive du 9 au 18 novembre [1, 4]. Elle exploite la faille React2Shell [2].",
       "chaine": [
         {
           "etape": "Accès initial",
-          "texte": "Sites Next.js repérés via les journaux publics de certificats, puis requête piégée exploitant React2Shell → code de l'attaquant exécuté dans le processus Node.js [2]."
+          "texte": "Cibles repérées via les journaux publics de certificats, puis requête piégée exploitant React2Shell → code de l'attaquant exécuté dans le processus Node.js [2]."
         },
         {
           "etape": "Vol de secrets locaux",
@@ -19,7 +19,7 @@
         },
         {
           "etape": "Rebond cloud et bases",
-          "texte": "Jeton Kubernetes échangé contre des identifiants AWS temporaires, jetons Azure volés au service de métadonnées, connexions directes aux bases de données → identifiants SMTP récupérés [2]."
+          "texte": "Jeton Kubernetes échangé contre des identifiants AWS temporaires, jetons Azure volés au service de métadonnées, identifiants SMTP extraits d'une base Postgres [2]."
         },
         {
           "etape": "Vol de données",
@@ -31,7 +31,7 @@
         },
         {
           "etape": "Tri des secrets",
-          "texte": "Clés testées auprès d'une dizaine de fournisseurs d'IA, jetons Claude Code réutilisés aux frais des victimes, secrets notés selon leur valeur estimée [2]."
+          "texte": "Secrets notés selon leur valeur estimée et testés en direct ; jetons cloud volés réutilisés pour lancer d'autres balayages → capacité de recherche accrue [2, 4]."
         }
       ],
       "parcours": {
@@ -75,8 +75,8 @@
             "id": "ia",
             "type": "cloud",
             "zone": "internet",
-            "nom": "Fournisseurs d'IA",
-            "note": "Clés testées"
+            "nom": "Fournisseurs de services",
+            "note": "Secrets testés"
           }
         ],
         "liens": [
@@ -114,7 +114,7 @@
             "de": "att",
             "vers": "ia",
             "etape": 6,
-            "texte": "Clés volées testées en direct"
+            "texte": "Secrets volés testés en direct"
           }
         ]
       },
@@ -133,7 +133,9 @@
       ],
       "cibles": [
         "Plus de 400 organisations [2, 3]",
-        "Victimes dans des dizaines de pays, sans ciblage par secteur ou région [2]"
+        "Victimes dans des dizaines de pays, sans ciblage par secteur ou région [2]",
+        "Organisations les plus touchées : SoftBank, Mercell, Fonasa, Senkadagala Finance et l'université Harvard [4]",
+        "Pays le plus touché : le Brésil, puis l'Inde, l'Allemagne, la Russie et la France [4]"
       ],
       "abreviations": [
         {
@@ -172,6 +174,13 @@
           "site": "Dark Reading",
           "url": "https://www.darkreading.com/application-security/react2keys-campaign-credentials-react2shell",
           "date": "2026-11-30"
+        },
+        {
+          "titre": "React2Keys Campaign Steals 50,000 Credentials via React2Shell Exploitation",
+          "site": "SecurityWeek",
+          "url": "https://www.securityweek.com/react2keys-campaign-steals-50000-credentials-via-react2shell-exploitation/",
+          "date": "2026-12-01",
+          "image": "https://www.securityweek.com/wp-content/uploads/2025/12/React.jpg"
         }
       ]
     },
@@ -58125,21 +58134,25 @@
       "id": "2026-12-01-canada-nexcol-permis-exportation",
       "title": "Canada : le système NEXCOL de permis d'exportation militaire piraté, des outils d'IA soupçonnés",
       "created": "2026-12-01T08:20:00+00:00",
-      "updated": "2026-12-01T08:20:00+00:00",
-      "version": 1,
+      "updated": "2026-12-01T12:20:00+00:00",
+      "version": 2,
       "resume": "Le système canadien NEXCOL, qui gère les permis d'exportation de biens militaires et stratégiques, a été piraté ; le gouvernement soupçonne l'usage d'outils d'intelligence artificielle et n'a pas dit si des informations ont été consultées ou volées [1].",
       "chaine": [
         {
           "etape": "Accès initial",
-          "texte": "Non précisé par les sources [1]."
+          "texte": "Non précisé par les sources [1, 2]."
         },
         {
           "etape": "Découverte de l'intrusion",
-          "texte": "Brèche de NEXCOL découverte le mercredi précédant la publication, au cours de plusieurs semaines d'activité non autorisée sur les réseaux fédéraux [1]."
+          "texte": "Activité non autorisée détectée depuis plusieurs semaines sur les réseaux du gouvernement ; intrusion dans le système de permis d'exportation découverte le 25 novembre [1, 2]."
         },
         {
           "etape": "Mise hors ligne",
-          "texte": "Le ministère des Affaires étrangères a mis NEXCOL hors ligne, puis l'a rétabli le samedi [1]."
+          "texte": "Le ministère des Affaires étrangères a mis NEXCOL hors ligne, puis l'a rétabli le samedi [1, 2]."
+        },
+        {
+          "etape": "Coupures préventives",
+          "texte": "Le gouvernement prévient que des sites et services publics pourraient être coupés temporairement, par précaution, le temps d'installer des correctifs de sécurité [2]."
         }
       ],
       "parcours": {
@@ -58168,7 +58181,7 @@
           }
         ]
       },
-      "limites": "La source ne décrit ni le vecteur d'accès, ni les éléments justifiant le soupçon d'outils d'IA, ni si des informations ont été consultées ou volées [1].",
+      "limites": "Les sources ne décrivent ni le vecteur d'accès, ni les éléments justifiant le soupçon d'outils d'IA, ni si des informations ont été consultées ou volées [1, 2].",
       "cves": [],
       "mitre": [],
       "acteurs": [
@@ -58194,6 +58207,13 @@
           "url": "https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html",
           "date": "2026-12-01",
           "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiuqNvzyG8EMb9y8dfQ6r3_UZ4Cn4uxU49w2sxcKzTf_WNXFY83OxFd10cvvYbwfENTgADaonT0B1jQlyqBGqXAMqNB4RvPb4DyFOa76OCM1RBdwW8fc6ydL-Jn1nN4WjtmVzC_etlvN4FszJPYXNIE7apZvJ9CsGPAr2dGqTC-oVZp37h2ozVhmzX2Iy8/s1700-nu-rw-lo-l85-e365/canada.jpg"
+        },
+        {
+          "titre": "Canadian Government Detects Suspected AI-Assisted Cyberattack, Warns Some Services May Go Offline",
+          "site": "SecurityWeek",
+          "url": "https://www.securityweek.com/canadian-government-detects-suspected-ai-assisted-cyberattack-warns-some-services-may-go-offline/",
+          "date": "2026-12-01",
+          "image": "https://www.securityweek.com/wp-content/uploads/2024/10/Canada.jpeg"
         }
       ]
     },

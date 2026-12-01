@@ -2,6 +2,624 @@
   "stories": [
     {
       "schema": 3,
+      "id": "2026-12-01-cook-county-tribunal-cyberattaque",
+      "title": "Comté de Cook : une cyberattaque à Thanksgiving coupe les plateformes du tribunal, le greffe repasse au papier",
+      "created": "2026-12-01T19:10:00+00:00",
+      "updated": "2026-12-01T19:10:00+00:00",
+      "version": 1,
+      "resume": "Le tribunal de circuit du comté de Cook, dans l'Illinois, a subi une cyberattaque le jour de Thanksgiving ; ses plateformes de dossiers judiciaires restent hors ligne et le greffe fonctionne entièrement sur papier [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1]."
+        },
+        {
+          "etape": "Perturbation des systèmes",
+          "texte": "Cyberattaque le jour de Thanksgiving → systèmes du tribunal perturbés ; le portail de consultation des dossiers et la plateforme Enterprise Justice (Odyssey) restent hors ligne [1]."
+        },
+        {
+          "etape": "Fonctionnement sur papier",
+          "texte": "Le lundi, le greffe passe entièrement au papier, avec une ordonnance administrative d'urgence autorisant les dépôts papier [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": ""
+          },
+          {
+            "id": "sys",
+            "type": "inconnu",
+            "zone": "victime",
+            "nom": "Systèmes du tribunal",
+            "note": "Perturbés"
+          },
+          {
+            "id": "pf",
+            "type": "application",
+            "zone": "victime",
+            "nom": "Portail et Enterprise Justice",
+            "note": "Hors ligne"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "sys",
+            "etape": 2,
+            "texte": "Cyberattaque le jour de Thanksgiving"
+          },
+          {
+            "de": "sys",
+            "vers": "pf",
+            "etape": 2,
+            "texte": "Plateformes de dossiers hors ligne"
+          }
+        ]
+      },
+      "limites": "Les sources ne disent ni comment les attaquants sont entrés, ni qui ils sont, ni ce qu'ils ont obtenu ; lundi, le comté disait n'avoir aucun indice de vol de données personnelles [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [],
+      "cibles": [
+        "Tribunal de circuit du comté de Cook (Illinois) et son greffe [1]"
+      ],
+      "abreviations": [],
+      "sources": [
+        {
+          "titre": "Government systems in Illinois, Alabama taken down after cybersecurity incidents",
+          "site": "The Record",
+          "url": "https://therecord.media/cyberattacks-at-cook-county-circuit-court-alabama-pension-site",
+          "date": "2026-12-01",
+          "image": "https://cms.therecord.media/uploads/Gavel_ad24c2dc81.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-12-01-cisa-frameworks-ia-artex-cairn",
+      "title": "CISA : de « nombreux » incidents impliquant des frameworks d'intrusion par agents d'IA comme Artex et Cairn",
+      "created": "2026-12-01T19:10:00+00:00",
+      "updated": "2026-12-01T19:10:00+00:00",
+      "version": 1,
+      "resume": "La CISA dit avoir traité de nombreux incidents impliquant des frameworks offensifs à agents d'IA, comme Artex et Cairn, dans des agences fédérales civiles, des administrations d'États, locales, tribales et territoriales et des infrastructures critiques américaines [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1]."
+        },
+        {
+          "etape": "Automatisation par agents",
+          "texte": "Artex et Cairn traduisent des objectifs tactiques en commandes exécutées par des agents d'IA, avec peu d'intervention humaine → intrusions plus rapides et à plus grande échelle [1]."
+        },
+        {
+          "etape": "Accès privilégié",
+          "texte": "Des responsables canadiens citent des incidents où moins de trois heures séparent le choix de la cible de l'accès privilégié à des systèmes cloud [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquants",
+            "note": ""
+          },
+          {
+            "id": "fw",
+            "type": "application",
+            "zone": "internet",
+            "nom": "Artex, Cairn et autres",
+            "note": "Agents d'IA"
+          },
+          {
+            "id": "adm",
+            "type": "inconnu",
+            "zone": "victime",
+            "nom": "Systèmes d'administrations américaines",
+            "note": ""
+          },
+          {
+            "id": "cl",
+            "type": "cloud",
+            "zone": "victime",
+            "nom": "Systèmes cloud (cas canadiens)",
+            "note": "Accès privilégié"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "fw",
+            "etape": 2,
+            "texte": "Objectifs tactiques confiés aux agents"
+          },
+          {
+            "de": "fw",
+            "vers": "adm",
+            "etape": 1,
+            "texte": "Accès initial non précisé"
+          },
+          {
+            "de": "fw",
+            "vers": "cl",
+            "etape": 3,
+            "texte": "Accès privilégié en moins de trois heures"
+          }
+        ]
+      },
+      "limites": "Un porte-parole de la CISA refuse de préciser le nombre exact d'agences fédérales touchées ; la source ne décrit ni les vecteurs d'accès ni les suites de l'intrusion [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Groupes étatiques chinois utilisant Artex, selon Microsoft [1]",
+        "Pirates chinois ayant utilisé Cairn pour découvrir une faille inconnue en piratant des universités asiatiques, selon Amazon [1]"
+      ],
+      "cibles": [
+        "Agences fédérales civiles, administrations d'États, locales, tribales et territoriales, infrastructures critiques aux États-Unis [1]",
+        "Entreprises aérospatiales américaines visées avec Cairn, selon Google [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "CISA",
+          "definition": "Cybersecurity and Infrastructure Security Agency : agence américaine de cybersécurité"
+        },
+        {
+          "sigle": "IA",
+          "definition": "Intelligence artificielle"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "CISA responding to ‘numerous’ AI attacks on federal, state agencies",
+          "site": "The Record",
+          "url": "https://therecord.media/cisa-says-numerous-attacks-on-govs-artex-cairn-aofs",
+          "date": "2026-12-01",
+          "image": "https://cms.therecord.media/uploads/cisa_logo_red_1daff5a43f.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-12-01-whatsapp-ios-sites-pieges",
+      "title": "iPhone : WhatsApp et Telegram poussent la mise à jour d'iOS face à des sites piégés qui infectent les anciennes versions",
+      "created": "2026-12-01T19:10:00+00:00",
+      "updated": "2026-12-01T19:10:00+00:00",
+      "version": 1,
+      "resume": "WhatsApp va imposer la mise à jour d'iOS après la découverte de logiciels malveillants infectant d'anciens iPhone par la simple visite d'un site piégé ; Telegram diffuse un avertissement similaire [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Visite d'un site malveillant → une faille d'anciennes versions d'iOS permet de compromettre l'iPhone, selon WhatsApp [1]."
+        },
+        {
+          "etape": "Publicités piégées",
+          "texte": "Des groupes cybercriminels exploitent l'infrastructure publicitaire : après visite d'une page infectée, l'infection survient au chargement des publicités, attaques dites « half-click » [1]."
+        },
+        {
+          "etape": "Redirection piégée",
+          "texte": "Campagne DeadTag : domaines expirés d'analyse web et de publicité, encore chargés par des sites, rachetés → script redirigeant vers des arnaques ou livrant Coruna et DarkSword aux iPhone [1]."
+        },
+        {
+          "etape": "Vol de données",
+          "texte": "Kits d'exploitation Coruna (iOS 13.0 à 17.2.1) et DarkSword (iOS 18.4 à 18.7) → logiciels volant informations et portefeuilles de cryptomonnaies [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Groupes cybercriminels",
+            "note": ""
+          },
+          {
+            "id": "site",
+            "type": "application",
+            "zone": "internet",
+            "nom": "Sites et pages infectés",
+            "note": "Publicités piégées"
+          },
+          {
+            "id": "dom",
+            "type": "serveur",
+            "zone": "internet",
+            "nom": "Domaines expirés rachetés",
+            "note": "DeadTag"
+          },
+          {
+            "id": "iph",
+            "type": "postes",
+            "zone": "victime",
+            "nom": "iPhone sous iOS ancien",
+            "note": "Coruna, DarkSword"
+          },
+          {
+            "id": "data",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Informations et portefeuilles crypto",
+            "note": ""
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "site",
+            "etape": 2,
+            "texte": "Infrastructure publicitaire exploitée"
+          },
+          {
+            "de": "site",
+            "vers": "iph",
+            "etape": 1,
+            "texte": "Visite d'un site piégé"
+          },
+          {
+            "de": "att",
+            "vers": "dom",
+            "etape": 3,
+            "texte": "Rachat de domaines encore chargés par des sites"
+          },
+          {
+            "de": "dom",
+            "vers": "iph",
+            "etape": 3,
+            "texte": "Script livrant Coruna ou DarkSword"
+          },
+          {
+            "de": "iph",
+            "vers": "data",
+            "etape": 4,
+            "texte": "Vol d'informations et de portefeuilles"
+          }
+        ]
+      },
+      "limites": "WhatsApp et Telegram ne détaillent pas la menace ; le lien avec Coruna et DarkSword est avancé par l'article, et la faille d'iOS n'est pas identifiée [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Groupes cybercriminels exploitant l'infrastructure publicitaire, non nommés [1]"
+      ],
+      "cibles": [
+        "Utilisateurs d'iPhone sous d'anciennes versions d'iOS, dont ceux de WhatsApp et Telegram [1]"
+      ],
+      "abreviations": [],
+      "sources": [
+        {
+          "titre": "WhatsApp to Force iPhone Users to Update iOS as Website-Based Malware Attacks Spread",
+          "site": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/whatsapp-to-force-iphone-users-to.html",
+          "date": "2026-12-01",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi6dE-AjuGs-UdwHKDhcCN7o_SgBGCEy9ikVpRu5SrzuOGUgL4nYFRrPjG4bk1UBufl9i-q5Kev7GQxxPncBGZQyrfFY9t3rHc0DiwZdOV9sayWT9H2GMJd3hAQKpBntSCCODa1BnC4atW8G50quVj7VYiI98iwyzDVrj2KP5xDzlQZO2Y83_Pw-ByypaTd/s1700-nu-rw-lo-l85-e365/whatsapp-ios-exploit.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-12-01-fbi-faux-investisseurs-startups-crypto",
+      "title": "FBI : de faux investisseurs européens courtisent des fondateurs de startups pendant des mois pour vider leurs portefeuilles de cryptomonnaies",
+      "created": "2026-12-01T19:10:00+00:00",
+      "updated": "2026-12-01T19:10:00+00:00",
+      "version": 1,
+      "resume": "Le FBI alerte sur des criminels se faisant passer pour des investisseurs européens en capital-risque, qui gagnent pendant des mois la confiance de fondateurs de startups technologiques puis volent leurs cryptomonnaies [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Repérage des fondateurs via des données publiques de conférences d'investissement et de sites web, puis courriels non sollicités de faux investisseurs européens [1]."
+        },
+        {
+          "etape": "Mise en confiance",
+          "texte": "Plusieurs mois de négociation avec accords de confidentialité, contrats ou lettres d'intention, puis voyage en Europe, généralement à Amsterdam ou Barcelone, pour finaliser [1]."
+        },
+        {
+          "etape": "Demande de garantie",
+          "texte": "Preuve de garantie exigée en cryptomonnaies, d'au moins 10 % du montant de l'investissement [1]."
+        },
+        {
+          "etape": "Vol des fonds",
+          "texte": "Clés privées transmises, fonds transférés vers un portefeuille des criminels ou portefeuilles reliés à des sites malveillants → comptes vidés, puis les criminels disparaissent [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Faux investisseurs européens",
+            "note": ""
+          },
+          {
+            "id": "mail",
+            "type": "messagerie",
+            "zone": "victime",
+            "nom": "Boîte mail du fondateur",
+            "note": ""
+          },
+          {
+            "id": "usr",
+            "type": "utilisateur",
+            "zone": "victime",
+            "nom": "Fondateur de startup",
+            "note": "Rencontré en Europe"
+          },
+          {
+            "id": "site",
+            "type": "application",
+            "zone": "internet",
+            "nom": "Sites malveillants",
+            "note": ""
+          },
+          {
+            "id": "wal",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Portefeuilles de cryptomonnaies",
+            "note": "Vidés"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "mail",
+            "etape": 1,
+            "texte": "Courriels non sollicités"
+          },
+          {
+            "de": "mail",
+            "vers": "usr",
+            "etape": 2,
+            "texte": "Négociation pendant plusieurs mois"
+          },
+          {
+            "de": "usr",
+            "vers": "att",
+            "etape": 4,
+            "texte": "Clés privées transmises"
+          },
+          {
+            "de": "usr",
+            "vers": "site",
+            "etape": 4,
+            "texte": "Portefeuilles reliés à des sites malveillants"
+          },
+          {
+            "de": "wal",
+            "vers": "att",
+            "etape": 4,
+            "texte": "Fonds transférés, comptes vidés"
+          }
+        ]
+      },
+      "limites": "Le FBI ne donne ni le nombre de victimes, ni les montants volés, ni l'identité des criminels [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Criminels se faisant passer pour des investisseurs européens en capital-risque, non identifiés [1]"
+      ],
+      "cibles": [
+        "Fondateurs de startups technologiques aux États-Unis [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "FBI",
+          "definition": "Federal Bureau of Investigation : police fédérale américaine"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Tech startup founders get FBI warning about emerging crypto theft scam",
+          "site": "The Record",
+          "url": "https://therecord.media/tech-startup-founders-crypto-scam-fbi-warning",
+          "date": "2026-12-01",
+          "image": "https://cms.therecord.media/uploads/handshake_getty_images_9_N_Yi023w_Loc_unsplash_7c515fb9ec.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-12-01-canada-nexcol-permis-exportation",
+      "title": "Canada : le système NEXCOL de permis d'exportation militaire piraté, des outils d'IA soupçonnés",
+      "created": "2026-12-01T08:20:00+00:00",
+      "updated": "2026-12-01T19:10:00+00:00",
+      "version": 3,
+      "resume": "Le système canadien NEXCOL, qui gère les permis d'exportation de biens militaires et stratégiques, a été piraté ; le gouvernement soupçonne des outils d'intelligence artificielle et n'a pas dit si des informations ont été consultées ou volées [1, 3].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1, 2, 3]."
+        },
+        {
+          "etape": "Découverte de l'intrusion",
+          "texte": "Activité non autorisée détectée depuis plusieurs semaines sur les réseaux du gouvernement ; intrusion dans le système de permis d'exportation découverte le 25 novembre [1, 2, 3]."
+        },
+        {
+          "etape": "Mise hors ligne",
+          "texte": "Le ministère des Affaires étrangères met NEXCOL hors ligne [1, 2, 3] ; tous ses services sont rétablis le 28 novembre, après application de protections et tests [3]."
+        },
+        {
+          "etape": "Information des utilisateurs",
+          "texte": "Le 30 novembre, la ministre Anita Anand demande de contacter les utilisateurs concernés pour les informer de l'incident [3]."
+        },
+        {
+          "etape": "Coupures préventives",
+          "texte": "Le gouvernement prévient que des sites et services publics pourraient être coupés temporairement, le temps d'installer des correctifs de sécurité [2, 3]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": ""
+          },
+          {
+            "id": "nex",
+            "type": "application",
+            "zone": "victime",
+            "nom": "Système NEXCOL",
+            "note": "Hors ligne puis rétabli"
+          },
+          {
+            "id": "usr",
+            "type": "utilisateur",
+            "zone": "victime",
+            "nom": "Exportateurs utilisateurs de NEXCOL",
+            "note": "Informés le 30 novembre"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "nex",
+            "etape": 1,
+            "texte": "Accès initial non précisé"
+          },
+          {
+            "de": "nex",
+            "vers": "usr",
+            "etape": 4,
+            "texte": "Utilisateurs concernés à contacter"
+          }
+        ]
+      },
+      "limites": "Les sources ne décrivent ni le vecteur d'accès, ni les éléments justifiant le soupçon d'outils d'IA, ni si des informations ont été consultées ou volées [1, 2, 3].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Non identifiés ; selon la ministre, l'activité non autorisée ayant révélé l'intrusion semble due à des acteurs utilisant des outils d'IA [1]"
+      ],
+      "cibles": [
+        "Affaires mondiales Canada, le ministère des Affaires étrangères, et son système NEXCOL de permis d'exportation [1, 3]",
+        "Exportateurs utilisant NEXCOL, potentiellement concernés, sans nombre précisé [3]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "NEXCOL",
+          "definition": "New Export Controls Online : système canadien en ligne de permis d'exportation"
+        },
+        {
+          "sigle": "IA",
+          "definition": "Intelligence artificielle"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Hackers Breach Canada's Military Export Permit System in Suspected AI-Assisted Attack",
+          "site": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html",
+          "date": "2026-12-01",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiuqNvzyG8EMb9y8dfQ6r3_UZ4Cn4uxU49w2sxcKzTf_WNXFY83OxFd10cvvYbwfENTgADaonT0B1jQlyqBGqXAMqNB4RvPb4DyFOa76OCM1RBdwW8fc6ydL-Jn1nN4WjtmVzC_etlvN4FszJPYXNIE7apZvJ9CsGPAr2dGqTC-oVZp37h2ozVhmzX2Iy8/s1700-nu-rw-lo-l85-e365/canada.jpg"
+        },
+        {
+          "titre": "Canadian Government Detects Suspected AI-Assisted Cyberattack, Warns Some Services May Go Offline",
+          "site": "SecurityWeek",
+          "url": "https://www.securityweek.com/canadian-government-detects-suspected-ai-assisted-cyberattack-warns-some-services-may-go-offline/",
+          "date": "2026-12-01",
+          "image": "https://www.securityweek.com/wp-content/uploads/2024/10/Canada.jpeg"
+        },
+        {
+          "titre": "Canada says AI-driven attack breached its export permit system",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/canada-says-ai-driven-attack-breached-its-export-permit-system/",
+          "date": "2026-12-01",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/12/01/canada.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-11-30-retraites-alabama-portail-coupe",
+      "title": "Retraites de l'Alabama : le portail des affiliés coupé par précaution après une tentative de cyberattaque",
+      "created": "2026-11-30T18:07:15+00:00",
+      "updated": "2026-12-01T19:10:00+00:00",
+      "version": 2,
+      "resume": "Les Retirement Systems of Alabama ont coupé par précaution leur système en ligne après une tentative de cyberattaque [1, 2]. Le régime ne confirme ni accès non autorisé ni compromission de données [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1, 2]."
+        },
+        {
+          "etape": "Tentative d'attaque",
+          "texte": "Tentative de cyberattaque détectée tôt le matin du 30 novembre [1], survenue le week-end selon The Record [2] → système en ligne coupé par précaution [1, 2]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": ""
+          },
+          {
+            "id": "sys",
+            "type": "inconnu",
+            "zone": "victime",
+            "nom": "Systèmes du régime de retraite",
+            "note": "Tentative détectée"
+          },
+          {
+            "id": "web",
+            "type": "application",
+            "zone": "victime",
+            "nom": "Portail des affiliés",
+            "note": "Suspendu"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "sys",
+            "etape": 2,
+            "texte": "Tentative de cyberattaque"
+          },
+          {
+            "de": "sys",
+            "vers": "web",
+            "etape": 2,
+            "texte": "Système en ligne coupé par précaution"
+          }
+        ]
+      },
+      "limites": "Le régime ne confirme ni accès non autorisé ni compromission de données, et ne dit pas si un courriel d'hameçonnage est à l'origine [1]. Les sources divergent sur la date de la tentative [1, 2].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [],
+      "cibles": [
+        "Retirement Systems of Alabama : retraites de l'enseignement public, des agents de l'État, des collectivités locales et des juges [1]"
+      ],
+      "abreviations": [],
+      "sources": [
+        {
+          "titre": "Alabama, le portail des retraites coupé par précaution",
+          "site": "ZATAZ",
+          "url": "https://www.zataz.com/alabama-le-portail-des-retraites-coupe-par-precaution/",
+          "date": "2026-11-30",
+          "image": "https://www.zataz.com/wp-content/uploads/retraite_leak.jpg"
+        },
+        {
+          "titre": "Government systems in Illinois, Alabama taken down after cybersecurity incidents",
+          "site": "The Record",
+          "url": "https://therecord.media/cyberattacks-at-cook-county-circuit-court-alabama-pension-site",
+          "date": "2026-12-01",
+          "image": "https://cms.therecord.media/uploads/Gavel_ad24c2dc81.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
       "id": "2026-12-01-tzrat-android-roumanie-emirats",
       "title": "TZRat : un faux Chrome pour Android espionne des téléphones en Roumanie et aux Émirats arabes unis",
       "created": "2026-12-01T17:30:00+00:00",
@@ -1174,94 +1792,6 @@
           "url": "https://www.securityweek.com/react2keys-campaign-steals-50000-credentials-via-react2shell-exploitation/",
           "date": "2026-12-01",
           "image": "https://www.securityweek.com/wp-content/uploads/2025/12/React.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-12-01-canada-nexcol-permis-exportation",
-      "title": "Canada : le système NEXCOL de permis d'exportation militaire piraté, des outils d'IA soupçonnés",
-      "created": "2026-12-01T08:20:00+00:00",
-      "updated": "2026-12-01T12:20:00+00:00",
-      "version": 2,
-      "resume": "Le système canadien NEXCOL, qui gère les permis d'exportation de biens militaires et stratégiques, a été piraté ; le gouvernement soupçonne l'usage d'outils d'intelligence artificielle et n'a pas dit si des informations ont été consultées ou volées [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Non précisé par les sources [1, 2]."
-        },
-        {
-          "etape": "Découverte de l'intrusion",
-          "texte": "Activité non autorisée détectée depuis plusieurs semaines sur les réseaux du gouvernement ; intrusion dans le système de permis d'exportation découverte le 25 novembre [1, 2]."
-        },
-        {
-          "etape": "Mise hors ligne",
-          "texte": "Le ministère des Affaires étrangères a mis NEXCOL hors ligne, puis l'a rétabli le samedi [1, 2]."
-        },
-        {
-          "etape": "Coupures préventives",
-          "texte": "Le gouvernement prévient que des sites et services publics pourraient être coupés temporairement, par précaution, le temps d'installer des correctifs de sécurité [2]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "nex",
-            "type": "application",
-            "zone": "victime",
-            "nom": "Système NEXCOL",
-            "note": "Mis hors ligne"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "nex",
-            "etape": 1,
-            "texte": "Accès initial non précisé"
-          }
-        ]
-      },
-      "limites": "Les sources ne décrivent ni le vecteur d'accès, ni les éléments justifiant le soupçon d'outils d'IA, ni si des informations ont été consultées ou volées [1, 2].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Non identifiés ; selon la ministre des Affaires étrangères, l'incident semble dû à des acteurs malveillants utilisant des outils dotés d'IA [1]"
-      ],
-      "cibles": [
-        "Affaires mondiales Canada, le ministère des Affaires étrangères, et son système NEXCOL de permis d'exportation [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "NEXCOL",
-          "definition": "New Export Controls Online : système canadien en ligne de permis d'exportation"
-        },
-        {
-          "sigle": "IA",
-          "definition": "Intelligence artificielle"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "Hackers Breach Canada's Military Export Permit System in Suspected AI-Assisted Attack",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html",
-          "date": "2026-12-01",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiuqNvzyG8EMb9y8dfQ6r3_UZ4Cn4uxU49w2sxcKzTf_WNXFY83OxFd10cvvYbwfENTgADaonT0B1jQlyqBGqXAMqNB4RvPb4DyFOa76OCM1RBdwW8fc6ydL-Jn1nN4WjtmVzC_etlvN4FszJPYXNIE7apZvJ9CsGPAr2dGqTC-oVZp37h2ozVhmzX2Iy8/s1700-nu-rw-lo-l85-e365/canada.jpg"
-        },
-        {
-          "titre": "Canadian Government Detects Suspected AI-Assisted Cyberattack, Warns Some Services May Go Offline",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/canadian-government-detects-suspected-ai-assisted-cyberattack-warns-some-services-may-go-offline/",
-          "date": "2026-12-01",
-          "image": "https://www.securityweek.com/wp-content/uploads/2024/10/Canada.jpeg"
         }
       ]
     },
@@ -3251,81 +3781,6 @@
           "url": "https://thehackernews.com/2026/11/greedyrat-botnet-turns-hijacked-android.html",
           "date": "2026-11-30",
           "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhuA97ApO38qgDS4eWumWTXoYFsY00GsioSdgwVmSmO9FIFfkbp1ttRVeUq18cogESoje8nK7WwlsRUS2aSNXxq8joaDOpeFObaN3YlZBm86aafqN5gPrylT_11tx08mjpVSaOLNzfv2qCItsqXQ9Ri_V2S6hFU2jxkvSezS1dLIsjxQUMcHm6fQnUR2_A/s1700-nu-rw-lo-l85-e365/android-botnet.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-11-30-retraites-alabama-portail-coupe",
-      "title": "Retraites de l'Alabama : le portail des affiliés coupé par précaution après une tentative de cyberattaque",
-      "created": "2026-11-30T18:07:15+00:00",
-      "updated": "2026-11-30T18:07:15+00:00",
-      "version": 1,
-      "resume": "Les Retirement Systems of Alabama ont détecté une tentative de cyberattaque le 30 novembre 2026 et suspendu par précaution leur portail des affiliés, sans confirmer d'accès non autorisé ni de compromission de données [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Non précisé par les sources [1]."
-        },
-        {
-          "etape": "Tentative d'attaque",
-          "texte": "Tentative de cyberattaque détectée tôt le matin du 30 novembre → portail Member Online Services suspendu par précaution [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "sys",
-            "type": "inconnu",
-            "zone": "victime",
-            "nom": "Systèmes du régime de retraite",
-            "note": "Tentative détectée"
-          },
-          {
-            "id": "web",
-            "type": "application",
-            "zone": "victime",
-            "nom": "Portail des affiliés",
-            "note": "Suspendu"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "sys",
-            "etape": 2,
-            "texte": "Tentative de cyberattaque"
-          },
-          {
-            "de": "sys",
-            "vers": "web",
-            "etape": 2,
-            "texte": "Portail suspendu par précaution"
-          }
-        ]
-      },
-      "limites": "Le régime ne confirme ni accès non autorisé ni compromission de données personnelles ou financières, et ne précise pas si un courriel d'hameçonnage est à l'origine [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [],
-      "cibles": [
-        "Retirement Systems of Alabama : retraites de l'enseignement public, des agents de l'État, des collectivités locales et des juges [1]"
-      ],
-      "abreviations": [],
-      "sources": [
-        {
-          "titre": "Alabama, le portail des retraites coupé par précaution",
-          "site": "ZATAZ",
-          "url": "https://www.zataz.com/alabama-le-portail-des-retraites-coupe-par-precaution/",
-          "date": "2026-11-30",
-          "image": "https://www.zataz.com/wp-content/uploads/retraite_leak.jpg"
         }
       ]
     },
@@ -57950,387 +58405,6 @@
           "url": "https://www.securityweek.com/meta-says-hackers-took-code-personal-data-of-1500-in-github-breach/",
           "date": "2026-10-13",
           "image": "https://www.securityweek.com/wp-content/uploads/2023/03/Meta-Facebook-e1739539212391.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-13-kimsuky-gitpower-ukraine",
-      "title": "Kimsuky : opération GitPower contre des experts ukrainiens",
-      "created": "2026-10-13T16:09:31+00:00",
-      "updated": "2026-10-13T16:09:31+00:00",
-      "version": 1,
-      "resume": "Le groupe nord-coréen Kimsuky a visé des experts ukrainiens en diplomatie et en sécurité avec de faux contacts et des fichiers piégés (opération GitPower) ; la plupart des attaques observées ont échoué [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Faux chercheur sollicitant un avis sur un rapport → après la réponse de la cible, envoi d'une archive malveillante déguisée en document de recherche [1]."
-        },
-        {
-          "etape": "Exécution",
-          "texte": "Fichiers déguisés en PDF ou en installateurs Zoom → la cible lance le logiciel malveillant [1]."
-        },
-        {
-          "etape": "Collecte et persistance",
-          "texte": "Le logiciel malveillant collecte des informations sur l'ordinateur et maintient l'accès au système [1]."
-        },
-        {
-          "etape": "Vol de données",
-          "texte": "Données volées envoyées à une infrastructure des attaquants ; GitHub, GitLab et Codeberg servent à diffuser les fichiers et à communiquer avec les machines compromises [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant (Kimsuky)",
-            "note": ""
-          },
-          {
-            "id": "usr",
-            "type": "utilisateur",
-            "zone": "victime",
-            "nom": "Expert ukrainien",
-            "note": ""
-          },
-          {
-            "id": "pc",
-            "type": "poste",
-            "zone": "victime",
-            "nom": "Ordinateur de l'expert",
-            "note": "Logiciel malveillant"
-          },
-          {
-            "id": "svc",
-            "type": "cloud",
-            "zone": "internet",
-            "nom": "GitHub, GitLab, Codeberg",
-            "note": ""
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "usr",
-            "etape": 1,
-            "texte": "Courriels de faux contact"
-          },
-          {
-            "de": "usr",
-            "vers": "pc",
-            "etape": 2,
-            "texte": "Fichier piégé lancé"
-          },
-          {
-            "de": "pc",
-            "vers": "svc",
-            "etape": 4,
-            "texte": "Échanges avec les attaquants"
-          }
-        ]
-      },
-      "limites": "",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Kimsuky, groupe nord-coréen actif depuis au moins 2012 [1]"
-      ],
-      "cibles": [
-        "Experts ukrainiens en diplomatie, sécurité et politique internationale [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "PDF",
-          "definition": "Format de document portable"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "North Korean hackers target Ukrainian experts for possible intelligence on Russia's war",
-          "site": "The Record",
-          "url": "https://therecord.media/north-korea-hackers-russia-ukraine",
-          "date": "2026-10-13",
-          "image": "https://cms.therecord.media/uploads/NK_military_8b739bf964.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-13-bo-team-skynet-saint-petersbourg",
-      "title": "BO Team revendique des attaques contre le fournisseur d'accès russe SkyNet",
-      "created": "2026-10-13T14:30:00+00:00",
-      "updated": "2026-10-13T14:30:00+00:00",
-      "version": 1,
-      "resume": "Le groupe pro-ukrainien BO Team revendique des attaques contre SkyNet, fournisseur d'accès de Saint-Pétersbourg, dont un déni de service distribué qui perturbe son réseau depuis le 6 octobre [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Non précisé par les sources [1]."
-        },
-        {
-          "etape": "Saturation du réseau",
-          "texte": "Déni de service distribué depuis le 6 octobre → ralentissements, forte latence, jeux en ligne, appels vocaux et visioconférences perturbés [1]."
-        },
-        {
-          "etape": "Accès revendiqué",
-          "texte": "Le groupe affirme avoir désactivé plus de 15 000 équipements réseau et montre des captures d'écran de systèmes internes, sans confirmation de SkyNet [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant (BO Team)",
-            "note": ""
-          },
-          {
-            "id": "net",
-            "type": "serveur",
-            "zone": "victime",
-            "nom": "Réseau de SkyNet",
-            "note": "Équipements réseau"
-          },
-          {
-            "id": "cli",
-            "type": "utilisateur",
-            "zone": "victime",
-            "nom": "Clients de SkyNet",
-            "note": "Services dégradés"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "net",
-            "etape": 2,
-            "texte": "Déni de service distribué depuis le 6 octobre"
-          },
-          {
-            "de": "att",
-            "vers": "net",
-            "etape": 3,
-            "texte": "Accès et désactivation revendiqués"
-          },
-          {
-            "de": "net",
-            "vers": "cli",
-            "etape": 2,
-            "texte": "Latence et coupures de services"
-          }
-        ]
-      },
-      "limites": "SkyNet n'a pas confirmé l'accès aux systèmes internes ni la désactivation d'équipements revendiquée ; le vecteur d'accès n'est pas précisé [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "BO Team, aussi appelé Black Owl, groupe pro-ukrainien [1]"
-      ],
-      "cibles": [
-        "SkyNet, fournisseur d'accès de Saint-Pétersbourg ; autres fournisseurs revendiqués : Vega-Internet, Kraft-S, SimStar, Orion Telecom [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "BO",
-          "definition": "Black Owl : nom du groupe pro-ukrainien BO Team"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "Russian internet provider SkyNet reports outages after cyberattack claimed by Ukrainian hackers",
-          "site": "The Record",
-          "url": "https://therecord.media/russian-internet-provider-skynet-reports-outages-ddos",
-          "date": "2026-10-13",
-          "image": "https://cms.therecord.media/uploads/St_Petersburg_Russia_64699d0dbe.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-12-ahold-delhaize-systemes-hors-ligne",
-      "title": "Ahold Delhaize met des systèmes hors ligne après une cyberattaque",
-      "created": "2026-10-12T14:30:00+00:00",
-      "updated": "2026-10-13T12:30:00+00:00",
-      "version": 3,
-      "resume": "Le groupe de distribution alimentaire Ahold Delhaize a mis des systèmes hors ligne après un incident de cybersécurité. Des services de plusieurs enseignes aux Pays-Bas, en Belgique et aux États-Unis sont perturbés [1, 2, 3].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Non précisé par les sources [1]."
-        },
-        {
-          "etape": "Mise hors ligne",
-          "texte": "Systèmes mis hors ligne pour évaluer et limiter le problème → sites, applications et services clients indisponibles pour Albert Heijn, Etos, Gall & Gall et Delhaize [1, 2, 3]."
-        },
-        {
-          "etape": "Perturbation des magasins",
-          "texte": "Incident aux États-Unis → employés de Stop & Shop sans accès à leurs horaires et fiches de paie, note interne de Food Lion évoquant une panne informatique [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "res",
-            "type": "inconnu",
-            "zone": "victime",
-            "nom": "Réseau Ahold Delhaize",
-            "note": "Systèmes touchés non précisés"
-          },
-          {
-            "id": "app",
-            "type": "application",
-            "zone": "victime",
-            "nom": "Sites, applications, services clients",
-            "note": "Hors ligne"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "res",
-            "etape": 1,
-            "texte": "Accès non précisé par les sources"
-          },
-          {
-            "de": "res",
-            "vers": "app",
-            "etape": 2,
-            "texte": "Systèmes mis hors ligne, services indisponibles"
-          }
-        ]
-      },
-      "limites": "Les sources ne précisent ni le vecteur d'accès, ni l'acteur, ni un éventuel chiffrement ou vol de données [1, 2, 3]. Le lien avec l'attaque des réfrigérateurs est incertain [2].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Non identifié [1]"
-      ],
-      "cibles": [
-        "Ahold Delhaize, distribution alimentaire, plus de 9 400 magasins en Europe, aux États-Unis et en Indonésie [1]"
-      ],
-      "abreviations": [],
-      "sources": [
-        {
-          "titre": "Retail giant Ahold Delhaize takes systems offline after cyberattack",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/retail-giant-ahold-delhaize-takes-systems-offline-after-cyberattack/",
-          "date": "2026-10-12",
-          "image": "https://www.bleepstatic.com/content/hl-images/2026/10/12/Ahold_Delhaize.jpg"
-        },
-        {
-          "titre": "Cyberattack Prompts Ahold Delhaize to Disconnect Systems",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/cyberattack-prompts-ahold-delhaize-to-disconnect-systems/",
-          "date": "2026-10-13",
-          "image": "https://www.securityweek.com/wp-content/uploads/2024/11/Ahold-Delhaize-cyberattack.jpeg"
-        },
-        {
-          "titre": "Cyber incident hits grocery stores in US, Netherlands and Belgium",
-          "site": "The Record",
-          "url": "https://therecord.media/cyberattack-groceru-ahold-delhaize",
-          "date": "2026-10-13",
-          "image": "https://cms.therecord.media/uploads/Stop_and_shop_b4e4f10897.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-13-xworm-surveillance-plugins",
-      "title": "XWorm : le logiciel espion passe à 46 modules de surveillance",
-      "created": "2026-10-13T12:30:00+00:00",
-      "updated": "2026-10-13T12:30:00+00:00",
-      "version": 1,
-      "resume": "Le cheval de Troie XWorm compte désormais 46 modules, dont des fonctions de localisation, d'écoute audio et de détournement de session de navigateur. Netskope a observé plus de 1 200 incidents dans 100 organisations [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Non précisé par les sources [1]."
-        },
-        {
-          "etape": "Prise de contrôle",
-          "texte": "Commandes de l'opérateur envoyées par le canal chiffré de XWorm → exécution sur la machine de la victime [1]."
-        },
-        {
-          "etape": "Surveillance",
-          "texte": "Modules Maps et Microphone → position de la victime et audio en direct, sans élévation de privilèges ni avertissement [1]."
-        },
-        {
-          "etape": "Détournement de session",
-          "texte": "Module HBrowser → vue en temps réel du navigateur et accès aux onglets authentifiés sans toucher aux identifiants, authentification multifacteur contournée [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Opérateur XWorm",
-            "note": ""
-          },
-          {
-            "id": "pc",
-            "type": "postes",
-            "zone": "victime",
-            "nom": "Systèmes Windows infectés",
-            "note": "Surveillance"
-          },
-          {
-            "id": "nav",
-            "type": "application",
-            "zone": "victime",
-            "nom": "Sessions de navigateur authentifiées",
-            "note": ""
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "pc",
-            "etape": 2,
-            "texte": "Commandes envoyées par canal chiffré"
-          },
-          {
-            "de": "att",
-            "vers": "pc",
-            "etape": 3,
-            "texte": "Position et audio en direct récupérés"
-          },
-          {
-            "de": "pc",
-            "vers": "nav",
-            "etape": 4,
-            "texte": "Onglets authentifiés pilotés en temps réel"
-          }
-        ]
-      },
-      "limites": "Les sources ne précisent ni le vecteur d'accès initial, ni l'acteur, ni les secteurs touchés [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Non identifié [1]"
-      ],
-      "cibles": [
-        "100 organisations, systèmes Windows, secteurs non précisés [1]"
-      ],
-      "abreviations": [],
-      "sources": [
-        {
-          "titre": "XWorm RAT Evolves Into Surveillance Platform",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/xworm-rat-evolves-into-surveillance-platform/",
-          "date": "2026-10-13",
-          "image": "https://www.securityweek.com/wp-content/uploads/2023/01/Cybersecurity_News-SecurityWeek.jpg"
         }
       ]
     }

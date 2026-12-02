@@ -5,9 +5,9 @@
       "id": "2026-12-01-cyberstrikeai-linux-fournisseur-acces",
       "title": "CyberStrikeAI : intrusion assistée par IA sur les serveurs Linux d'un fournisseur d'accès à Internet",
       "created": "2026-12-02T00:07:14+00:00",
-      "updated": "2026-12-02T00:07:14+00:00",
-      "version": 1,
-      "resume": "Microsoft décrit l'intrusion des serveurs Linux d'un fournisseur d'accès à Internet, liée à une instance de CyberStrikeAI contrôlée par un acteur malveillant non nommé, avec consultation des fiches d'abonnés en quelques minutes [1].",
+      "updated": "2026-12-02T07:30:00+00:00",
+      "version": 2,
+      "resume": "Microsoft décrit l'intrusion des serveurs Linux d'un fournisseur d'accès à Internet non identifié, menée avec la plateforme d'IA CyberStrikeAI, avec consultation des fiches d'abonnés en quelques minutes [1, 2].",
       "chaine": [
         {
           "etape": "Accès initial",
@@ -23,11 +23,11 @@
         },
         {
           "etape": "Déplacement dans le réseau",
-          "texte": "En 13 minutes, dépôt de shells PHP sur trois serveurs pairs [1]."
+          "texte": "Recherche d'un gestionnaire de téléversement → shells PHP déposés sur trois serveurs pairs en 13 minutes [1, 2]."
         },
         {
           "etape": "Relais interne",
-          "texte": "Échec des connexions sortantes directes → un serveur pair configuré comme relais interne [1]."
+          "texte": "Échec des connexions sortantes directes → relais interne mis en place en quelques minutes [1, 2]."
         }
       ],
       "parcours": {
@@ -97,7 +97,8 @@
         "T1090.001 : Internal Proxy, relais interne pour faire transiter les communications [1]."
       ],
       "acteurs": [
-        "Acteur non identifié contrôlant une instance de CyberStrikeAI, plateforme d'IA conçue pour des tests d'intrusion autorisés [1]"
+        "Acteur non identifié contrôlant une instance de CyberStrikeAI, plateforme d'IA conçue pour des tests d'intrusion autorisés [1]",
+        "Au cours du dernier mois, l'acteur a remplacé sa console par une version modifiée d'ARTEX renommée « Hounded » [2]"
       ],
       "cibles": [
         "Fournisseur d'accès à Internet [1]",
@@ -111,6 +112,10 @@
         {
           "sigle": "PHP",
           "definition": "Langage de programmation courant pour les sites et applications web"
+        },
+        {
+          "sigle": "ARTEX",
+          "definition": "Outil d'intrusion open source fondé sur l'IA, signalé par des gouvernements"
         }
       ],
       "sources": [
@@ -120,6 +125,322 @@
           "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
           "date": "2026-12-01",
           "image": "https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/03/MS_Actional-Insights_Adversarial-AI.png"
+        },
+        {
+          "titre": "Microsoft Details AI-Assisted ISP Attack That Compromised Three Peer Servers in 13 Minutes",
+          "site": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html",
+          "date": "2026-12-02",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhhMTC6GoMGs9f2H8jgdBIP_vj6GiPGhlzg5xVRasYDoxiVXEAooE3BR7IxndN50ZH4G6dZ-o1_ihKBJPNcGSgLikD4NdqFRMTLF4zLXfAR3FSs9rbSIYaobeGv9TEmjy-dGKll2D8OueZoGcaEcWpm4ZZnCeOeZSFjBkUR1SlLr2TgCVeaFpDoMSuOD60D/s1700-nu-rw-lo-l85-e365/ms-ai.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-12-02-afrique-du-sud-fraude-allocations-api",
+      "title": "Afrique du Sud : des fraudeurs exploitent les faiblesses d'une API pour détourner des allocations sociales",
+      "created": "2026-12-02T07:30:00+00:00",
+      "updated": "2026-12-02T07:30:00+00:00",
+      "version": 1,
+      "resume": "Des fraudeurs ont revendiqué près de la moitié des comptes de jeunes adultes d'un programme de sécurité sociale en Afrique du Sud [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Exploitation d'un processus de demande non sécurisé et de faiblesses d'une API → comptes de jeunes adultes revendiqués [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Fraudeurs",
+            "note": ""
+          },
+          {
+            "id": "app",
+            "type": "application",
+            "zone": "victime",
+            "nom": "Processus de demande",
+            "note": "API peu sécurisée"
+          },
+          {
+            "id": "cpt",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Comptes de jeunes adultes",
+            "note": "Près de la moitié"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "app",
+            "etape": 1,
+            "texte": "Exploitation du processus de demande"
+          },
+          {
+            "de": "app",
+            "vers": "cpt",
+            "etape": 1,
+            "texte": "Comptes revendiqués"
+          }
+        ]
+      },
+      "limites": "L'article complet n'a pas pu être lu : ni l'organisme, ni la faille précise de l'API, ni le préjudice ne sont précisés par le résumé [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Fraudeurs non identifiés [1]"
+      ],
+      "cibles": [
+        "Programme de sécurité sociale sud-africain destiné aux jeunes adultes [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "API",
+          "definition": "Interface de programmation permettant à des logiciels de dialoguer"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "API Security Weaknesses Trigger Massive Welfare Fraud in South Africa",
+          "site": "Dark Reading",
+          "url": "https://www.darkreading.com/cyberattacks-data-breaches/api-security-weaknesses-massive-welfare-fraud-south-africa",
+          "date": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-12-01-microsoft-store-faux-authentificateurs",
+      "title": "Microsoft Store : de faux authentificateurs et un outil d'images par intelligence artificielle cachaient des portes dérobées",
+      "created": "2026-12-01T21:15:00+00:00",
+      "updated": "2026-12-01T21:15:00+00:00",
+      "version": 1,
+      "resume": "Quatre fausses applications (trois authentificateurs à double facteur, un agrandisseur d'images par intelligence artificielle), disponibles sur le Microsoft Store entre septembre et novembre, cachaient des portes dérobées ; elles ont cumulé des centaines de téléchargements avant leur retrait [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Publicités malveillantes et résultats de recherche empoisonnés sur « authenticator » → liens vers les fausses applications du Microsoft Store [1]."
+        },
+        {
+          "etape": "Exécution",
+          "texte": "Seconde vague : capacité runFullTrust → code malveillant exécuté en arrière-plan hors du bac à sable Windows AppContainer, l'application fonctionnant normalement [1]."
+        },
+        {
+          "etape": "Commande et contrôle",
+          "texte": "Prise d'empreinte de la machine et utilisation de Telegram pour trouver les serveurs de commande et contrôle [1]."
+        },
+        {
+          "etape": "Neutralisation des défenses",
+          "texte": "Aucune action supplémentaire si un antivirus tiers est détecté ; sous Microsoft Defender, droits administrateur demandés puis tentative d'exclure le disque C: des analyses [1]."
+        },
+        {
+          "etape": "Charges supplémentaires",
+          "texte": "Script PowerShell → charges supplémentaires récupérées depuis GitHub ou des serveurs de l'attaquant [1]."
+        },
+        {
+          "etape": "Persistance",
+          "texte": "Tâches planifiées et entrées de registre → portes dérobées relancées à chaque session, déguisées en Boost Note ou GitHub Desktop [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": "Non nommé"
+          },
+          {
+            "id": "rech",
+            "type": "application",
+            "zone": "internet",
+            "nom": "Résultats de recherche piégés",
+            "note": "Publicités malveillantes"
+          },
+          {
+            "id": "store",
+            "type": "application",
+            "zone": "internet",
+            "nom": "Microsoft Store",
+            "note": "Quatre fausses applications"
+          },
+          {
+            "id": "pc",
+            "type": "poste",
+            "zone": "victime",
+            "nom": "Machine de l'utilisateur",
+            "note": "Portes dérobées persistantes"
+          },
+          {
+            "id": "tg",
+            "type": "application",
+            "zone": "internet",
+            "nom": "Telegram",
+            "note": "Découverte des serveurs"
+          },
+          {
+            "id": "c2",
+            "type": "serveur",
+            "zone": "internet",
+            "nom": "GitHub ou serveurs attaquant",
+            "note": "Charges supplémentaires"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "rech",
+            "etape": 1,
+            "texte": "Publicités et résultats de recherche empoisonnés"
+          },
+          {
+            "de": "rech",
+            "vers": "store",
+            "etape": 1,
+            "texte": "Liens vers les fausses applications"
+          },
+          {
+            "de": "store",
+            "vers": "pc",
+            "etape": 2,
+            "texte": "Installation, code exécuté hors du bac à sable"
+          },
+          {
+            "de": "pc",
+            "vers": "tg",
+            "etape": 3,
+            "texte": "Recherche des serveurs de commande"
+          },
+          {
+            "de": "c2",
+            "vers": "pc",
+            "etape": 5,
+            "texte": "Charges récupérées par script PowerShell"
+          }
+        ]
+      },
+      "limites": "La source ne nomme pas l'acteur et dit seulement ce que les portes dérobées pouvaient faire (exécuter commandes et fichiers), pas ce qu'elles ont fait chez les victimes [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Acteur non nommé par la source ; applications découvertes par Unit 42 de Palo Alto Networks [1]"
+      ],
+      "cibles": [
+        "Utilisateurs de Windows cherchant un « authenticator », et ceux ayant installé l'une des quatre applications [1]"
+      ],
+      "abreviations": [],
+      "sources": [
+        {
+          "titre": "Fake 2FA and AI apps on Microsoft Store hide backdoors",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/fake-2fa-and-ai-apps-on-microsoft-store-hide-backdoors/",
+          "date": "2026-12-01",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/12/01/windows.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-11-27-dwp-royaume-uni-services-hors-ligne",
+      "title": "Royaume-Uni : cyberattaque contre le ministère du Travail et des Pensions, menée avec des outils d'intelligence artificielle selon le Premier ministre",
+      "created": "2026-11-27T11:07:00+00:00",
+      "updated": "2026-12-01T20:07:11+00:00",
+      "version": 4,
+      "resume": "Le ministère britannique du Travail et des Pensions (DWP) a coupé des services en ligne après une cyberattaque délibérée [1, 2] ; le Premier ministre affirme qu'elle a été menée à l'aide d'outils d'intelligence artificielle [3, 4]. Aucune preuve de vol de données personnelles à ce stade [2, 3, 4].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Tentative d'accès non autorisé aux systèmes du ministère, détectée le 26 novembre ; vecteur et auteur inconnus [2, 4]."
+        },
+        {
+          "etape": "Outils d'intelligence artificielle",
+          "texte": "Selon le Premier ministre, la rapidité et la nature de l'activité observée indiquent une attaque menée à l'aide d'outils d'intelligence artificielle [3]."
+        },
+        {
+          "etape": "Réponse de la victime",
+          "texte": "Mise hors ligne par précaution des services publics ; enquête avec le NCSC et le Government Cyber Coordination Centre ; accès du personnel rétabli le week-end suivant [1, 2, 4]."
+        },
+        {
+          "etape": "Suites",
+          "texte": "Services en ligne toujours indisponibles, versements de prestations et pensions maintenus ; Downing Street commande une revue rapide des défenses de tous les ministères [3, 4]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": "Non identifié"
+          },
+          {
+            "id": "dwp",
+            "type": "inconnu",
+            "zone": "victime",
+            "nom": "Systèmes du DWP",
+            "note": "Services coupés"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "dwp",
+            "etape": 1,
+            "texte": "Tentative d'accès non autorisé, vecteur non précisé"
+          }
+        ]
+      },
+      "limites": "Les sources ne précisent ni le vecteur, ni l'auteur, ni le rôle exact des outils d'intelligence artificielle dans l'attaque [1, 2, 3, 4].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [],
+      "cibles": [
+        "Department for Work and Pensions, premier ministère britannique par les dépenses, chargé des retraites d'État et de plusieurs prestations [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "DWP",
+          "definition": "Department for Work and Pensions : ministère britannique du Travail et des Pensions"
+        },
+        {
+          "sigle": "NCSC",
+          "definition": "National Cyber Security Centre : agence britannique de cybersécurité"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "British government takes services offline following ‘cyber incident’",
+          "site": "The Record",
+          "url": "https://therecord.media/uk-department-work-pensions-cyber-incident",
+          "date": "2026-11-27",
+          "image": "https://cms.therecord.media/uploads/Screenshot_2026_11_27_at_10_31_16_df724c9ca7.png"
+        },
+        {
+          "titre": "UK’s Biggest-Spending Government Department Confirms It Was Hit by a Cyberattack",
+          "site": "SecurityWeek",
+          "url": "https://www.securityweek.com/uks-biggest-spending-government-department-confirms-it-was-hit-by-a-cyberattack/",
+          "date": "2026-11-30",
+          "image": "https://www.securityweek.com/wp-content/uploads/2025/06/UK_Cyberwarfare.jpg"
+        },
+        {
+          "titre": "Cyberattack on British government was AI-enabled, Prime Minister says",
+          "site": "The Record",
+          "url": "https://therecord.media/cyberattack-on-dwp-was-AI-enabled-says-PM",
+          "date": "2026-12-01",
+          "image": "https://cms.therecord.media/uploads/Screenshot_2026_12_01_at_08_31_53_6d2028242a.png"
+        },
+        {
+          "titre": "UK probes suspected AI-powered cyberattack on pensions department",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/uk-probes-suspected-ai-powered-cyberattack-on-pensions-department/",
+          "date": "2026-12-01",
+          "image": "https://www.bleepstatic.com/content/hl-images/2025/03/20/UK.jpg"
         }
       ]
     },
@@ -2025,106 +2346,6 @@
           "url": "https://www.securityweek.com/critical-wordpress-wp-rocket-vulnerability-exploited-days-after-patching/",
           "date": "2026-12-01",
           "image": "https://www.securityweek.com/wp-content/uploads/2024/08/WordPress.jpeg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-11-27-dwp-royaume-uni-services-hors-ligne",
-      "title": "Royaume-Uni : cyberattaque contre le ministère du Travail et des Pensions, menée avec des outils d'intelligence artificielle selon le Premier ministre",
-      "created": "2026-11-27T11:07:00+00:00",
-      "updated": "2026-12-01T20:07:11+00:00",
-      "version": 4,
-      "resume": "Le ministère britannique du Travail et des Pensions (DWP) a coupé des services en ligne après une cyberattaque délibérée [1, 2] ; le Premier ministre affirme qu'elle a été menée à l'aide d'outils d'intelligence artificielle [3, 4]. Aucune preuve de vol de données personnelles à ce stade [2, 3, 4].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Tentative d'accès non autorisé aux systèmes du ministère, détectée le 26 novembre ; vecteur et auteur inconnus [2, 4]."
-        },
-        {
-          "etape": "Outils d'intelligence artificielle",
-          "texte": "Selon le Premier ministre, la rapidité et la nature de l'activité observée indiquent une attaque menée à l'aide d'outils d'intelligence artificielle [3]."
-        },
-        {
-          "etape": "Réponse de la victime",
-          "texte": "Mise hors ligne par précaution des services publics ; enquête avec le NCSC et le Government Cyber Coordination Centre ; accès du personnel rétabli le week-end suivant [1, 2, 4]."
-        },
-        {
-          "etape": "Suites",
-          "texte": "Services en ligne toujours indisponibles, versements de prestations et pensions maintenus ; Downing Street commande une revue rapide des défenses de tous les ministères [3, 4]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": "Non identifié"
-          },
-          {
-            "id": "dwp",
-            "type": "inconnu",
-            "zone": "victime",
-            "nom": "Systèmes du DWP",
-            "note": "Services coupés"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "dwp",
-            "etape": 1,
-            "texte": "Tentative d'accès non autorisé, vecteur non précisé"
-          }
-        ]
-      },
-      "limites": "Les sources ne précisent ni le vecteur, ni l'auteur, ni le rôle exact des outils d'intelligence artificielle dans l'attaque [1, 2, 3, 4].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [],
-      "cibles": [
-        "Department for Work and Pensions, premier ministère britannique par les dépenses, chargé des retraites d'État et de plusieurs prestations [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "DWP",
-          "definition": "Department for Work and Pensions : ministère britannique du Travail et des Pensions"
-        },
-        {
-          "sigle": "NCSC",
-          "definition": "National Cyber Security Centre : agence britannique de cybersécurité"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "British government takes services offline following ‘cyber incident’",
-          "site": "The Record",
-          "url": "https://therecord.media/uk-department-work-pensions-cyber-incident",
-          "date": "2026-11-27",
-          "image": "https://cms.therecord.media/uploads/Screenshot_2026_11_27_at_10_31_16_df724c9ca7.png"
-        },
-        {
-          "titre": "UK’s Biggest-Spending Government Department Confirms It Was Hit by a Cyberattack",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/uks-biggest-spending-government-department-confirms-it-was-hit-by-a-cyberattack/",
-          "date": "2026-11-30",
-          "image": "https://www.securityweek.com/wp-content/uploads/2025/06/UK_Cyberwarfare.jpg"
-        },
-        {
-          "titre": "Cyberattack on British government was AI-enabled, Prime Minister says",
-          "site": "The Record",
-          "url": "https://therecord.media/cyberattack-on-dwp-was-AI-enabled-says-PM",
-          "date": "2026-12-01",
-          "image": "https://cms.therecord.media/uploads/Screenshot_2026_12_01_at_08_31_53_6d2028242a.png"
-        },
-        {
-          "titre": "UK probes suspected AI-powered cyberattack on pensions department",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/uk-probes-suspected-ai-powered-cyberattack-on-pensions-department/",
-          "date": "2026-12-01",
-          "image": "https://www.bleepstatic.com/content/hl-images/2025/03/20/UK.jpg"
         }
       ]
     },
@@ -58313,286 +58534,6 @@
           "url": "https://unit42.paloaltonetworks.com/noise-inside-network-third-party-risk/",
           "date": "2026-10-13",
           "image": "https://unit42.paloaltonetworks.com/wp-content/uploads/2025/11/07_Listicle_Category_1505x922.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-13-coree-nord-hameconnage-ukrainiens",
-      "title": "Corée du Nord : hameçonnage de Ukrainiens pour obtenir du renseignement de guerre",
-      "created": "2026-10-13T22:20:00+00:00",
-      "updated": "2026-10-13T22:20:00+00:00",
-      "version": 1,
-      "resume": "La Corée du Nord mène des attaques d'hameçonnage simples, fondées sur l'amorce de réponse, contre des Ukrainiens pour obtenir des informations sur son propre effort de guerre en Ukraine [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Hameçonnage par amorce de réponse visant des Ukrainiens → informations recherchées sur l'effort de guerre nord-coréen en Ukraine [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant (Corée du Nord)",
-            "note": ""
-          },
-          {
-            "id": "usr",
-            "type": "utilisateur",
-            "zone": "victime",
-            "nom": "Ukrainiens ciblés",
-            "note": ""
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "usr",
-            "etape": 1,
-            "texte": "Hameçonnage par amorce de réponse"
-          }
-        ]
-      },
-      "limites": "Seul le résumé du flux est disponible, la page de l'article n'a pas pu être lue [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Corée du Nord (République populaire démocratique de Corée) [1]"
-      ],
-      "cibles": [
-        "Ukrainiens [1]"
-      ],
-      "abreviations": [],
-      "sources": [
-        {
-          "titre": "North Korea Phishes Ukrainians for War Intel",
-          "site": "Dark Reading",
-          "url": "https://www.darkreading.com/cyberattacks-data-breaches/north-korea-phishes-ukrainians-war-intel",
-          "date": "2026-10-13"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-13-tfg-london-cyberattaque",
-      "title": "Foschini Group : cyberattaque sur trois marques de mode britanniques",
-      "created": "2026-10-13T13:30:00+00:00",
-      "updated": "2026-10-13T17:20:00+00:00",
-      "version": 2,
-      "resume": "TFG London, filiale britannique du groupe sud-africain TFG, a détecté le 11 octobre une cyberattaque qui a perturbé les systèmes de Phase Eight, Hobbs et Whistles [1, 2].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Non précisé par les sources [1]."
-        },
-        {
-          "etape": "Perturbation des systèmes",
-          "texte": "Attaque détectée → plans de réponse activés avec des experts externes, plusieurs systèmes toujours indisponibles, magasins restés ouverts [1, 2]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "inc",
-            "type": "inconnu",
-            "zone": "victime",
-            "nom": "Point d'entrée inconnu",
-            "note": ""
-          },
-          {
-            "id": "sys",
-            "type": "postes",
-            "zone": "victime",
-            "nom": "Systèmes de TFG London",
-            "note": "Hors ligne"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "inc",
-            "etape": 1,
-            "texte": "Accès initial non précisé"
-          },
-          {
-            "de": "inc",
-            "vers": "sys",
-            "etape": 2,
-            "texte": "Systèmes perturbés, services indisponibles"
-          }
-        ]
-      },
-      "limites": "Les sources ne donnent ni le vecteur d'accès, ni l'auteur, ni la nature des données touchées, l'enquête étant en cours. Aucune revendication trouvée [1, 2].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Non identifié, aucune revendication publique trouvée [1, 2]"
-      ],
-      "cibles": [
-        "Phase Eight, Hobbs et Whistles (TFG London) ; Inside Story, White Stuff, Australie et Afrique non touchées [1, 2]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "TFG",
-          "definition": "The Foschini Group : groupe de distribution sud-africain"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "South African clothing retailer Foschini Group investigating cyberattack on British fashion brands",
-          "site": "The Record",
-          "url": "https://therecord.media/foschini-group-south-africa-cyber",
-          "date": "2026-10-13",
-          "image": "https://cms.therecord.media/uploads/Phase_eight_PP_d7bbff9d3f.jpg"
-        },
-        {
-          "titre": "TFG London cyberattack disrupts systems at Hobbs and Whistles retailers",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/tfg-london-cyberattack-disrupts-systems-at-hobbs-and-whistles-retailers/",
-          "date": "2026-10-13",
-          "image": "https://www.bleepstatic.com/content/hl-images/2026/10/13/HOBBS.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-12-01-microsoft-store-faux-authentificateurs",
-      "title": "Microsoft Store : de faux authentificateurs et un outil d'images par intelligence artificielle cachaient des portes dérobées",
-      "created": "2026-12-01T21:15:00+00:00",
-      "updated": "2026-12-01T21:15:00+00:00",
-      "version": 1,
-      "resume": "Quatre fausses applications (trois authentificateurs à double facteur, un agrandisseur d'images par intelligence artificielle), disponibles sur le Microsoft Store entre septembre et novembre, cachaient des portes dérobées ; elles ont cumulé des centaines de téléchargements avant leur retrait [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Publicités malveillantes et résultats de recherche empoisonnés sur « authenticator » → liens vers les fausses applications du Microsoft Store [1]."
-        },
-        {
-          "etape": "Exécution",
-          "texte": "Seconde vague : capacité runFullTrust → code malveillant exécuté en arrière-plan hors du bac à sable Windows AppContainer, l'application fonctionnant normalement [1]."
-        },
-        {
-          "etape": "Commande et contrôle",
-          "texte": "Prise d'empreinte de la machine et utilisation de Telegram pour trouver les serveurs de commande et contrôle [1]."
-        },
-        {
-          "etape": "Neutralisation des défenses",
-          "texte": "Aucune action supplémentaire si un antivirus tiers est détecté ; sous Microsoft Defender, droits administrateur demandés puis tentative d'exclure le disque C: des analyses [1]."
-        },
-        {
-          "etape": "Charges supplémentaires",
-          "texte": "Script PowerShell → charges supplémentaires récupérées depuis GitHub ou des serveurs de l'attaquant [1]."
-        },
-        {
-          "etape": "Persistance",
-          "texte": "Tâches planifiées et entrées de registre → portes dérobées relancées à chaque session, déguisées en Boost Note ou GitHub Desktop [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": "Non nommé"
-          },
-          {
-            "id": "rech",
-            "type": "application",
-            "zone": "internet",
-            "nom": "Résultats de recherche piégés",
-            "note": "Publicités malveillantes"
-          },
-          {
-            "id": "store",
-            "type": "application",
-            "zone": "internet",
-            "nom": "Microsoft Store",
-            "note": "Quatre fausses applications"
-          },
-          {
-            "id": "pc",
-            "type": "poste",
-            "zone": "victime",
-            "nom": "Machine de l'utilisateur",
-            "note": "Portes dérobées persistantes"
-          },
-          {
-            "id": "tg",
-            "type": "application",
-            "zone": "internet",
-            "nom": "Telegram",
-            "note": "Découverte des serveurs"
-          },
-          {
-            "id": "c2",
-            "type": "serveur",
-            "zone": "internet",
-            "nom": "GitHub ou serveurs attaquant",
-            "note": "Charges supplémentaires"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "rech",
-            "etape": 1,
-            "texte": "Publicités et résultats de recherche empoisonnés"
-          },
-          {
-            "de": "rech",
-            "vers": "store",
-            "etape": 1,
-            "texte": "Liens vers les fausses applications"
-          },
-          {
-            "de": "store",
-            "vers": "pc",
-            "etape": 2,
-            "texte": "Installation, code exécuté hors du bac à sable"
-          },
-          {
-            "de": "pc",
-            "vers": "tg",
-            "etape": 3,
-            "texte": "Recherche des serveurs de commande"
-          },
-          {
-            "de": "c2",
-            "vers": "pc",
-            "etape": 5,
-            "texte": "Charges récupérées par script PowerShell"
-          }
-        ]
-      },
-      "limites": "La source ne nomme pas l'acteur et dit seulement ce que les portes dérobées pouvaient faire (exécuter commandes et fichiers), pas ce qu'elles ont fait chez les victimes [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Acteur non nommé par la source ; applications découvertes par Unit 42 de Palo Alto Networks [1]"
-      ],
-      "cibles": [
-        "Utilisateurs de Windows cherchant un « authenticator », et ceux ayant installé l'une des quatre applications [1]"
-      ],
-      "abreviations": [],
-      "sources": [
-        {
-          "titre": "Fake 2FA and AI apps on Microsoft Store hide backdoors",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/fake-2fa-and-ai-apps-on-microsoft-store-hide-backdoors/",
-          "date": "2026-12-01",
-          "image": "https://www.bleepstatic.com/content/hl-images/2026/12/01/windows.jpg"
         }
       ]
     }

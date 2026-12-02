@@ -1145,29 +1145,33 @@
       "id": "2026-12-01-tzrat-android-roumanie-emirats",
       "title": "TZRat : un faux Chrome pour Android espionne des téléphones en Roumanie et aux Émirats arabes unis",
       "created": "2026-12-01T17:30:00+00:00",
-      "updated": "2026-12-01T17:30:00+00:00",
-      "version": 1,
-      "resume": "ESET a découvert fin septembre TZRat, un logiciel espion Android déguisé en application Chrome, sur des appareils en Roumanie et aux Émirats arabes unis ; ses auteurs présumés parlent chinois et cherchent le gain financier [1].",
+      "updated": "2026-12-02T10:30:00+00:00",
+      "version": 2,
+      "resume": "ESET a révélé TZRat, un logiciel malveillant Android qui prend le contrôle des téléphones et diffuse leur écran, utilisé fin septembre et début octobre 2026 en Roumanie et aux Émirats arabes unis dans un but financier [1, 2].",
       "chaine": [
         {
           "etape": "Accès initial",
-          "texte": "Application se faisant passer pour Chrome, jamais proposée sur Google Play ; son mode de diffusion n'est pas précisé [1]."
+          "texte": "Fausse application Chrome affichant un faux écran de chargement de Chrome [1, 2], jamais proposée sur Google Play ; mode de diffusion inconnu [1, 2]."
         },
         {
           "etape": "Obtention de droits",
-          "texte": "Demande d'accès aux fonctions d'accessibilité, puis faux écran de chargement pendant la modification des réglages → droits supplémentaires accordés en silence [1]."
+          "texte": "Accessibilité accordée par la victime → capture d'identifiants, manipulation de l'écran, activation du mode développeur et du débogage USB [2]."
         },
         {
-          "etape": "Contrôle à distance",
-          "texte": "Outils de débogage légitimes d'Android et outils open source de partage d'écran → contrôle étendu, dont l'écran suivi en temps réel à l'insu de la victime [1]."
+          "etape": "Prise de contrôle",
+          "texte": "Débogage sans fil ADB activé puis appairé par le malware lui-même → commandes shell, appuis sur l'écran et diffusion de l'écran via scrcpy [2]."
+        },
+        {
+          "etape": "Persistance",
+          "texte": "ADB ouvert sur le port 5555, relayé vers le serveur de l'attaquant et maintenu après redémarrage ; son silencieux en boucle → application non arrêtée par le système [2]."
         },
         {
           "etape": "Espionnage",
-          "texte": "Plus de 100 commandes : photos, audio, localisation, mots de passe d'applications ; collecte aussi les codes de déverrouillage et enregistre les saisies de la victime [1]."
+          "texte": "Plus de 100 commandes reçues par WebSocket : audio, photos, localisation, captures d'écran, frappes clavier, code de verrouillage, déverrouillage à distance [1, 2]."
         },
         {
-          "etape": "Dissimulation et persistance",
-          "texte": "Faux écrans de mise à jour, alerte de batterie faible ou écran noir pendant l'activité en arrière-plan ; réglages de sécurité modifiés → désinstallation empêchée [1]."
+          "etape": "Blocage de la désinstallation",
+          "texte": "Droits d'administrateur de l'appareil activés et fenêtres de désinstallation annulées automatiquement → suppression empêchée [1, 2]."
         }
       ],
       "parcours": {
@@ -1180,18 +1184,25 @@
             "note": ""
           },
           {
+            "id": "srv",
+            "type": "serveur",
+            "zone": "internet",
+            "nom": "Serveur de l'attaquant",
+            "note": "Liaison WebSocket"
+          },
+          {
             "id": "tel",
             "type": "postes",
             "zone": "victime",
             "nom": "Téléphones Android",
-            "note": "Roumanie, Émirats arabes unis"
+            "note": "Roumanie, Émirats"
           },
           {
             "id": "don",
             "type": "donnees",
             "zone": "victime",
             "nom": "Données du téléphone",
-            "note": "Mots de passe, codes"
+            "note": "Audio, photos, codes"
           }
         ],
         "liens": [
@@ -1199,28 +1210,40 @@
             "de": "att",
             "vers": "tel",
             "etape": 1,
-            "texte": "Faux Chrome présent (diffusion inconnue)"
+            "texte": "Fausse application installée, diffusion inconnue"
           },
           {
-            "de": "att",
-            "vers": "tel",
+            "de": "tel",
+            "vers": "srv",
             "etape": 3,
-            "texte": "Écran suivi en temps réel"
+            "texte": "Écran diffusé via scrcpy"
+          },
+          {
+            "de": "tel",
+            "vers": "srv",
+            "etape": 4,
+            "texte": "Port ADB 5555 relayé vers le serveur"
+          },
+          {
+            "de": "srv",
+            "vers": "tel",
+            "etape": 5,
+            "texte": "Plus de 100 commandes"
           },
           {
             "de": "tel",
             "vers": "don",
-            "etape": 4,
-            "texte": "Photos, audio, localisation, mots de passe collectés"
+            "etape": 5,
+            "texte": "Audio, photos, frappes, code de verrouillage collectés"
           }
         ]
       },
-      "limites": "L'article ne précise ni le mode de diffusion de l'application, ni le nombre d'appareils infectés, ni l'exfiltration des données, ni le moment où la désinstallation est bloquée [1].",
+      "limites": "Les sources ne précisent ni le mode de diffusion de l'application ni le nombre d'appareils infectés [1, 2].",
       "cves": [],
       "mitre": [],
       "acteurs": [
         "Auteurs présumés de langue chinoise, motivés par l'argent, attribution de confiance moyenne selon ESET [1]",
-        "Lien possible avec DarkSword, outil présumé commercial de piratage d'iPhone : panneaux d'administration sur la même adresse IP, sans preuve concluante [1]"
+        "Lien possible avec DarkSword, kit d'exploitation visant les iPhone : panneaux d'administration sur la même adresse IP, sans preuve concluante [1, 2]"
       ],
       "cibles": [
         "Utilisateurs d'Android en Roumanie et aux Émirats arabes unis ; le logiciel semble conçu pour une cible bien plus large [1]"
@@ -1233,6 +1256,14 @@
         {
           "sigle": "IP",
           "definition": "Internet Protocol : adresse identifiant une machine sur un réseau"
+        },
+        {
+          "sigle": "ADB",
+          "definition": "Android Debug Bridge : outil de débogage permettant de piloter un téléphone Android"
+        },
+        {
+          "sigle": "USB",
+          "definition": "Universal Serial Bus : connexion filaire standard des appareils"
         }
       ],
       "sources": [
@@ -1242,6 +1273,13 @@
           "url": "https://therecord.media/android-malware-chinese-speaking-hackers-financial-motvation",
           "date": "2026-12-01",
           "image": "https://cms.therecord.media/uploads/galaxy_S26_dr_failov_s_U_Szyx0_Zbs_U_unsplash_d422fafe1f.jpg"
+        },
+        {
+          "titre": "New TZRat Android Malware Silently Hijacks Phones and Streams Victims' Screens",
+          "site": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/new-tzrat-android-malware-silently.html",
+          "date": "2026-12-02",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjgJl3rM_bHtJyzcomS0uisFxCWh3NUs1IekcNq9hxNJWXaWj7Ci2dneo8zYcXBxDolyEloNdHFrE2AvqPj4V0ipQBbiiw6y71CxuYh5hr8P-nr8-sN7uKQ3SyqQEh8NTbiJ2jCaKb4YmLy7Um9OBK_Xv3tnk6Q4beCab_MCT2zXh0nXEigMfg_67n8yeq3/s1700-nu-rw-lo-l85-e365/android-debug.jpg"
         }
       ]
     },

@@ -2,6 +2,128 @@
   "stories": [
     {
       "schema": 3,
+      "id": "2026-12-01-cyberstrikeai-linux-fournisseur-acces",
+      "title": "CyberStrikeAI : intrusion assistée par IA sur les serveurs Linux d'un fournisseur d'accès à Internet",
+      "created": "2026-12-02T00:07:14+00:00",
+      "updated": "2026-12-02T00:07:14+00:00",
+      "version": 1,
+      "resume": "Microsoft décrit l'intrusion des serveurs Linux d'un fournisseur d'accès à Internet, liée à une instance de CyberStrikeAI contrôlée par un acteur malveillant non nommé, avec consultation des fiches d'abonnés en quelques minutes [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Exécution de commandes obtenue via une application PHP développée sur mesure → inspection d'un premier serveur Linux [1]."
+        },
+        {
+          "etape": "Vol d'identifiants",
+          "texte": "Lecture de la configuration et des paramètres de connexion à la base → identifiants réutilisés pour exécuter des requêtes sur un autre hôte [1]."
+        },
+        {
+          "etape": "Collecte de données",
+          "texte": "Environ sept minutes après la première commande récupérée, interrogation des fiches d'abonnés [1]."
+        },
+        {
+          "etape": "Déplacement dans le réseau",
+          "texte": "En 13 minutes, dépôt de shells PHP sur trois serveurs pairs [1]."
+        },
+        {
+          "etape": "Relais interne",
+          "texte": "Échec des connexions sortantes directes → un serveur pair configuré comme relais interne [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant (instance CyberStrikeAI)",
+            "note": ""
+          },
+          {
+            "id": "app",
+            "type": "serveur",
+            "zone": "victime",
+            "nom": "Serveur Linux initial",
+            "note": "Application PHP sur mesure"
+          },
+          {
+            "id": "bd",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Fiches d'abonnés",
+            "note": ""
+          },
+          {
+            "id": "pairs",
+            "type": "postes",
+            "zone": "victime",
+            "nom": "Trois serveurs pairs",
+            "note": "Shells PHP"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "app",
+            "etape": 1,
+            "texte": "Commandes via l'application PHP"
+          },
+          {
+            "de": "app",
+            "vers": "bd",
+            "etape": 3,
+            "texte": "Interrogation des fiches d'abonnés"
+          },
+          {
+            "de": "app",
+            "vers": "pairs",
+            "etape": 4,
+            "texte": "Shells PHP déposés"
+          },
+          {
+            "de": "pairs",
+            "vers": "att",
+            "etape": 5,
+            "texte": "Un pair sert de relais interne"
+          }
+        ]
+      },
+      "limites": "Microsoft juge que l'IA a assisté une partie de l'opération, sans preuve d'autonomie complète ni de session de commande et contrôle continue de bout en bout [1].",
+      "cves": [],
+      "mitre": [
+        "T1190 : Exploit Public-Facing Application, exploitation d'une application exposée [1].",
+        "T1552.001 : Credentials In Files, identifiants lus dans des fichiers [1].",
+        "T1505.003 : Web Shell, script de commande déposé sur un serveur web [1].",
+        "T1090.001 : Internal Proxy, relais interne pour faire transiter les communications [1]."
+      ],
+      "acteurs": [
+        "Acteur non identifié contrôlant une instance de CyberStrikeAI, plateforme d'IA conçue pour des tests d'intrusion autorisés [1]"
+      ],
+      "cibles": [
+        "Fournisseur d'accès à Internet ; sept autres intrusions aux motifs similaires, sans lien confirmé (administration, commerce de détail, télécommunications et paiements, ferroviaire, école de commerce, université, hébergeur) [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "IA",
+          "definition": "Intelligence artificielle"
+        },
+        {
+          "sigle": "PHP",
+          "definition": "Langage de programmation courant pour les sites et applications web"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Threat actors use AI-assisted framework to target Linux systems",
+          "site": "Microsoft Threat Intelligence",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+          "date": "2026-12-01",
+          "image": "https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/03/MS_Actional-Insights_Adversarial-AI.png"
+        }
+      ]
+    },
+    {
+      "schema": 3,
       "id": "2026-12-01-cook-county-tribunal-cyberattaque",
       "title": "Comté de Cook : une cyberattaque à Thanksgiving coupe les plateformes du tribunal, le greffe repasse au papier",
       "created": "2026-12-01T19:10:00+00:00",

@@ -2,6 +2,331 @@
   "stories": [
     {
       "schema": 3,
+      "id": "2026-12-01-cyberstrikeai-linux-fournisseur-acces",
+      "title": "CyberStrikeAI : intrusion assistée par IA sur les serveurs Linux d'un fournisseur d'accès à Internet",
+      "created": "2026-12-02T00:07:14+00:00",
+      "updated": "2026-12-02T20:10:00+00:00",
+      "version": 3,
+      "resume": "Microsoft décrit l'intrusion des serveurs Linux d'un fournisseur d'accès à Internet non identifié, menée avec la plateforme d'IA CyberStrikeAI, avec consultation des fiches d'abonnés en quelques minutes [1, 2].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Exécution de commandes obtenue via une application PHP développée sur mesure → inspection d'un premier serveur Linux [1]."
+        },
+        {
+          "etape": "Vol d'identifiants",
+          "texte": "Lecture de la configuration et des paramètres de connexion à la base → identifiants réutilisés pour exécuter des requêtes sur un autre hôte [1]."
+        },
+        {
+          "etape": "Collecte de données",
+          "texte": "Environ sept minutes après la première commande récupérée, interrogation des fiches d'abonnés [1, 3]."
+        },
+        {
+          "etape": "Déplacement dans le réseau",
+          "texte": "Recherche d'un gestionnaire de téléversement → shells PHP déposés sur trois serveurs pairs en 13 minutes [1, 2]."
+        },
+        {
+          "etape": "Relais interne",
+          "texte": "Échec des connexions sortantes directes → relais interne mis en place en quelques minutes [1, 2]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant (instance CyberStrikeAI)",
+            "note": ""
+          },
+          {
+            "id": "app",
+            "type": "serveur",
+            "zone": "victime",
+            "nom": "Serveur Linux initial",
+            "note": "Application PHP sur mesure"
+          },
+          {
+            "id": "bd",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Fiches d'abonnés",
+            "note": ""
+          },
+          {
+            "id": "pairs",
+            "type": "postes",
+            "zone": "victime",
+            "nom": "Trois serveurs pairs",
+            "note": "Shells PHP"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "app",
+            "etape": 1,
+            "texte": "Commandes via l'application PHP"
+          },
+          {
+            "de": "app",
+            "vers": "bd",
+            "etape": 3,
+            "texte": "Interrogation des fiches d'abonnés"
+          },
+          {
+            "de": "app",
+            "vers": "pairs",
+            "etape": 4,
+            "texte": "Shells PHP déposés"
+          },
+          {
+            "de": "pairs",
+            "vers": "att",
+            "etape": 5,
+            "texte": "Un pair sert de relais interne"
+          }
+        ]
+      },
+      "limites": "Microsoft juge que l'IA a assisté une partie de l'opération, sans preuve d'autonomie complète ni de session de commande et contrôle continue de bout en bout [1].",
+      "cves": [],
+      "mitre": [
+        "T1190 : Exploit Public-Facing Application, exploitation d'une application exposée [1].",
+        "T1552.001 : Credentials In Files, identifiants lus dans des fichiers [1].",
+        "T1505.003 : Web Shell, script de commande déposé sur un serveur web [1].",
+        "T1090.001 : Internal Proxy, relais interne pour faire transiter les communications [1]."
+      ],
+      "acteurs": [
+        "Acteur non identifié contrôlant une instance de CyberStrikeAI, plateforme d'IA conçue pour des tests d'intrusion autorisés [1, 3]",
+        "Au cours du dernier mois, l'acteur a remplacé sa console par une version modifiée d'ARTEX renommée « Hounded » [2]"
+      ],
+      "cibles": [
+        "Fournisseur d'accès à Internet [1, 3]",
+        "Sept autres intrusions sans lien confirmé : administration, commerce de détail, télécommunications et paiements, ferroviaire, école de commerce, université, hébergeur [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "IA",
+          "definition": "Intelligence artificielle"
+        },
+        {
+          "sigle": "PHP",
+          "definition": "Langage de programmation courant pour les sites et applications web"
+        },
+        {
+          "sigle": "ARTEX",
+          "definition": "Outil d'intrusion open source fondé sur l'IA, signalé par des gouvernements"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Threat actors use AI-assisted framework to target Linux systems",
+          "site": "Microsoft Threat Intelligence",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+          "date": "2026-12-01",
+          "image": "https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/03/MS_Actional-Insights_Adversarial-AI.png"
+        },
+        {
+          "titre": "Microsoft Details AI-Assisted ISP Attack That Compromised Three Peer Servers in 13 Minutes",
+          "site": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html",
+          "date": "2026-12-02",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhhMTC6GoMGs9f2H8jgdBIP_vj6GiPGhlzg5xVRasYDoxiVXEAooE3BR7IxndN50ZH4G6dZ-o1_ihKBJPNcGSgLikD4NdqFRMTLF4zLXfAR3FSs9rbSIYaobeGv9TEmjy-dGKll2D8OueZoGcaEcWpm4ZZnCeOeZSFjBkUR1SlLr2TgCVeaFpDoMSuOD60D/s1700-nu-rw-lo-l85-e365/ms-ai.jpg"
+        },
+        {
+          "titre": "AI pentest tool used to breach ISP’s Linux servers, steal customer data",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/ai-pentest-tool-used-to-breach-isps-linux-servers-steal-customer-data/",
+          "date": "2026-12-02",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/11/16/robot.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-12-02-foxconn-whitearmor-rancon",
+      "title": "Foxconn : le groupe WhiteArmor revendique un vol de données et réclame 15 millions de dollars",
+      "created": "2026-12-02T20:10:00+00:00",
+      "updated": "2026-12-02T20:10:00+00:00",
+      "version": 1,
+      "resume": "Foxconn a confirmé une intrusion après la revendication du groupe WhiteArmor, qui affirme avoir volé des données et réclame une rançon de 15 millions de dollars [1, 2].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1, 2]."
+        },
+        {
+          "etape": "Vol de données",
+          "texte": "Vol revendiqué de 12 gigaoctets de données sur les employés, fournisseurs et usines [1], ou de 55 gigaoctets selon une autre source [2]."
+        },
+        {
+          "etape": "Extorsion",
+          "texte": "Foxconn affiché sur le site de fuite du groupe → rançon de 15 millions de dollars exigée [1, 2]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant (WhiteArmor)",
+            "note": ""
+          },
+          {
+            "id": "inc",
+            "type": "inconnu",
+            "zone": "victime",
+            "nom": "Point d'entrée non précisé",
+            "note": ""
+          },
+          {
+            "id": "data",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Données employés, fournisseurs, usines",
+            "note": "Vol revendiqué"
+          },
+          {
+            "id": "fuite",
+            "type": "application",
+            "zone": "internet",
+            "nom": "Site de fuite WhiteArmor",
+            "note": "Rançon exigée"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "inc",
+            "etape": 1,
+            "texte": "Accès non précisé"
+          },
+          {
+            "de": "inc",
+            "vers": "data",
+            "etape": 2,
+            "texte": "Vol de données revendiqué"
+          },
+          {
+            "de": "att",
+            "vers": "fuite",
+            "etape": 3,
+            "texte": "Foxconn affiché, 15 millions de dollars exigés"
+          }
+        ]
+      },
+      "limites": "Foxconn dit avoir sécurisé des serveurs compromis, corrigé des vulnérabilités non identifiées et n'avoir détecté aucun chiffrement ; le vecteur d'entrée n'est pas décrit [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "WhiteArmor, groupe de rançongiciel récent qui a aussi revendiqué une attaque contre Maersk [1]"
+      ],
+      "cibles": [
+        "Foxconn, fabricant taïwanais d'électronique, plusieurs fois visé par des rançongiciels depuis 2020 [1]"
+      ],
+      "abreviations": [],
+      "sources": [
+        {
+          "titre": "Accenture, Foxconn confirm breaches after ransomware groups claim attacks",
+          "site": "The Record",
+          "url": "https://therecord.media/accenture-foxconn-ransomware-cyber",
+          "date": "2026-12-02",
+          "image": "https://cms.therecord.media/uploads/Fox_Conn_0ad03977a3.jpg"
+        },
+        {
+          "titre": "Foxconn confirms security breach after hackers demand $15 million",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/foxconn-confirms-security-breach-after-hackers-demand-15-million/",
+          "date": "2026-12-02",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/05/13/Foxconn-headpic.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-12-02-accenture-inc-ransom",
+      "title": "Accenture : le groupe de rançongiciel INC revendique le vol de 35 gigaoctets de données",
+      "created": "2026-12-02T20:10:00+00:00",
+      "updated": "2026-12-02T20:10:00+00:00",
+      "version": 1,
+      "resume": "Accenture enquête sur une intrusion revendiquée par le groupe de rançongiciel INC, qui dit avoir volé des données d'employés et d'infrastructure réseau [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources ; Accenture dit l'intrusion limitée à un seul environnement [1]."
+        },
+        {
+          "etape": "Vol de données",
+          "texte": "Vol revendiqué de 35 gigaoctets de données sur les employés et l'infrastructure réseau [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant (INC)",
+            "note": ""
+          },
+          {
+            "id": "env",
+            "type": "inconnu",
+            "zone": "victime",
+            "nom": "Environnement d'Accenture",
+            "note": "Un seul touché"
+          },
+          {
+            "id": "data",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Données employés et réseau",
+            "note": "Vol revendiqué"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "env",
+            "etape": 1,
+            "texte": "Accès non précisé"
+          },
+          {
+            "de": "env",
+            "vers": "data",
+            "etape": 2,
+            "texte": "Vol revendiqué de 35 gigaoctets"
+          }
+        ]
+      },
+      "limites": "Les sources ne disent pas comment INC est entré ni si des systèmes ont été chiffrés ; elles ne disent pas non plus si le vol a été vérifié [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "INC, groupe de rançongiciel qui vise de grandes organisations depuis 2024 [1]"
+      ],
+      "cibles": [
+        "Accenture, entreprise de conseil en technologies [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "INC",
+          "definition": "Nom du groupe de rançongiciel, aussi appelé INC Ransom"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Accenture, Foxconn confirm breaches after ransomware groups claim attacks",
+          "site": "The Record",
+          "url": "https://therecord.media/accenture-foxconn-ransomware-cyber",
+          "date": "2026-12-02",
+          "image": "https://cms.therecord.media/uploads/Fox_Conn_0ad03977a3.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
       "id": "2026-12-02-paramount-pirates-pakistanais-vente",
       "title": "Paramount : des pirates pakistanais revendiquent le vol de 20 Go de données internes et les mettent en vente",
       "created": "2026-12-02T18:20:00+00:00",
@@ -201,6 +526,227 @@
           "url": "https://www.lemagit.fr/actualites/366655639/Ransomware-n0n-cette-nouvelle-enseigne-prolifique-a-tres-peu-disent-oui",
           "date": "2026-12-02",
           "image": "https://www.lemagit.fr/visuals/ComputerWeekly/HeroImages/security-ransomware-conceptw-adobe.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-11-26-kev-mitel-xen-orchestra-juniper",
+      "title": "Mitel MiCollab : failles exploitées avant correctif pour voler des données, et autres failles ajoutées au catalogue de la CISA",
+      "created": "2026-11-26T08:08:05+00:00",
+      "updated": "2026-12-02T17:07:37+00:00",
+      "version": 4,
+      "resume": "Des attaquants non identifiés ont exploité des failles de Mitel MiCollab avant l'avis de Mitel pour voler des informations commerciales [2] ; l'agence française CERT-FR signale plusieurs compromissions [4]. La CISA a ajouté d'autres failles exploitées à son catalogue [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Exploitation de failles de Mitel MiCollab avant l'avis de l'éditeur → commandes exécutées sur le serveur 12 minutes après la première requête [2]."
+        },
+        {
+          "etape": "Élévation de privilèges",
+          "texte": "Droits root obtenus en moins d'une demi-heure, puis collecte d'identifiants supplémentaires [2]."
+        },
+        {
+          "etape": "Déplacement dans le réseau",
+          "texte": "Accès rapide à l'infrastructure d'identité, puis aux serveurs internes de sauvegarde et de bases de données environ 20 heures après la première requête [2]."
+        },
+        {
+          "etape": "Vol de données",
+          "texte": "Vol d'informations commerciales sensibles, dans ce qui pourrait être une campagne d'extorsion selon les chercheurs [2]."
+        },
+        {
+          "etape": "Faille Xen Orchestra",
+          "texte": "Jeton contenant un objet JSON vide envoyé à Xen Orchestra → actions avec droits administrateur, sans authentification [1]."
+        },
+        {
+          "etape": "Faille Juniper",
+          "texte": "Identifiant « salt minion » forgé envoyé au service AutomatedProvisioner de Juniper Session Smart → commandes exécutées en root à distance [1, 3]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": "Non identifié"
+          },
+          {
+            "id": "mit",
+            "type": "serveur",
+            "zone": "victime",
+            "nom": "Serveur Mitel MiCollab",
+            "note": "Droits root obtenus"
+          },
+          {
+            "id": "idn",
+            "type": "annuaire",
+            "zone": "victime",
+            "nom": "Infrastructure d'identité",
+            "note": ""
+          },
+          {
+            "id": "sav",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Serveurs de sauvegarde et bases",
+            "note": "Atteints après 20 heures"
+          },
+          {
+            "id": "xo",
+            "type": "serveur",
+            "zone": "victime",
+            "nom": "Xen Orchestra",
+            "note": "Droits administrateur"
+          },
+          {
+            "id": "jun",
+            "type": "passerelle",
+            "zone": "victime",
+            "nom": "Juniper Session Smart",
+            "note": "Commandes en root"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "mit",
+            "etape": 1,
+            "texte": "Failles MiCollab exploitées, commandes exécutées"
+          },
+          {
+            "de": "mit",
+            "vers": "idn",
+            "etape": 3,
+            "texte": "Accès à l'infrastructure d'identité"
+          },
+          {
+            "de": "mit",
+            "vers": "sav",
+            "etape": 3,
+            "texte": "Accès aux sauvegardes et bases de données"
+          },
+          {
+            "de": "att",
+            "vers": "xo",
+            "etape": 5,
+            "texte": "Jeton à objet JSON vide, authentification contournée"
+          },
+          {
+            "de": "att",
+            "vers": "jun",
+            "etape": 6,
+            "texte": "Identifiant salt minion forgé"
+          }
+        ]
+      },
+      "limites": "Les sources ne précisent pas quelle faille Mitel a servi à entrer, ni qui sont les victimes signalées par le CERT-FR ; Danfoss ne confirme pas l'exploitation de ses failles [1, 2, 4].",
+      "cves": [
+        {
+          "id": "CVE-2026-133275",
+          "explication": "Mitel MiCollab : téléversement de fichiers arbitraires sur le système, CVSS 5,3 [1]."
+        },
+        {
+          "id": "CVE-2026-133303",
+          "explication": "Mitel MiCollab : injection XML permettant d'exécuter des commandes dans le contexte du système, CVSS 9,0 [1]."
+        },
+        {
+          "id": "CVE-2026-133311",
+          "explication": "Mitel MiCollab : accès non autorisé à des informations sensibles, CVSS 5,9 [1]."
+        },
+        {
+          "id": "CVE-2026-133323",
+          "explication": "Mitel MiCollab : injection de commandes permettant d'exécuter des commandes dans le contexte du système, CVSS 10,0 [1]."
+        },
+        {
+          "id": "CVE-2026-133324",
+          "explication": "Mitel MiCollab : contournement d'authentification permettant des actions non autorisées dans l'application, CVSS 5,3 [1]."
+        },
+        {
+          "id": "CVE-2026-133469",
+          "explication": "Vates Xen Orchestra : jeton contenant un objet JSON vide permettant, sans authentification, des actions administrateur, CVSS 9,8 [1]."
+        },
+        {
+          "id": "CVE-2026-103406",
+          "explication": "Juniper Session Smart Conductor et Router : injection de commandes système dans le service AutomatedProvisioner permettant d'exécuter des commandes en root à distance, CVSS 9,8, corrigée le 28 octobre [1, 3]."
+        },
+        {
+          "id": "CVE-2023-25914",
+          "explication": "Danfoss AK-SM 800A, contrôleur de réfrigération : traversée de répertoires permettant de lire des fichiers système, CVSS 8,8 [1]."
+        },
+        {
+          "id": "CVE-2023-25915",
+          "explication": "Danfoss AK-SM 800A : validation insuffisante des entrées permettant d'exécuter des commandes à distance, CVSS 9,9 [1]."
+        },
+        {
+          "id": "CVE-2025-41450",
+          "explication": "Danfoss AK-SM 800A : authentification défaillante exposant adresses internes, noms d'utilisateurs et de magasins, CVSS 8,5 [1]."
+        }
+      ],
+      "mitre": [],
+      "acteurs": [
+        "Attaquant non identifié ; son infrastructure communiquait avec deux services commerciaux d'intelligence artificielle, usage exact indéterminé selon Accenture [2]"
+      ],
+      "cibles": [
+        "Deux victimes non nommées utilisant Mitel MiCollab, dont l'une avec un serveur en contact avec l'infrastructure des attaquants depuis le 9 novembre [2]",
+        "Utilisateurs de Vates Xen Orchestra, Juniper Session Smart et Danfoss AK-SM 800A ; victimes non précisées [1]",
+        "Au moins un cas d'exploitation de la faille Juniper signalé à l'équipe de sécurité de Juniper, victime non nommée [3]",
+        "Plusieurs compromissions exploitant les failles MiCollab connues du CERT-FR, victimes non précisées ; versions antérieures à 10.3.0.18 touchées [4]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "CISA",
+          "definition": "Agence américaine de cybersécurité et de sécurité des infrastructures"
+        },
+        {
+          "sigle": "JSON",
+          "definition": "Format texte d'échange de données structurées"
+        },
+        {
+          "sigle": "XML",
+          "definition": "Langage de balisage pour structurer des données"
+        },
+        {
+          "sigle": "CVSS",
+          "definition": "Common Vulnerability Scoring System : note de gravité d'une faille sur 10"
+        },
+        {
+          "sigle": "AK-SM",
+          "definition": "Gamme de contrôleurs de supervision de réfrigération de Danfoss"
+        },
+        {
+          "sigle": "CERT-FR",
+          "definition": "Centre gouvernemental français de veille, d'alerte et de réponse aux attaques informatiques"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Hackers Exploit 10 Vulnerabilities Across Mitel, Juniper, Vates, and Danfoss Products",
+          "site": "The Hacker News",
+          "url": "https://thehackernews.com/2026/11/hackers-exploit-10-vulnerabilities.html",
+          "date": "2026-11-26",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEht82Zul6A6D_rTYZuOr0QQWkA4p8kQXRI-4qAYhdGBdTR0ZNzlHkHCiz3eSv5wm9Gq1rADX0CIEBUu08HBUbWd4fVKtL6f7UrWcaa_nVetYt0DyPj2-f_yM80HEIUbuy57mpftPYHHp1FKCNXvkDnFtsj-V5PWGUvWiNL38OKY3EIKUwKHuoKsIc4oSXeC/s1700-nu-rw-lo-l85-e365/mitel.jpg"
+        },
+        {
+          "titre": "Mitel MiCollab Zero-Days Exploited in Suspected AI-Assisted Attacks",
+          "site": "SecurityWeek",
+          "url": "https://www.securityweek.com/mitel-micollab-zero-days-exploited-in-suspected-ai-assisted-attacks/",
+          "date": "2026-11-26",
+          "image": "https://www.securityweek.com/wp-content/uploads/2026/11/Mitel.jpeg"
+        },
+        {
+          "titre": "Critical Juniper Session Smart Conductor Flaw Exploited in Attacks",
+          "site": "SecurityWeek",
+          "url": "https://www.securityweek.com/critical-juniper-session-smart-conductor-flaw-exploited-in-attacks/",
+          "date": "2026-11-26",
+          "image": "https://www.securityweek.com/wp-content/uploads/2025/01/Juniper-Networks.jpeg"
+        },
+        {
+          "titre": "Multiples vulnérabilités dans Mitel MiCollab (02 décembre 2026)",
+          "site": "CERT-FR",
+          "url": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-018/",
+          "date": "2026-12-02"
         }
       ]
     },
@@ -981,6 +1527,703 @@
     },
     {
       "schema": 3,
+      "id": "2026-12-01-whatsapp-ios-sites-pieges",
+      "title": "iPhone : WhatsApp et Telegram poussent la mise à jour d'iOS face à des sites piégés, Midnight Blizzard cité",
+      "created": "2026-12-01T19:10:00+00:00",
+      "updated": "2026-12-02T13:30:00+00:00",
+      "version": 3,
+      "resume": "WhatsApp va imposer la mise à jour d'iOS face à des logiciels malveillants infectant d'anciens iPhone par la simple visite d'un site piégé ; Telegram diffuse un avertissement similaire [1, 2, 3].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Visite d'un site malveillant → une faille d'anciennes versions d'iOS permet de compromettre l'iPhone, selon WhatsApp, qui dit avoir détecté plusieurs cas [1, 2, 3]."
+        },
+        {
+          "etape": "Publicités piégées",
+          "texte": "Des groupes cybercriminels exploitent l'infrastructure publicitaire : après visite d'une page infectée, l'infection survient au chargement des publicités, attaques dites « half-click » [1]."
+        },
+        {
+          "etape": "Redirection piégée",
+          "texte": "Campagne DeadTag : domaines expirés d'analyse web et de publicité, encore chargés par des sites, rachetés → script redirigeant vers des arnaques ou livrant Coruna et DarkSword aux iPhone [1]."
+        },
+        {
+          "etape": "Point d'eau étatique",
+          "texte": "Midnight Blizzard, acteur étatique russe, a visé des utilisateurs d'iOS avec les exploits DarkSword dans une vaste campagne de sites piégés [2]."
+        },
+        {
+          "etape": "Vol de données",
+          "texte": "Kits d'exploitation Coruna (iOS 13.0 à 17.2.1) et DarkSword (iOS 18.4 à 18.7) → logiciels volant informations et portefeuilles de cryptomonnaies [1]."
+        },
+        {
+          "etape": "Réaction des messageries",
+          "texte": "WhatsApp déconnecte les comptes montrant des signes de compromission et impose la mise à jour ; failles de DarkSword corrigées dans iOS 26.3.1 et 18.7.6 [2, 3]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Groupes cybercriminels",
+            "note": ""
+          },
+          {
+            "id": "mb",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Midnight Blizzard",
+            "note": "Acteur étatique russe"
+          },
+          {
+            "id": "site",
+            "type": "application",
+            "zone": "internet",
+            "nom": "Sites et pages infectés",
+            "note": "Publicités piégées"
+          },
+          {
+            "id": "dom",
+            "type": "serveur",
+            "zone": "internet",
+            "nom": "Domaines expirés rachetés",
+            "note": "DeadTag"
+          },
+          {
+            "id": "iph",
+            "type": "postes",
+            "zone": "victime",
+            "nom": "iPhone sous iOS ancien",
+            "note": "Coruna, DarkSword"
+          },
+          {
+            "id": "data",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Informations et portefeuilles crypto",
+            "note": ""
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "site",
+            "etape": 2,
+            "texte": "Infrastructure publicitaire exploitée"
+          },
+          {
+            "de": "site",
+            "vers": "iph",
+            "etape": 1,
+            "texte": "Visite d'un site piégé"
+          },
+          {
+            "de": "att",
+            "vers": "dom",
+            "etape": 3,
+            "texte": "Rachat de domaines encore chargés par des sites"
+          },
+          {
+            "de": "dom",
+            "vers": "iph",
+            "etape": 3,
+            "texte": "Script livrant Coruna ou DarkSword"
+          },
+          {
+            "de": "iph",
+            "vers": "data",
+            "etape": 5,
+            "texte": "Vol d'informations et de portefeuilles"
+          },
+          {
+            "de": "mb",
+            "vers": "site",
+            "etape": 4,
+            "texte": "Campagne de sites piégés avec DarkSword"
+          }
+        ]
+      },
+      "limites": "WhatsApp et Telegram ne détaillent pas la menace [1, 2] ; WhatsApp n'a pas indiqué quelle faille d'iOS ces attaques exploitent ; la source ne rattache aucun groupe à un kit précis [3].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Groupes cybercriminels exploitant l'infrastructure publicitaire, non nommés [1]",
+        "Midnight Blizzard, acteur étatique russe, qui a utilisé les exploits DarkSword contre des utilisateurs d'iOS [2]",
+        "UNC6353 et UNC6748 (espionnage d'État), PARS Defense (surveillance commerciale) et UNC6691 (cybercriminels) ont utilisé Coruna et DarkSword [3]"
+      ],
+      "cibles": [
+        "Utilisateurs d'iPhone sous d'anciennes versions d'iOS, dont ceux de WhatsApp et Telegram [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "UNC6353",
+          "definition": "Désignation d'un groupe de menace non encore classé (UNC : uncategorized)"
+        },
+        {
+          "sigle": "UNC6748",
+          "definition": "Désignation d'un groupe de menace non encore classé (UNC : uncategorized)"
+        },
+        {
+          "sigle": "UNC6691",
+          "definition": "Désignation d'un groupe de menace non encore classé (UNC : uncategorized)"
+        },
+        {
+          "sigle": "PARS",
+          "definition": "PARS Defense : fournisseur de surveillance commerciale"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "WhatsApp to Force iPhone Users to Update iOS as Website-Based Malware Attacks Spread",
+          "site": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/whatsapp-to-force-iphone-users-to.html",
+          "date": "2026-12-01",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi6dE-AjuGs-UdwHKDhcCN7o_SgBGCEy9ikVpRu5SrzuOGUgL4nYFRrPjG4bk1UBufl9i-q5Kev7GQxxPncBGZQyrfFY9t3rHc0DiwZdOV9sayWT9H2GMJd3hAQKpBntSCCODa1BnC4atW8G50quVj7VYiI98iwyzDVrj2KP5xDzlQZO2Y83_Pw-ByypaTd/s1700-nu-rw-lo-l85-e365/whatsapp-ios-exploit.jpg"
+        },
+        {
+          "titre": "Telegram, WhatsApp Urge Users to Immediately Update Older iPhones",
+          "site": "SecurityWeek",
+          "url": "https://www.securityweek.com/telegram-whatsapp-urge-users-to-immediately-update-older-iphones/",
+          "date": "2026-12-02",
+          "image": "https://www.securityweek.com/wp-content/uploads/2023/11/iOS-security-vulnerabilities.jpg"
+        },
+        {
+          "titre": "WhatsApp blocks logins on iPhones running older iOS versions",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/whatsapp-blocks-logins-on-iphones-running-older-ios-versions/",
+          "date": "2026-12-02",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/12/02/WhatsApp_green.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-12-01-canada-nexcol-permis-exportation",
+      "title": "Canada : le système NEXCOL de permis d'exportation militaire piraté, environ 125 000 documents touchés",
+      "created": "2026-12-01T08:20:00+00:00",
+      "updated": "2026-12-02T12:08:02+00:00",
+      "version": 4,
+      "resume": "Le système canadien NEXCOL, qui gère les permis d'exportation de biens militaires et stratégiques, a été piraté [1, 3] ; le ministre de la Défense confirme un vol de données et environ 125 000 documents sont touchés [4].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1, 2, 3, 4]."
+        },
+        {
+          "etape": "Découverte de l'intrusion",
+          "texte": "Activité non autorisée détectée depuis plusieurs semaines sur les réseaux du gouvernement ; intrusion dans le système de permis d'exportation découverte le 25 novembre [1, 2, 3, 4]."
+        },
+        {
+          "etape": "Mise hors ligne",
+          "texte": "Le ministère des Affaires étrangères met NEXCOL hors ligne [1, 2, 3] ; tous ses services sont rétablis le 28 novembre, après application de protections et tests [3]."
+        },
+        {
+          "etape": "Vol de données",
+          "texte": "Vol de données confirmé par le ministre de la Défense ; environ 125 000 documents du système de permis d'exportation touchés, selon la ministre Anita Anand [4]."
+        },
+        {
+          "etape": "Information des personnes touchées",
+          "texte": "Le 30 novembre, la ministre demande de contacter les utilisateurs concernés [3] ; environ 4 600 personnes et organisations touchées ont été informées [4]."
+        },
+        {
+          "etape": "Coupures préventives",
+          "texte": "Le gouvernement prévient que des sites publics pourraient être coupés pour installer des correctifs [2, 3] ; plusieurs sites, dont un de recrutement militaire, ont été fermés temporairement [4]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": ""
+          },
+          {
+            "id": "nex",
+            "type": "application",
+            "zone": "victime",
+            "nom": "Système NEXCOL",
+            "note": "Hors ligne puis rétabli"
+          },
+          {
+            "id": "doc",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Documents de permis d'exportation",
+            "note": "Environ 125 000 touchés"
+          },
+          {
+            "id": "usr",
+            "type": "utilisateur",
+            "zone": "victime",
+            "nom": "Personnes et organisations touchées",
+            "note": "Environ 4 600"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "nex",
+            "etape": 1,
+            "texte": "Accès initial non précisé"
+          },
+          {
+            "de": "nex",
+            "vers": "doc",
+            "etape": 4,
+            "texte": "Données volées"
+          },
+          {
+            "de": "doc",
+            "vers": "usr",
+            "etape": 5,
+            "texte": "Personnes et organisations touchées informées"
+          }
+        ]
+      },
+      "limites": "Les sources ne décrivent ni le vecteur d'accès, ni les éléments justifiant le soupçon d'outils d'IA [1, 2, 3, 4] ; on ignore si des données de recrutement militaire ont été volées [4].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Non identifiés ; selon la ministre, l'activité semble due à des attaquants utilisant des outils d'IA [1, 4]"
+      ],
+      "cibles": [
+        "Affaires mondiales Canada, le ministère des Affaires étrangères, et son système NEXCOL de permis d'exportation [1, 3]",
+        "Environ 4 600 personnes et organisations touchées, toutes informées [4]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "NEXCOL",
+          "definition": "New Export Controls Online : système canadien en ligne de permis d'exportation"
+        },
+        {
+          "sigle": "IA",
+          "definition": "Intelligence artificielle"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Hackers Breach Canada's Military Export Permit System in Suspected AI-Assisted Attack",
+          "site": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html",
+          "date": "2026-12-01",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiuqNvzyG8EMb9y8dfQ6r3_UZ4Cn4uxU49w2sxcKzTf_WNXFY83OxFd10cvvYbwfENTgADaonT0B1jQlyqBGqXAMqNB4RvPb4DyFOa76OCM1RBdwW8fc6ydL-Jn1nN4WjtmVzC_etlvN4FszJPYXNIE7apZvJ9CsGPAr2dGqTC-oVZp37h2ozVhmzX2Iy8/s1700-nu-rw-lo-l85-e365/canada.jpg"
+        },
+        {
+          "titre": "Canadian Government Detects Suspected AI-Assisted Cyberattack, Warns Some Services May Go Offline",
+          "site": "SecurityWeek",
+          "url": "https://www.securityweek.com/canadian-government-detects-suspected-ai-assisted-cyberattack-warns-some-services-may-go-offline/",
+          "date": "2026-12-01",
+          "image": "https://www.securityweek.com/wp-content/uploads/2024/10/Canada.jpeg"
+        },
+        {
+          "titre": "Canada says AI-driven attack breached its export permit system",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/canada-says-ai-driven-attack-breached-its-export-permit-system/",
+          "date": "2026-12-01",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/12/01/canada.jpg"
+        },
+        {
+          "titre": "Canada Confirms Government Data Stolen in Cyberattack as Carney Warns of AI Threat",
+          "site": "SecurityWeek",
+          "url": "https://www.securityweek.com/canada-confirms-government-data-stolen-in-cyberattack-as-carney-warns-of-ai-threat/",
+          "date": "2026-12-02",
+          "image": "https://www.securityweek.com/wp-content/uploads/2026/12/Canada.jpeg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-12-01-cisa-frameworks-ia-artex-cairn",
+      "title": "CISA : de « nombreux » incidents impliquant des frameworks d'intrusion par agents d'IA comme Artex et Cairn",
+      "created": "2026-12-01T19:10:00+00:00",
+      "updated": "2026-12-02T11:30:00+00:00",
+      "version": 2,
+      "resume": "La CISA dit avoir traité de nombreux incidents impliquant des frameworks offensifs à agents d'IA, comme Artex et Cairn, contre des administrations et infrastructures critiques américaines ; ils accélèrent les intrusions sans changer les méthodes ni les failles visées [1, 2].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1]."
+        },
+        {
+          "etape": "Automatisation par agents",
+          "texte": "Artex et Cairn traduisent des objectifs de haut niveau en commandes exécutées par des agents d'IA, avec peu d'intervention humaine → intrusions plus rapides et à plus grande échelle [1, 2]."
+        },
+        {
+          "etape": "Accès privilégié",
+          "texte": "Des responsables canadiens citent des incidents où moins de trois heures séparent le choix de la cible de l'accès privilégié à des systèmes cloud [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquants",
+            "note": ""
+          },
+          {
+            "id": "fw",
+            "type": "application",
+            "zone": "internet",
+            "nom": "Artex, Cairn et autres",
+            "note": "Agents d'IA"
+          },
+          {
+            "id": "adm",
+            "type": "inconnu",
+            "zone": "victime",
+            "nom": "Systèmes d'administrations américaines",
+            "note": ""
+          },
+          {
+            "id": "cl",
+            "type": "cloud",
+            "zone": "victime",
+            "nom": "Systèmes cloud (cas canadiens)",
+            "note": "Accès privilégié"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "fw",
+            "etape": 2,
+            "texte": "Objectifs de haut niveau confiés aux agents"
+          },
+          {
+            "de": "fw",
+            "vers": "adm",
+            "etape": 1,
+            "texte": "Accès initial non précisé"
+          },
+          {
+            "de": "fw",
+            "vers": "cl",
+            "etape": 3,
+            "texte": "Accès privilégié en moins de trois heures"
+          }
+        ]
+      },
+      "limites": "Un porte-parole de la CISA refuse de préciser le nombre exact d'agences fédérales touchées ; la source ne décrit ni les vecteurs d'accès ni les suites des intrusions contre ces administrations [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Groupes étatiques chinois utilisant Artex, selon Microsoft [1]",
+        "Pirates chinois ayant utilisé Cairn pour découvrir une faille inconnue en piratant des universités asiatiques, selon Amazon [1]",
+        "Frameworks signalés par Google à la mi-novembre : Artex, Cairn, CyberStrikeAI, HexStrike AI et PentAGI [2]"
+      ],
+      "cibles": [
+        "Agences fédérales civiles, administrations d'États, locales, tribales et territoriales, infrastructures critiques aux États-Unis [1]",
+        "Entreprises aérospatiales américaines visées avec Cairn, selon Google [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "CISA",
+          "definition": "Cybersecurity and Infrastructure Security Agency : agence américaine de cybersécurité"
+        },
+        {
+          "sigle": "IA",
+          "definition": "Intelligence artificielle"
+        },
+        {
+          "sigle": "AI",
+          "definition": "Artificial Intelligence : intelligence artificielle en anglais, présent dans des noms d'outils"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "CISA responding to ‘numerous’ AI attacks on federal, state agencies",
+          "site": "The Record",
+          "url": "https://therecord.media/cisa-says-numerous-attacks-on-govs-artex-cairn-aofs",
+          "date": "2026-12-01",
+          "image": "https://cms.therecord.media/uploads/cisa_logo_red_1daff5a43f.jpg"
+        },
+        {
+          "titre": "Federal Agencies Targeted in AI-Assisted Attacks as CISA, FBI Release Guidance",
+          "site": "SecurityWeek",
+          "url": "https://www.securityweek.com/federal-agencies-targeted-in-ai-assisted-attacks-as-cisa-fbi-release-guidance/",
+          "date": "2026-12-02",
+          "image": "https://www.securityweek.com/wp-content/uploads/2025/08/AI-assistant-chatbot-artificial-intelligence.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-12-01-fbi-faux-investisseurs-startups-crypto",
+      "title": "FBI : de faux investisseurs européens courtisent des fondateurs de startups pendant des mois pour vider leurs portefeuilles de cryptomonnaies",
+      "created": "2026-12-01T19:10:00+00:00",
+      "updated": "2026-12-02T11:30:00+00:00",
+      "version": 2,
+      "resume": "Le FBI alerte sur des criminels se faisant passer pour des investisseurs européens en capital-risque, qui gagnent pendant des mois la confiance de fondateurs de startups technologiques américaines puis volent leurs cryptomonnaies [1, 2].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Repérage des fondateurs via des données publiques de conférences d'investissement et de sites web, puis courriels non sollicités de faux investisseurs européens [1, 2]."
+        },
+        {
+          "etape": "Mise en confiance",
+          "texte": "Plusieurs mois de négociation avec accords de confidentialité, contrats ou lettres d'intention, puis voyage en Europe, généralement à Amsterdam ou Barcelone, pour finaliser [1, 2]."
+        },
+        {
+          "etape": "Demande de garantie",
+          "texte": "Preuve de fonds en cryptomonnaies exigée, d'au moins 10 % de l'investissement, sous prétexte de compte séquestre ou de vérification de liquidité [1, 2]."
+        },
+        {
+          "etape": "Vol des fonds",
+          "texte": "Clés privées transmises, fonds transférés vers un portefeuille des criminels ou portefeuilles reliés à des sites malveillants → comptes vidés, puis les criminels disparaissent [1, 2]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Faux investisseurs européens",
+            "note": ""
+          },
+          {
+            "id": "mail",
+            "type": "messagerie",
+            "zone": "victime",
+            "nom": "Boîte mail du fondateur",
+            "note": ""
+          },
+          {
+            "id": "usr",
+            "type": "utilisateur",
+            "zone": "victime",
+            "nom": "Fondateur de startup",
+            "note": "Rencontré en Europe"
+          },
+          {
+            "id": "site",
+            "type": "application",
+            "zone": "internet",
+            "nom": "Sites malveillants",
+            "note": ""
+          },
+          {
+            "id": "wal",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Portefeuilles de cryptomonnaies",
+            "note": "Vidés"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "mail",
+            "etape": 1,
+            "texte": "Courriels non sollicités"
+          },
+          {
+            "de": "mail",
+            "vers": "usr",
+            "etape": 2,
+            "texte": "Négociation pendant plusieurs mois"
+          },
+          {
+            "de": "usr",
+            "vers": "att",
+            "etape": 4,
+            "texte": "Clés privées transmises"
+          },
+          {
+            "de": "usr",
+            "vers": "site",
+            "etape": 4,
+            "texte": "Portefeuilles reliés à des sites malveillants"
+          },
+          {
+            "de": "wal",
+            "vers": "att",
+            "etape": 4,
+            "texte": "Fonds transférés, comptes vidés"
+          }
+        ]
+      },
+      "limites": "Les sources ne précisent ni le nombre de victimes, ni les montants volés, ni l'identité des criminels [1, 2].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Criminels non identifiés se faisant passer pour des investisseurs européens en capital-risque, avec faux sites d'investissement et biographies falsifiées [1, 2]"
+      ],
+      "cibles": [
+        "Fondateurs de startups technologiques aux États-Unis [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "FBI",
+          "definition": "Federal Bureau of Investigation : police fédérale américaine"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Tech startup founders get FBI warning about emerging crypto theft scam",
+          "site": "The Record",
+          "url": "https://therecord.media/tech-startup-founders-crypto-scam-fbi-warning",
+          "date": "2026-12-01",
+          "image": "https://cms.therecord.media/uploads/handshake_getty_images_9_N_Yi023w_Loc_unsplash_7c515fb9ec.jpg"
+        },
+        {
+          "titre": "FBI warns of scammers impersonating European venture capitalists",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/fbi-warns-us-startups-of-scammers-impersonating-european-venture-capitalists/",
+          "date": "2026-12-02",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/10/15/FBI-headpic.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-12-01-tzrat-android-roumanie-emirats",
+      "title": "TZRat : un faux Chrome pour Android espionne des téléphones en Roumanie et aux Émirats arabes unis",
+      "created": "2026-12-01T17:30:00+00:00",
+      "updated": "2026-12-02T10:30:00+00:00",
+      "version": 2,
+      "resume": "ESET a révélé TZRat, un logiciel malveillant Android qui prend le contrôle des téléphones et diffuse leur écran, utilisé fin septembre et début octobre 2026 en Roumanie et aux Émirats arabes unis dans un but financier [1, 2].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Fausse application Chrome affichant un faux écran de chargement de Chrome [1, 2], jamais proposée sur Google Play ; mode de diffusion inconnu [1, 2]."
+        },
+        {
+          "etape": "Obtention de droits",
+          "texte": "Accessibilité accordée par la victime → capture d'identifiants, manipulation de l'écran, activation du mode développeur et du débogage USB [2]."
+        },
+        {
+          "etape": "Prise de contrôle",
+          "texte": "Débogage sans fil ADB activé puis appairé par le malware lui-même → commandes shell, appuis sur l'écran et diffusion de l'écran via scrcpy [2]."
+        },
+        {
+          "etape": "Persistance",
+          "texte": "ADB ouvert sur le port 5555, relayé vers le serveur de l'attaquant et maintenu après redémarrage ; son silencieux en boucle → application non arrêtée par le système [2]."
+        },
+        {
+          "etape": "Espionnage",
+          "texte": "Plus de 100 commandes reçues par WebSocket : audio, photos, localisation, captures d'écran, frappes clavier, code de verrouillage, déverrouillage à distance [1, 2]."
+        },
+        {
+          "etape": "Blocage de la désinstallation",
+          "texte": "Droits d'administrateur de l'appareil activés et fenêtres de désinstallation annulées automatiquement → suppression empêchée [1, 2]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant présumé sinophone",
+            "note": ""
+          },
+          {
+            "id": "srv",
+            "type": "serveur",
+            "zone": "internet",
+            "nom": "Serveur de l'attaquant",
+            "note": "Liaison WebSocket"
+          },
+          {
+            "id": "tel",
+            "type": "postes",
+            "zone": "victime",
+            "nom": "Téléphones Android",
+            "note": "Roumanie, Émirats"
+          },
+          {
+            "id": "don",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Données du téléphone",
+            "note": "Audio, photos, codes"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "tel",
+            "etape": 1,
+            "texte": "Fausse application installée, diffusion inconnue"
+          },
+          {
+            "de": "tel",
+            "vers": "srv",
+            "etape": 3,
+            "texte": "Écran diffusé via scrcpy"
+          },
+          {
+            "de": "tel",
+            "vers": "srv",
+            "etape": 4,
+            "texte": "Port ADB 5555 relayé vers le serveur"
+          },
+          {
+            "de": "srv",
+            "vers": "tel",
+            "etape": 5,
+            "texte": "Plus de 100 commandes"
+          },
+          {
+            "de": "tel",
+            "vers": "don",
+            "etape": 5,
+            "texte": "Audio, photos, frappes, code de verrouillage collectés"
+          }
+        ]
+      },
+      "limites": "Les sources ne précisent ni le mode de diffusion de l'application ni le nombre d'appareils infectés [1, 2].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Auteurs présumés de langue chinoise, motivés par l'argent, attribution de confiance moyenne selon ESET [1]",
+        "Lien possible avec DarkSword, kit d'exploitation visant les iPhone : panneaux d'administration sur la même adresse IP, sans preuve concluante [1, 2]"
+      ],
+      "cibles": [
+        "Utilisateurs d'Android en Roumanie et aux Émirats arabes unis ; le logiciel semble conçu pour une cible bien plus large [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "ESET",
+          "definition": "Éditeur de logiciels de sécurité informatique"
+        },
+        {
+          "sigle": "IP",
+          "definition": "Internet Protocol : adresse identifiant une machine sur un réseau"
+        },
+        {
+          "sigle": "ADB",
+          "definition": "Android Debug Bridge : outil de débogage permettant de piloter un téléphone Android"
+        },
+        {
+          "sigle": "USB",
+          "definition": "Universal Serial Bus : connexion filaire standard des appareils"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Suspected Chinese-speaking hackers spy on Android phones in Romania, UAE",
+          "site": "The Record",
+          "url": "https://therecord.media/android-malware-chinese-speaking-hackers-financial-motvation",
+          "date": "2026-12-01",
+          "image": "https://cms.therecord.media/uploads/galaxy_S26_dr_failov_s_U_Szyx0_Zbs_U_unsplash_d422fafe1f.jpg"
+        },
+        {
+          "titre": "New TZRat Android Malware Silently Hijacks Phones and Streams Victims' Screens",
+          "site": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/new-tzrat-android-malware-silently.html",
+          "date": "2026-12-02",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjgJl3rM_bHtJyzcomS0uisFxCWh3NUs1IekcNq9hxNJWXaWj7Ci2dneo8zYcXBxDolyEloNdHFrE2AvqPj4V0ipQBbiiw6y71CxuYh5hr8P-nr8-sN7uKQ3SyqQEh8NTbiJ2jCaKb4YmLy7Um9OBK_Xv3tnk6Q4beCab_MCT2zXh0nXEigMfg_67n8yeq3/s1700-nu-rw-lo-l85-e365/android-debug.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
       "id": "2026-12-02-osaic-wealth-fuite-clients",
       "title": "Osaic Wealth : des pirates accèdent aux données de 3,3 millions de clients du courtier américain",
       "created": "2026-12-02T09:20:00+00:00",
@@ -1054,141 +2297,6 @@
           "url": "https://www.securityweek.com/osaic-wealth-data-breach-affects-3-3-million-individuals/",
           "date": "2026-12-02",
           "image": "https://www.securityweek.com/wp-content/uploads/2026/07/data-tracking-report.jpeg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-12-01-cyberstrikeai-linux-fournisseur-acces",
-      "title": "CyberStrikeAI : intrusion assistée par IA sur les serveurs Linux d'un fournisseur d'accès à Internet",
-      "created": "2026-12-02T00:07:14+00:00",
-      "updated": "2026-12-02T07:30:00+00:00",
-      "version": 2,
-      "resume": "Microsoft décrit l'intrusion des serveurs Linux d'un fournisseur d'accès à Internet non identifié, menée avec la plateforme d'IA CyberStrikeAI, avec consultation des fiches d'abonnés en quelques minutes [1, 2].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Exécution de commandes obtenue via une application PHP développée sur mesure → inspection d'un premier serveur Linux [1]."
-        },
-        {
-          "etape": "Vol d'identifiants",
-          "texte": "Lecture de la configuration et des paramètres de connexion à la base → identifiants réutilisés pour exécuter des requêtes sur un autre hôte [1]."
-        },
-        {
-          "etape": "Collecte de données",
-          "texte": "Environ sept minutes après la première commande récupérée, interrogation des fiches d'abonnés [1]."
-        },
-        {
-          "etape": "Déplacement dans le réseau",
-          "texte": "Recherche d'un gestionnaire de téléversement → shells PHP déposés sur trois serveurs pairs en 13 minutes [1, 2]."
-        },
-        {
-          "etape": "Relais interne",
-          "texte": "Échec des connexions sortantes directes → relais interne mis en place en quelques minutes [1, 2]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant (instance CyberStrikeAI)",
-            "note": ""
-          },
-          {
-            "id": "app",
-            "type": "serveur",
-            "zone": "victime",
-            "nom": "Serveur Linux initial",
-            "note": "Application PHP sur mesure"
-          },
-          {
-            "id": "bd",
-            "type": "donnees",
-            "zone": "victime",
-            "nom": "Fiches d'abonnés",
-            "note": ""
-          },
-          {
-            "id": "pairs",
-            "type": "postes",
-            "zone": "victime",
-            "nom": "Trois serveurs pairs",
-            "note": "Shells PHP"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "app",
-            "etape": 1,
-            "texte": "Commandes via l'application PHP"
-          },
-          {
-            "de": "app",
-            "vers": "bd",
-            "etape": 3,
-            "texte": "Interrogation des fiches d'abonnés"
-          },
-          {
-            "de": "app",
-            "vers": "pairs",
-            "etape": 4,
-            "texte": "Shells PHP déposés"
-          },
-          {
-            "de": "pairs",
-            "vers": "att",
-            "etape": 5,
-            "texte": "Un pair sert de relais interne"
-          }
-        ]
-      },
-      "limites": "Microsoft juge que l'IA a assisté une partie de l'opération, sans preuve d'autonomie complète ni de session de commande et contrôle continue de bout en bout [1].",
-      "cves": [],
-      "mitre": [
-        "T1190 : Exploit Public-Facing Application, exploitation d'une application exposée [1].",
-        "T1552.001 : Credentials In Files, identifiants lus dans des fichiers [1].",
-        "T1505.003 : Web Shell, script de commande déposé sur un serveur web [1].",
-        "T1090.001 : Internal Proxy, relais interne pour faire transiter les communications [1]."
-      ],
-      "acteurs": [
-        "Acteur non identifié contrôlant une instance de CyberStrikeAI, plateforme d'IA conçue pour des tests d'intrusion autorisés [1]",
-        "Au cours du dernier mois, l'acteur a remplacé sa console par une version modifiée d'ARTEX renommée « Hounded » [2]"
-      ],
-      "cibles": [
-        "Fournisseur d'accès à Internet [1]",
-        "Sept autres intrusions sans lien confirmé : administration, commerce de détail, télécommunications et paiements, ferroviaire, école de commerce, université, hébergeur [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "IA",
-          "definition": "Intelligence artificielle"
-        },
-        {
-          "sigle": "PHP",
-          "definition": "Langage de programmation courant pour les sites et applications web"
-        },
-        {
-          "sigle": "ARTEX",
-          "definition": "Outil d'intrusion open source fondé sur l'IA, signalé par des gouvernements"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "Threat actors use AI-assisted framework to target Linux systems",
-          "site": "Microsoft Threat Intelligence",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
-          "date": "2026-12-01",
-          "image": "https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/03/MS_Actional-Insights_Adversarial-AI.png"
-        },
-        {
-          "titre": "Microsoft Details AI-Assisted ISP Attack That Compromised Three Peer Servers in 13 Minutes",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html",
-          "date": "2026-12-02",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhhMTC6GoMGs9f2H8jgdBIP_vj6GiPGhlzg5xVRasYDoxiVXEAooE3BR7IxndN50ZH4G6dZ-o1_ihKBJPNcGSgLikD4NdqFRMTLF4zLXfAR3FSs9rbSIYaobeGv9TEmjy-dGKll2D8OueZoGcaEcWpm4ZZnCeOeZSFjBkUR1SlLr2TgCVeaFpDoMSuOD60D/s1700-nu-rw-lo-l85-e365/ms-ai.jpg"
         }
       ]
     },
@@ -1582,560 +2690,6 @@
     },
     {
       "schema": 3,
-      "id": "2026-12-01-cisa-frameworks-ia-artex-cairn",
-      "title": "CISA : de « nombreux » incidents impliquant des frameworks d'intrusion par agents d'IA comme Artex et Cairn",
-      "created": "2026-12-01T19:10:00+00:00",
-      "updated": "2026-12-02T11:30:00+00:00",
-      "version": 2,
-      "resume": "La CISA dit avoir traité de nombreux incidents impliquant des frameworks offensifs à agents d'IA, comme Artex et Cairn, contre des administrations et infrastructures critiques américaines ; ils accélèrent les intrusions sans changer les méthodes ni les failles visées [1, 2].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Non précisé par les sources [1]."
-        },
-        {
-          "etape": "Automatisation par agents",
-          "texte": "Artex et Cairn traduisent des objectifs de haut niveau en commandes exécutées par des agents d'IA, avec peu d'intervention humaine → intrusions plus rapides et à plus grande échelle [1, 2]."
-        },
-        {
-          "etape": "Accès privilégié",
-          "texte": "Des responsables canadiens citent des incidents où moins de trois heures séparent le choix de la cible de l'accès privilégié à des systèmes cloud [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquants",
-            "note": ""
-          },
-          {
-            "id": "fw",
-            "type": "application",
-            "zone": "internet",
-            "nom": "Artex, Cairn et autres",
-            "note": "Agents d'IA"
-          },
-          {
-            "id": "adm",
-            "type": "inconnu",
-            "zone": "victime",
-            "nom": "Systèmes d'administrations américaines",
-            "note": ""
-          },
-          {
-            "id": "cl",
-            "type": "cloud",
-            "zone": "victime",
-            "nom": "Systèmes cloud (cas canadiens)",
-            "note": "Accès privilégié"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "fw",
-            "etape": 2,
-            "texte": "Objectifs de haut niveau confiés aux agents"
-          },
-          {
-            "de": "fw",
-            "vers": "adm",
-            "etape": 1,
-            "texte": "Accès initial non précisé"
-          },
-          {
-            "de": "fw",
-            "vers": "cl",
-            "etape": 3,
-            "texte": "Accès privilégié en moins de trois heures"
-          }
-        ]
-      },
-      "limites": "Un porte-parole de la CISA refuse de préciser le nombre exact d'agences fédérales touchées ; la source ne décrit ni les vecteurs d'accès ni les suites des intrusions contre ces administrations [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Groupes étatiques chinois utilisant Artex, selon Microsoft [1]",
-        "Pirates chinois ayant utilisé Cairn pour découvrir une faille inconnue en piratant des universités asiatiques, selon Amazon [1]",
-        "Frameworks signalés par Google à la mi-novembre : Artex, Cairn, CyberStrikeAI, HexStrike AI et PentAGI [2]"
-      ],
-      "cibles": [
-        "Agences fédérales civiles, administrations d'États, locales, tribales et territoriales, infrastructures critiques aux États-Unis [1]",
-        "Entreprises aérospatiales américaines visées avec Cairn, selon Google [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "CISA",
-          "definition": "Cybersecurity and Infrastructure Security Agency : agence américaine de cybersécurité"
-        },
-        {
-          "sigle": "IA",
-          "definition": "Intelligence artificielle"
-        },
-        {
-          "sigle": "AI",
-          "definition": "Artificial Intelligence : intelligence artificielle en anglais, présent dans des noms d'outils"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "CISA responding to ‘numerous’ AI attacks on federal, state agencies",
-          "site": "The Record",
-          "url": "https://therecord.media/cisa-says-numerous-attacks-on-govs-artex-cairn-aofs",
-          "date": "2026-12-01",
-          "image": "https://cms.therecord.media/uploads/cisa_logo_red_1daff5a43f.jpg"
-        },
-        {
-          "titre": "Federal Agencies Targeted in AI-Assisted Attacks as CISA, FBI Release Guidance",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/federal-agencies-targeted-in-ai-assisted-attacks-as-cisa-fbi-release-guidance/",
-          "date": "2026-12-02",
-          "image": "https://www.securityweek.com/wp-content/uploads/2025/08/AI-assistant-chatbot-artificial-intelligence.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-12-01-whatsapp-ios-sites-pieges",
-      "title": "iPhone : WhatsApp et Telegram poussent la mise à jour d'iOS face à des sites piégés, Midnight Blizzard cité",
-      "created": "2026-12-01T19:10:00+00:00",
-      "updated": "2026-12-02T13:30:00+00:00",
-      "version": 3,
-      "resume": "WhatsApp va imposer la mise à jour d'iOS face à des logiciels malveillants infectant d'anciens iPhone par la simple visite d'un site piégé ; Telegram diffuse un avertissement similaire [1, 2, 3].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Visite d'un site malveillant → une faille d'anciennes versions d'iOS permet de compromettre l'iPhone, selon WhatsApp, qui dit avoir détecté plusieurs cas [1, 2, 3]."
-        },
-        {
-          "etape": "Publicités piégées",
-          "texte": "Des groupes cybercriminels exploitent l'infrastructure publicitaire : après visite d'une page infectée, l'infection survient au chargement des publicités, attaques dites « half-click » [1]."
-        },
-        {
-          "etape": "Redirection piégée",
-          "texte": "Campagne DeadTag : domaines expirés d'analyse web et de publicité, encore chargés par des sites, rachetés → script redirigeant vers des arnaques ou livrant Coruna et DarkSword aux iPhone [1]."
-        },
-        {
-          "etape": "Point d'eau étatique",
-          "texte": "Midnight Blizzard, acteur étatique russe, a visé des utilisateurs d'iOS avec les exploits DarkSword dans une vaste campagne de sites piégés [2]."
-        },
-        {
-          "etape": "Vol de données",
-          "texte": "Kits d'exploitation Coruna (iOS 13.0 à 17.2.1) et DarkSword (iOS 18.4 à 18.7) → logiciels volant informations et portefeuilles de cryptomonnaies [1]."
-        },
-        {
-          "etape": "Réaction des messageries",
-          "texte": "WhatsApp déconnecte les comptes montrant des signes de compromission et impose la mise à jour ; failles de DarkSword corrigées dans iOS 26.3.1 et 18.7.6 [2, 3]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Groupes cybercriminels",
-            "note": ""
-          },
-          {
-            "id": "mb",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Midnight Blizzard",
-            "note": "Acteur étatique russe"
-          },
-          {
-            "id": "site",
-            "type": "application",
-            "zone": "internet",
-            "nom": "Sites et pages infectés",
-            "note": "Publicités piégées"
-          },
-          {
-            "id": "dom",
-            "type": "serveur",
-            "zone": "internet",
-            "nom": "Domaines expirés rachetés",
-            "note": "DeadTag"
-          },
-          {
-            "id": "iph",
-            "type": "postes",
-            "zone": "victime",
-            "nom": "iPhone sous iOS ancien",
-            "note": "Coruna, DarkSword"
-          },
-          {
-            "id": "data",
-            "type": "donnees",
-            "zone": "victime",
-            "nom": "Informations et portefeuilles crypto",
-            "note": ""
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "site",
-            "etape": 2,
-            "texte": "Infrastructure publicitaire exploitée"
-          },
-          {
-            "de": "site",
-            "vers": "iph",
-            "etape": 1,
-            "texte": "Visite d'un site piégé"
-          },
-          {
-            "de": "att",
-            "vers": "dom",
-            "etape": 3,
-            "texte": "Rachat de domaines encore chargés par des sites"
-          },
-          {
-            "de": "dom",
-            "vers": "iph",
-            "etape": 3,
-            "texte": "Script livrant Coruna ou DarkSword"
-          },
-          {
-            "de": "iph",
-            "vers": "data",
-            "etape": 5,
-            "texte": "Vol d'informations et de portefeuilles"
-          },
-          {
-            "de": "mb",
-            "vers": "site",
-            "etape": 4,
-            "texte": "Campagne de sites piégés avec DarkSword"
-          }
-        ]
-      },
-      "limites": "WhatsApp et Telegram ne détaillent pas la menace [1, 2] ; WhatsApp n'a pas indiqué quelle faille d'iOS ces attaques exploitent ; la source ne rattache aucun groupe à un kit précis [3].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Groupes cybercriminels exploitant l'infrastructure publicitaire, non nommés [1]",
-        "Midnight Blizzard, acteur étatique russe, qui a utilisé les exploits DarkSword contre des utilisateurs d'iOS [2]",
-        "UNC6353 et UNC6748 (espionnage d'État), PARS Defense (surveillance commerciale) et UNC6691 (cybercriminels) ont utilisé Coruna et DarkSword [3]"
-      ],
-      "cibles": [
-        "Utilisateurs d'iPhone sous d'anciennes versions d'iOS, dont ceux de WhatsApp et Telegram [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "UNC6353",
-          "definition": "Désignation d'un groupe de menace non encore classé (UNC : uncategorized)"
-        },
-        {
-          "sigle": "UNC6748",
-          "definition": "Désignation d'un groupe de menace non encore classé (UNC : uncategorized)"
-        },
-        {
-          "sigle": "UNC6691",
-          "definition": "Désignation d'un groupe de menace non encore classé (UNC : uncategorized)"
-        },
-        {
-          "sigle": "PARS",
-          "definition": "PARS Defense : fournisseur de surveillance commerciale"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "WhatsApp to Force iPhone Users to Update iOS as Website-Based Malware Attacks Spread",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/12/whatsapp-to-force-iphone-users-to.html",
-          "date": "2026-12-01",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi6dE-AjuGs-UdwHKDhcCN7o_SgBGCEy9ikVpRu5SrzuOGUgL4nYFRrPjG4bk1UBufl9i-q5Kev7GQxxPncBGZQyrfFY9t3rHc0DiwZdOV9sayWT9H2GMJd3hAQKpBntSCCODa1BnC4atW8G50quVj7VYiI98iwyzDVrj2KP5xDzlQZO2Y83_Pw-ByypaTd/s1700-nu-rw-lo-l85-e365/whatsapp-ios-exploit.jpg"
-        },
-        {
-          "titre": "Telegram, WhatsApp Urge Users to Immediately Update Older iPhones",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/telegram-whatsapp-urge-users-to-immediately-update-older-iphones/",
-          "date": "2026-12-02",
-          "image": "https://www.securityweek.com/wp-content/uploads/2023/11/iOS-security-vulnerabilities.jpg"
-        },
-        {
-          "titre": "WhatsApp blocks logins on iPhones running older iOS versions",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/whatsapp-blocks-logins-on-iphones-running-older-ios-versions/",
-          "date": "2026-12-02",
-          "image": "https://www.bleepstatic.com/content/hl-images/2026/12/02/WhatsApp_green.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-12-01-fbi-faux-investisseurs-startups-crypto",
-      "title": "FBI : de faux investisseurs européens courtisent des fondateurs de startups pendant des mois pour vider leurs portefeuilles de cryptomonnaies",
-      "created": "2026-12-01T19:10:00+00:00",
-      "updated": "2026-12-02T11:30:00+00:00",
-      "version": 2,
-      "resume": "Le FBI alerte sur des criminels se faisant passer pour des investisseurs européens en capital-risque, qui gagnent pendant des mois la confiance de fondateurs de startups technologiques américaines puis volent leurs cryptomonnaies [1, 2].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Repérage des fondateurs via des données publiques de conférences d'investissement et de sites web, puis courriels non sollicités de faux investisseurs européens [1, 2]."
-        },
-        {
-          "etape": "Mise en confiance",
-          "texte": "Plusieurs mois de négociation avec accords de confidentialité, contrats ou lettres d'intention, puis voyage en Europe, généralement à Amsterdam ou Barcelone, pour finaliser [1, 2]."
-        },
-        {
-          "etape": "Demande de garantie",
-          "texte": "Preuve de fonds en cryptomonnaies exigée, d'au moins 10 % de l'investissement, sous prétexte de compte séquestre ou de vérification de liquidité [1, 2]."
-        },
-        {
-          "etape": "Vol des fonds",
-          "texte": "Clés privées transmises, fonds transférés vers un portefeuille des criminels ou portefeuilles reliés à des sites malveillants → comptes vidés, puis les criminels disparaissent [1, 2]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Faux investisseurs européens",
-            "note": ""
-          },
-          {
-            "id": "mail",
-            "type": "messagerie",
-            "zone": "victime",
-            "nom": "Boîte mail du fondateur",
-            "note": ""
-          },
-          {
-            "id": "usr",
-            "type": "utilisateur",
-            "zone": "victime",
-            "nom": "Fondateur de startup",
-            "note": "Rencontré en Europe"
-          },
-          {
-            "id": "site",
-            "type": "application",
-            "zone": "internet",
-            "nom": "Sites malveillants",
-            "note": ""
-          },
-          {
-            "id": "wal",
-            "type": "donnees",
-            "zone": "victime",
-            "nom": "Portefeuilles de cryptomonnaies",
-            "note": "Vidés"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "mail",
-            "etape": 1,
-            "texte": "Courriels non sollicités"
-          },
-          {
-            "de": "mail",
-            "vers": "usr",
-            "etape": 2,
-            "texte": "Négociation pendant plusieurs mois"
-          },
-          {
-            "de": "usr",
-            "vers": "att",
-            "etape": 4,
-            "texte": "Clés privées transmises"
-          },
-          {
-            "de": "usr",
-            "vers": "site",
-            "etape": 4,
-            "texte": "Portefeuilles reliés à des sites malveillants"
-          },
-          {
-            "de": "wal",
-            "vers": "att",
-            "etape": 4,
-            "texte": "Fonds transférés, comptes vidés"
-          }
-        ]
-      },
-      "limites": "Les sources ne précisent ni le nombre de victimes, ni les montants volés, ni l'identité des criminels [1, 2].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Criminels non identifiés se faisant passer pour des investisseurs européens en capital-risque, avec faux sites d'investissement et biographies falsifiées [1, 2]"
-      ],
-      "cibles": [
-        "Fondateurs de startups technologiques aux États-Unis [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "FBI",
-          "definition": "Federal Bureau of Investigation : police fédérale américaine"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "Tech startup founders get FBI warning about emerging crypto theft scam",
-          "site": "The Record",
-          "url": "https://therecord.media/tech-startup-founders-crypto-scam-fbi-warning",
-          "date": "2026-12-01",
-          "image": "https://cms.therecord.media/uploads/handshake_getty_images_9_N_Yi023w_Loc_unsplash_7c515fb9ec.jpg"
-        },
-        {
-          "titre": "FBI warns of scammers impersonating European venture capitalists",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/fbi-warns-us-startups-of-scammers-impersonating-european-venture-capitalists/",
-          "date": "2026-12-02",
-          "image": "https://www.bleepstatic.com/content/hl-images/2026/10/15/FBI-headpic.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-12-01-canada-nexcol-permis-exportation",
-      "title": "Canada : le système NEXCOL de permis d'exportation militaire piraté, environ 125 000 documents touchés",
-      "created": "2026-12-01T08:20:00+00:00",
-      "updated": "2026-12-02T12:08:02+00:00",
-      "version": 4,
-      "resume": "Le système canadien NEXCOL, qui gère les permis d'exportation de biens militaires et stratégiques, a été piraté [1, 3] ; le ministre de la Défense confirme un vol de données et environ 125 000 documents sont touchés [4].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Non précisé par les sources [1, 2, 3, 4]."
-        },
-        {
-          "etape": "Découverte de l'intrusion",
-          "texte": "Activité non autorisée détectée depuis plusieurs semaines sur les réseaux du gouvernement ; intrusion dans le système de permis d'exportation découverte le 25 novembre [1, 2, 3, 4]."
-        },
-        {
-          "etape": "Mise hors ligne",
-          "texte": "Le ministère des Affaires étrangères met NEXCOL hors ligne [1, 2, 3] ; tous ses services sont rétablis le 28 novembre, après application de protections et tests [3]."
-        },
-        {
-          "etape": "Vol de données",
-          "texte": "Vol de données confirmé par le ministre de la Défense ; environ 125 000 documents du système de permis d'exportation touchés, selon la ministre Anita Anand [4]."
-        },
-        {
-          "etape": "Information des personnes touchées",
-          "texte": "Le 30 novembre, la ministre demande de contacter les utilisateurs concernés [3] ; environ 4 600 personnes et organisations touchées ont été informées [4]."
-        },
-        {
-          "etape": "Coupures préventives",
-          "texte": "Le gouvernement prévient que des sites publics pourraient être coupés pour installer des correctifs [2, 3] ; plusieurs sites, dont un de recrutement militaire, ont été fermés temporairement [4]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "nex",
-            "type": "application",
-            "zone": "victime",
-            "nom": "Système NEXCOL",
-            "note": "Hors ligne puis rétabli"
-          },
-          {
-            "id": "doc",
-            "type": "donnees",
-            "zone": "victime",
-            "nom": "Documents de permis d'exportation",
-            "note": "Environ 125 000 touchés"
-          },
-          {
-            "id": "usr",
-            "type": "utilisateur",
-            "zone": "victime",
-            "nom": "Personnes et organisations touchées",
-            "note": "Environ 4 600"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "nex",
-            "etape": 1,
-            "texte": "Accès initial non précisé"
-          },
-          {
-            "de": "nex",
-            "vers": "doc",
-            "etape": 4,
-            "texte": "Données volées"
-          },
-          {
-            "de": "doc",
-            "vers": "usr",
-            "etape": 5,
-            "texte": "Personnes et organisations touchées informées"
-          }
-        ]
-      },
-      "limites": "Les sources ne décrivent ni le vecteur d'accès, ni les éléments justifiant le soupçon d'outils d'IA [1, 2, 3, 4] ; on ignore si des données de recrutement militaire ont été volées [4].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Non identifiés ; selon la ministre, l'activité semble due à des attaquants utilisant des outils d'IA [1, 4]"
-      ],
-      "cibles": [
-        "Affaires mondiales Canada, le ministère des Affaires étrangères, et son système NEXCOL de permis d'exportation [1, 3]",
-        "Environ 4 600 personnes et organisations touchées, toutes informées [4]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "NEXCOL",
-          "definition": "New Export Controls Online : système canadien en ligne de permis d'exportation"
-        },
-        {
-          "sigle": "IA",
-          "definition": "Intelligence artificielle"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "Hackers Breach Canada's Military Export Permit System in Suspected AI-Assisted Attack",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html",
-          "date": "2026-12-01",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiuqNvzyG8EMb9y8dfQ6r3_UZ4Cn4uxU49w2sxcKzTf_WNXFY83OxFd10cvvYbwfENTgADaonT0B1jQlyqBGqXAMqNB4RvPb4DyFOa76OCM1RBdwW8fc6ydL-Jn1nN4WjtmVzC_etlvN4FszJPYXNIE7apZvJ9CsGPAr2dGqTC-oVZp37h2ozVhmzX2Iy8/s1700-nu-rw-lo-l85-e365/canada.jpg"
-        },
-        {
-          "titre": "Canadian Government Detects Suspected AI-Assisted Cyberattack, Warns Some Services May Go Offline",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/canadian-government-detects-suspected-ai-assisted-cyberattack-warns-some-services-may-go-offline/",
-          "date": "2026-12-01",
-          "image": "https://www.securityweek.com/wp-content/uploads/2024/10/Canada.jpeg"
-        },
-        {
-          "titre": "Canada says AI-driven attack breached its export permit system",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/canada-says-ai-driven-attack-breached-its-export-permit-system/",
-          "date": "2026-12-01",
-          "image": "https://www.bleepstatic.com/content/hl-images/2026/12/01/canada.jpg"
-        },
-        {
-          "titre": "Canada Confirms Government Data Stolen in Cyberattack as Carney Warns of AI Threat",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/canada-confirms-government-data-stolen-in-cyberattack-as-carney-warns-of-ai-threat/",
-          "date": "2026-12-02",
-          "image": "https://www.securityweek.com/wp-content/uploads/2026/12/Canada.jpeg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
       "id": "2026-11-30-retraites-alabama-portail-coupe",
       "title": "Retraites de l'Alabama : le portail des affiliés coupé par précaution après une tentative de cyberattaque",
       "created": "2026-11-30T18:07:15+00:00",
@@ -2213,149 +2767,6 @@
           "url": "https://therecord.media/cyberattacks-at-cook-county-circuit-court-alabama-pension-site",
           "date": "2026-12-01",
           "image": "https://cms.therecord.media/uploads/Gavel_ad24c2dc81.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-12-01-tzrat-android-roumanie-emirats",
-      "title": "TZRat : un faux Chrome pour Android espionne des téléphones en Roumanie et aux Émirats arabes unis",
-      "created": "2026-12-01T17:30:00+00:00",
-      "updated": "2026-12-02T10:30:00+00:00",
-      "version": 2,
-      "resume": "ESET a révélé TZRat, un logiciel malveillant Android qui prend le contrôle des téléphones et diffuse leur écran, utilisé fin septembre et début octobre 2026 en Roumanie et aux Émirats arabes unis dans un but financier [1, 2].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Fausse application Chrome affichant un faux écran de chargement de Chrome [1, 2], jamais proposée sur Google Play ; mode de diffusion inconnu [1, 2]."
-        },
-        {
-          "etape": "Obtention de droits",
-          "texte": "Accessibilité accordée par la victime → capture d'identifiants, manipulation de l'écran, activation du mode développeur et du débogage USB [2]."
-        },
-        {
-          "etape": "Prise de contrôle",
-          "texte": "Débogage sans fil ADB activé puis appairé par le malware lui-même → commandes shell, appuis sur l'écran et diffusion de l'écran via scrcpy [2]."
-        },
-        {
-          "etape": "Persistance",
-          "texte": "ADB ouvert sur le port 5555, relayé vers le serveur de l'attaquant et maintenu après redémarrage ; son silencieux en boucle → application non arrêtée par le système [2]."
-        },
-        {
-          "etape": "Espionnage",
-          "texte": "Plus de 100 commandes reçues par WebSocket : audio, photos, localisation, captures d'écran, frappes clavier, code de verrouillage, déverrouillage à distance [1, 2]."
-        },
-        {
-          "etape": "Blocage de la désinstallation",
-          "texte": "Droits d'administrateur de l'appareil activés et fenêtres de désinstallation annulées automatiquement → suppression empêchée [1, 2]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant présumé sinophone",
-            "note": ""
-          },
-          {
-            "id": "srv",
-            "type": "serveur",
-            "zone": "internet",
-            "nom": "Serveur de l'attaquant",
-            "note": "Liaison WebSocket"
-          },
-          {
-            "id": "tel",
-            "type": "postes",
-            "zone": "victime",
-            "nom": "Téléphones Android",
-            "note": "Roumanie, Émirats"
-          },
-          {
-            "id": "don",
-            "type": "donnees",
-            "zone": "victime",
-            "nom": "Données du téléphone",
-            "note": "Audio, photos, codes"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "tel",
-            "etape": 1,
-            "texte": "Fausse application installée, diffusion inconnue"
-          },
-          {
-            "de": "tel",
-            "vers": "srv",
-            "etape": 3,
-            "texte": "Écran diffusé via scrcpy"
-          },
-          {
-            "de": "tel",
-            "vers": "srv",
-            "etape": 4,
-            "texte": "Port ADB 5555 relayé vers le serveur"
-          },
-          {
-            "de": "srv",
-            "vers": "tel",
-            "etape": 5,
-            "texte": "Plus de 100 commandes"
-          },
-          {
-            "de": "tel",
-            "vers": "don",
-            "etape": 5,
-            "texte": "Audio, photos, frappes, code de verrouillage collectés"
-          }
-        ]
-      },
-      "limites": "Les sources ne précisent ni le mode de diffusion de l'application ni le nombre d'appareils infectés [1, 2].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Auteurs présumés de langue chinoise, motivés par l'argent, attribution de confiance moyenne selon ESET [1]",
-        "Lien possible avec DarkSword, kit d'exploitation visant les iPhone : panneaux d'administration sur la même adresse IP, sans preuve concluante [1, 2]"
-      ],
-      "cibles": [
-        "Utilisateurs d'Android en Roumanie et aux Émirats arabes unis ; le logiciel semble conçu pour une cible bien plus large [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "ESET",
-          "definition": "Éditeur de logiciels de sécurité informatique"
-        },
-        {
-          "sigle": "IP",
-          "definition": "Internet Protocol : adresse identifiant une machine sur un réseau"
-        },
-        {
-          "sigle": "ADB",
-          "definition": "Android Debug Bridge : outil de débogage permettant de piloter un téléphone Android"
-        },
-        {
-          "sigle": "USB",
-          "definition": "Universal Serial Bus : connexion filaire standard des appareils"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "Suspected Chinese-speaking hackers spy on Android phones in Romania, UAE",
-          "site": "The Record",
-          "url": "https://therecord.media/android-malware-chinese-speaking-hackers-financial-motvation",
-          "date": "2026-12-01",
-          "image": "https://cms.therecord.media/uploads/galaxy_S26_dr_failov_s_U_Szyx0_Zbs_U_unsplash_d422fafe1f.jpg"
-        },
-        {
-          "titre": "New TZRat Android Malware Silently Hijacks Phones and Streams Victims' Screens",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/12/new-tzrat-android-malware-silently.html",
-          "date": "2026-12-02",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjgJl3rM_bHtJyzcomS0uisFxCWh3NUs1IekcNq9hxNJWXaWj7Ci2dneo8zYcXBxDolyEloNdHFrE2AvqPj4V0ipQBbiiw6y71CxuYh5hr8P-nr8-sN7uKQ3SyqQEh8NTbiJ2jCaKb4YmLy7Um9OBK_Xv3tnk6Q4beCab_MCT2zXh0nXEigMfg_67n8yeq3/s1700-nu-rw-lo-l85-e365/android-debug.jpg"
         }
       ]
     },
@@ -7911,227 +8322,6 @@
           "url": "https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html",
           "date": "2026-11-26",
           "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgquhPuqGJrSE3xNpn5ZUELVAv-Y7qXqkHgpw7nbVqCay4gyraYO5NNE12rAGzuqk_zhreNwcyzjZf3vZZB5C4teohyuppUP-JlP41PQiLu-hGEFCsqMZO0T6MoaVk-uY818yaTaiJaX-d2O0h0RER22knXbUQc7qnwIcVbleLQrEspMQ8btNa4Q9mFrmue/s1700-nu-rw-lo-l85-e365/gitcat.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-11-26-kev-mitel-xen-orchestra-juniper",
-      "title": "Mitel MiCollab : failles exploitées avant correctif pour voler des données, et autres failles ajoutées au catalogue de la CISA",
-      "created": "2026-11-26T08:08:05+00:00",
-      "updated": "2026-12-02T17:07:37+00:00",
-      "version": 4,
-      "resume": "Des attaquants non identifiés ont exploité des failles de Mitel MiCollab avant l'avis de Mitel pour voler des informations commerciales [2] ; l'agence française CERT-FR signale plusieurs compromissions [4]. La CISA a ajouté d'autres failles exploitées à son catalogue [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Exploitation de failles de Mitel MiCollab avant l'avis de l'éditeur → commandes exécutées sur le serveur 12 minutes après la première requête [2]."
-        },
-        {
-          "etape": "Élévation de privilèges",
-          "texte": "Droits root obtenus en moins d'une demi-heure, puis collecte d'identifiants supplémentaires [2]."
-        },
-        {
-          "etape": "Déplacement dans le réseau",
-          "texte": "Accès rapide à l'infrastructure d'identité, puis aux serveurs internes de sauvegarde et de bases de données environ 20 heures après la première requête [2]."
-        },
-        {
-          "etape": "Vol de données",
-          "texte": "Vol d'informations commerciales sensibles, dans ce qui pourrait être une campagne d'extorsion selon les chercheurs [2]."
-        },
-        {
-          "etape": "Faille Xen Orchestra",
-          "texte": "Jeton contenant un objet JSON vide envoyé à Xen Orchestra → actions avec droits administrateur, sans authentification [1]."
-        },
-        {
-          "etape": "Faille Juniper",
-          "texte": "Identifiant « salt minion » forgé envoyé au service AutomatedProvisioner de Juniper Session Smart → commandes exécutées en root à distance [1, 3]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": "Non identifié"
-          },
-          {
-            "id": "mit",
-            "type": "serveur",
-            "zone": "victime",
-            "nom": "Serveur Mitel MiCollab",
-            "note": "Droits root obtenus"
-          },
-          {
-            "id": "idn",
-            "type": "annuaire",
-            "zone": "victime",
-            "nom": "Infrastructure d'identité",
-            "note": ""
-          },
-          {
-            "id": "sav",
-            "type": "donnees",
-            "zone": "victime",
-            "nom": "Serveurs de sauvegarde et bases",
-            "note": "Atteints après 20 heures"
-          },
-          {
-            "id": "xo",
-            "type": "serveur",
-            "zone": "victime",
-            "nom": "Xen Orchestra",
-            "note": "Droits administrateur"
-          },
-          {
-            "id": "jun",
-            "type": "passerelle",
-            "zone": "victime",
-            "nom": "Juniper Session Smart",
-            "note": "Commandes en root"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "mit",
-            "etape": 1,
-            "texte": "Failles MiCollab exploitées, commandes exécutées"
-          },
-          {
-            "de": "mit",
-            "vers": "idn",
-            "etape": 3,
-            "texte": "Accès à l'infrastructure d'identité"
-          },
-          {
-            "de": "mit",
-            "vers": "sav",
-            "etape": 3,
-            "texte": "Accès aux sauvegardes et bases de données"
-          },
-          {
-            "de": "att",
-            "vers": "xo",
-            "etape": 5,
-            "texte": "Jeton à objet JSON vide, authentification contournée"
-          },
-          {
-            "de": "att",
-            "vers": "jun",
-            "etape": 6,
-            "texte": "Identifiant salt minion forgé"
-          }
-        ]
-      },
-      "limites": "Les sources ne précisent pas quelle faille Mitel a servi à entrer, ni qui sont les victimes signalées par le CERT-FR ; Danfoss ne confirme pas l'exploitation de ses failles [1, 2, 4].",
-      "cves": [
-        {
-          "id": "CVE-2026-133275",
-          "explication": "Mitel MiCollab : téléversement de fichiers arbitraires sur le système, CVSS 5,3 [1]."
-        },
-        {
-          "id": "CVE-2026-133303",
-          "explication": "Mitel MiCollab : injection XML permettant d'exécuter des commandes dans le contexte du système, CVSS 9,0 [1]."
-        },
-        {
-          "id": "CVE-2026-133311",
-          "explication": "Mitel MiCollab : accès non autorisé à des informations sensibles, CVSS 5,9 [1]."
-        },
-        {
-          "id": "CVE-2026-133323",
-          "explication": "Mitel MiCollab : injection de commandes permettant d'exécuter des commandes dans le contexte du système, CVSS 10,0 [1]."
-        },
-        {
-          "id": "CVE-2026-133324",
-          "explication": "Mitel MiCollab : contournement d'authentification permettant des actions non autorisées dans l'application, CVSS 5,3 [1]."
-        },
-        {
-          "id": "CVE-2026-133469",
-          "explication": "Vates Xen Orchestra : jeton contenant un objet JSON vide permettant, sans authentification, des actions administrateur, CVSS 9,8 [1]."
-        },
-        {
-          "id": "CVE-2026-103406",
-          "explication": "Juniper Session Smart Conductor et Router : injection de commandes système dans le service AutomatedProvisioner permettant d'exécuter des commandes en root à distance, CVSS 9,8, corrigée le 28 octobre [1, 3]."
-        },
-        {
-          "id": "CVE-2023-25914",
-          "explication": "Danfoss AK-SM 800A, contrôleur de réfrigération : traversée de répertoires permettant de lire des fichiers système, CVSS 8,8 [1]."
-        },
-        {
-          "id": "CVE-2023-25915",
-          "explication": "Danfoss AK-SM 800A : validation insuffisante des entrées permettant d'exécuter des commandes à distance, CVSS 9,9 [1]."
-        },
-        {
-          "id": "CVE-2025-41450",
-          "explication": "Danfoss AK-SM 800A : authentification défaillante exposant adresses internes, noms d'utilisateurs et de magasins, CVSS 8,5 [1]."
-        }
-      ],
-      "mitre": [],
-      "acteurs": [
-        "Attaquant non identifié ; son infrastructure communiquait avec deux services commerciaux d'intelligence artificielle, usage exact indéterminé selon Accenture [2]"
-      ],
-      "cibles": [
-        "Deux victimes non nommées utilisant Mitel MiCollab, dont l'une avec un serveur en contact avec l'infrastructure des attaquants depuis le 9 novembre [2]",
-        "Utilisateurs de Vates Xen Orchestra, Juniper Session Smart et Danfoss AK-SM 800A ; victimes non précisées [1]",
-        "Au moins un cas d'exploitation de la faille Juniper signalé à l'équipe de sécurité de Juniper, victime non nommée [3]",
-        "Plusieurs compromissions exploitant les failles MiCollab connues du CERT-FR, victimes non précisées ; versions antérieures à 10.3.0.18 touchées [4]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "CISA",
-          "definition": "Agence américaine de cybersécurité et de sécurité des infrastructures"
-        },
-        {
-          "sigle": "JSON",
-          "definition": "Format texte d'échange de données structurées"
-        },
-        {
-          "sigle": "XML",
-          "definition": "Langage de balisage pour structurer des données"
-        },
-        {
-          "sigle": "CVSS",
-          "definition": "Common Vulnerability Scoring System : note de gravité d'une faille sur 10"
-        },
-        {
-          "sigle": "AK-SM",
-          "definition": "Gamme de contrôleurs de supervision de réfrigération de Danfoss"
-        },
-        {
-          "sigle": "CERT-FR",
-          "definition": "Centre gouvernemental français de veille, d'alerte et de réponse aux attaques informatiques"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "Hackers Exploit 10 Vulnerabilities Across Mitel, Juniper, Vates, and Danfoss Products",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/11/hackers-exploit-10-vulnerabilities.html",
-          "date": "2026-11-26",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEht82Zul6A6D_rTYZuOr0QQWkA4p8kQXRI-4qAYhdGBdTR0ZNzlHkHCiz3eSv5wm9Gq1rADX0CIEBUu08HBUbWd4fVKtL6f7UrWcaa_nVetYt0DyPj2-f_yM80HEIUbuy57mpftPYHHp1FKCNXvkDnFtsj-V5PWGUvWiNL38OKY3EIKUwKHuoKsIc4oSXeC/s1700-nu-rw-lo-l85-e365/mitel.jpg"
-        },
-        {
-          "titre": "Mitel MiCollab Zero-Days Exploited in Suspected AI-Assisted Attacks",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/mitel-micollab-zero-days-exploited-in-suspected-ai-assisted-attacks/",
-          "date": "2026-11-26",
-          "image": "https://www.securityweek.com/wp-content/uploads/2026/11/Mitel.jpeg"
-        },
-        {
-          "titre": "Critical Juniper Session Smart Conductor Flaw Exploited in Attacks",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/critical-juniper-session-smart-conductor-flaw-exploited-in-attacks/",
-          "date": "2026-11-26",
-          "image": "https://www.securityweek.com/wp-content/uploads/2025/01/Juniper-Networks.jpeg"
-        },
-        {
-          "titre": "Multiples vulnérabilités dans Mitel MiCollab (02 décembre 2026)",
-          "site": "CERT-FR",
-          "url": "https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-018/",
-          "date": "2026-12-02"
         }
       ]
     },
@@ -58343,243 +58533,6 @@
           "url": "https://www.securityweek.com/cisco-warns-of-exploited-secure-email-gateway-vulnerability/",
           "date": "2026-10-15",
           "image": "https://www.securityweek.com/wp-content/uploads/2026/06/Cisco-network-switch-exploit.webp"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-14-palo-alto-pan-os-zero-day",
-      "title": "PAN-OS de Palo Alto Networks : faille zero-day exploitée sur l'interface de gestion des pare-feu",
-      "created": "2026-10-14T23:07:48+00:00",
-      "updated": "2026-10-15T07:20:00+00:00",
-      "version": 2,
-      "resume": "Palo Alto Networks a corrigé la faille zero-day CVE-2026-0322 de PAN-OS, exploitée de façon « très limitée » contre l'interface de gestion de pare-feu [1, 2, 3].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Attaquant authentifié disposant d'un accès réseau à l'interface de gestion de PAN-OS ; l'origine de l'authentification n'est pas mentionnée [1, 2, 3]."
-        },
-        {
-          "etape": "Exploitation de la faille",
-          "texte": "Exploitation de CVE-2026-0322 dans l'interface de gestion → exécution de code en tant que root sur le pare-feu, sans configuration particulière requise [1, 2, 3]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "fw",
-            "type": "passerelle",
-            "zone": "victime",
-            "nom": "Pare-feu PAN-OS",
-            "note": "Interface de gestion"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "fw",
-            "etape": 1,
-            "texte": "Identifiants existants, accès à l'interface de gestion"
-          },
-          {
-            "de": "att",
-            "vers": "fw",
-            "etape": 2,
-            "texte": "Exploitation de CVE-2026-0322, code exécuté en root"
-          }
-        ]
-      },
-      "limites": "Les sources ne disent ni qui est l'acteur, ni quelles victimes sont touchées, ni ce que les attaquants ont fait après la prise de contrôle [1, 2, 3]. Des adresses liées aux tentatives sont publiées [2].",
-      "cves": [
-        {
-          "id": "CVE-2026-0322",
-          "explication": "PAN-OS, interface de gestion : exécution de code à distance par un attaquant authentifié, zero-day exploité, gravité élevée (score 8,6) [1, 2, 3]."
-        }
-      ],
-      "mitre": [],
-      "acteurs": [],
-      "cibles": [
-        "Pare-feu PA-Series et VM-Series, appareils Panorama virtuels et M-Series [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "PAN-OS",
-          "definition": "Système d'exploitation des pare-feu de Palo Alto Networks"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "Palo Alto Networks warns of PAN-OS RCE flaw exploited in attacks",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/palo-alto-networks-warns-of-pan-os-rce-flaw-exploited-in-attacks/",
-          "date": "2026-10-14",
-          "image": "https://www.bleepstatic.com/content/hl-images/2024/10/09/Palo-Alto-Networks.jpg"
-        },
-        {
-          "titre": "Palo Alto Networks Patches PAN-OS Authenticated RCE Flaw Amid Active Exploitation",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/10/palo-alto-networks-patches-pan-os.html",
-          "date": "2026-10-15",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj4G5JAIF-hCnKf9QyWLzWIWxTrUIjqshujDHf0-_9m84O9f4S0Z-IQ4Jg-T11Ph_rwZvzsFU8Z-pI3uRsnvPSE-FK_VtrUx0pNZgHKf3PuMJCQmwopiE5hyMRSObeV7_VSrF7WC_iiG9T8wMNivOOBC12F7bLK8WI-MNjCffolAJnnhk-X-v1ecxwYtrQz/s1700-nu-rw-lo-l85-e365/palo.jpg"
-        },
-        {
-          "titre": "Palo Alto Networks Patches PAN-OS Zero-Day Exploited for Remote Code Execution",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/palo-alto-networks-patches-pan-os-zero-day-exploited-for-remote-code-execution/",
-          "date": "2026-10-15",
-          "image": "https://www.securityweek.com/wp-content/uploads/2024/11/Palo-Alto-Networks-zero-day.jpeg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-14-peerstitch-fortimanager-fortigate",
-      "title": "PEERSTITCH : implant dans des FortiGate après l'exploitation de FortiManager (CVE-2024-47575)",
-      "created": "2026-10-14T23:07:48+00:00",
-      "updated": "2026-10-14T23:07:48+00:00",
-      "version": 1,
-      "resume": "Intrusion de septembre 2024 chez un fournisseur de services gérés en télécommunications : CVE-2024-47575 exploitée sur un FortiManager, configurations de plus de 500 FortiGate exfiltrées, puis implant PEERSTITCH déployé [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Exploitation de CVE-2024-47575 sur un FortiManager (faux FortiGate enregistré) → archive de configuration de plus de 500 FortiGate exfiltrée, identifiants et clés privées compris [1]."
-        },
-        {
-          "etape": "Interception de trafic",
-          "texte": "Configurations de sniffer déployées sur des FortiGate → capture de trafic HTTP non chiffré, TFTP, RADIUS et LDAP [1]."
-        },
-        {
-          "etape": "Réutilisation d'identifiants",
-          "texte": "Brute-force des mots de passe administrateur et VPN extraits des configurations → sessions VPN ouvertes depuis des infrastructures externes [1]."
-        },
-        {
-          "etape": "Élévation de privilèges",
-          "texte": "Exploitation de CVE-2025-61624 depuis un compte administrateur → lecture et écriture de fichiers en root, dépôt du chargeur PEERSTITCH [1]."
-        },
-        {
-          "etape": "Implant en mémoire",
-          "texte": "PEERSTITCH injecté dans les démons miglogd et iked → aucun binaire persistant sur disque, validations de sécurité contournées pour certaines sessions VPN [1]."
-        },
-        {
-          "etape": "Contrôle et effacement",
-          "texte": "Requêtes ACME d'Apache mod_md routées vers l'infrastructure des attaquants → accès SSH à distance ; arrêt de miglogd et syslogd, journaux de plantage effacés [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "fm",
-            "type": "serveur",
-            "zone": "victime",
-            "nom": "FortiManager",
-            "note": "Faux FortiGate enregistré"
-          },
-          {
-            "id": "fg",
-            "type": "passerelle",
-            "zone": "victime",
-            "nom": "FortiGate (plus de 500)",
-            "note": "Implant PEERSTITCH"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "fm",
-            "etape": 1,
-            "texte": "Exploitation de CVE-2024-47575, configurations exfiltrées"
-          },
-          {
-            "de": "att",
-            "vers": "fg",
-            "etape": 3,
-            "texte": "Sessions VPN avec identifiants extraits"
-          },
-          {
-            "de": "att",
-            "vers": "fg",
-            "etape": 4,
-            "texte": "CVE-2025-61624, chargeur PEERSTITCH déposé"
-          }
-        ]
-      },
-      "limites": "Deux voies sont citées pour l'usurpation de FortiManager (CVE-2024-26009 ou matériel de confiance exfiltré), sans être tranchées. Aucune intrusion chez les clients n'a été examinée [1].",
-      "cves": [
-        {
-          "id": "CVE-2024-47575",
-          "explication": "FortiManager : exécution de commandes arbitraires à distance sans authentification via des requêtes forgées [1]."
-        },
-        {
-          "id": "CVE-2025-61624",
-          "explication": "FortiOS, moteur system.auto-script : traversée de chemin permettant à un administrateur de lire et écrire des fichiers arbitraires en root [1]."
-        }
-      ],
-      "mitre": [],
-      "acteurs": [
-        "CL-STA-0954, alias UNC5820 ; recoupements avec des acteurs étatiques suspectés, sans attribution ferme [1]"
-      ],
-      "cibles": [
-        "Fournisseur de services gérés en télécommunications ; plus de 500 FortiGate protégeant son infrastructure et celle de ses clients [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "VPN",
-          "definition": "Réseau privé virtuel : accès distant chiffré au réseau interne"
-        },
-        {
-          "sigle": "ACME",
-          "definition": "Protocole de gestion automatique de certificats, ici détourné pour joindre les attaquants"
-        },
-        {
-          "sigle": "SSH",
-          "definition": "Protocole d'accès à distance sécurisé à une machine"
-        },
-        {
-          "sigle": "HTTP",
-          "definition": "Protocole de communication du web"
-        },
-        {
-          "sigle": "RADIUS",
-          "definition": "Protocole d'authentification des accès réseau"
-        },
-        {
-          "sigle": "LDAP",
-          "definition": "Protocole d'interrogation d'un annuaire"
-        },
-        {
-          "sigle": "TFTP",
-          "definition": "Protocole simple de transfert de fichiers"
-        },
-        {
-          "sigle": "PEERSTITCH",
-          "definition": "Nom donné par Unit 42 au malware déployé sur les FortiGate"
-        },
-        {
-          "sigle": "UNC5820",
-          "definition": "Identifiant de suivi alternatif du groupe CL-STA-0954"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "Unit 42 Uncovers PEERSTITCH, a Stealthy FortiGate Implant",
-          "site": "Unit 42 (Palo Alto Networks)",
-          "url": "https://unit42.paloaltonetworks.com/fortimanager-cve-2024-47575-peerstitch-malware/",
-          "date": "2026-10-14",
-          "image": "https://unit42.paloaltonetworks.com/wp-content/uploads/2026/10/09_Vulnerabilities_1920x900.jpg"
         }
       ]
     }

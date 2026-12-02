@@ -2,6 +2,342 @@
   "stories": [
     {
       "schema": 3,
+      "id": "2026-11-27-pcloud-pass-adresses-exposees",
+      "title": "pCloud Pass : adresses email et copies chiffrées des données du gestionnaire consultées par des pirates",
+      "created": "2026-11-27T20:20:00+00:00",
+      "updated": "2026-12-02T16:30:00+00:00",
+      "version": 4,
+      "resume": "Des attaquants ont accédé aux systèmes du gestionnaire de mots de passe pCloud Pass : adresses email d'utilisateurs exposées et copies chiffrées des coffres consultées, sans les mots de passe maîtres selon l'éditeur [1, 3, 4].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources ; pCloud dit seulement avoir corrigé la vulnérabilité après l'incident [2, 4]."
+        },
+        {
+          "etape": "Accès aux données",
+          "texte": "Accès aux systèmes de pCloud Pass → adresses email visibles en clair et copies entièrement chiffrées des coffres, illisibles selon l'éditeur [1, 3, 4]."
+        },
+        {
+          "etape": "Tentatives de connexion",
+          "texte": "Tentatives de connexion aux comptes, selon l'éditeur ; des utilisateurs, même protégés par double authentification, ont reçu des alertes de nouvel appareil connecté [1, 2, 3]."
+        },
+        {
+          "etape": "Appareil inconnu",
+          "texte": "Un appareil nommé « pd » se connecte depuis des adresses IP de l'infrastructure de pCloud, deux au Luxembourg selon une source [2, 3]."
+        },
+        {
+          "etape": "Détection et arrêt",
+          "texte": "Incident détecté et arrêté en quelques heures le même jour, toutes les sessions actives déconnectées et autorités notifiées [4]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": ""
+          },
+          {
+            "id": "entree",
+            "type": "inconnu",
+            "zone": "victime",
+            "nom": "Point d'entrée inconnu",
+            "note": ""
+          },
+          {
+            "id": "mails",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Emails et coffres chiffrés",
+            "note": "Maîtres non compromis"
+          },
+          {
+            "id": "infra",
+            "type": "serveur",
+            "zone": "victime",
+            "nom": "Infrastructure pCloud au Luxembourg",
+            "note": "Deux adresses IP"
+          },
+          {
+            "id": "comptes",
+            "type": "application",
+            "zone": "victime",
+            "nom": "Comptes pCloud Pass",
+            "note": "Alertes nouvel appareil"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "entree",
+            "etape": 1,
+            "texte": "Accès non précisé"
+          },
+          {
+            "de": "entree",
+            "vers": "mails",
+            "etape": 2,
+            "texte": "Emails et copies chiffrées consultés"
+          },
+          {
+            "de": "att",
+            "vers": "comptes",
+            "etape": 3,
+            "texte": "Tentatives de connexion aux comptes"
+          },
+          {
+            "de": "infra",
+            "vers": "comptes",
+            "etape": 4,
+            "texte": "Connexions de l'appareil « pd »"
+          },
+          {
+            "de": "att",
+            "vers": "comptes",
+            "etape": 5,
+            "texte": "Sessions actives déconnectées par pCloud"
+          }
+        ]
+      },
+      "limites": "pCloud n'a pas indiqué comment les attaquants sont entrés [2] ni décrit la vulnérabilité corrigée [4]. Le nombre d'utilisateurs touchés n'est pas précisé [3, 4].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [],
+      "cibles": [
+        "Utilisateurs de pCloud Pass ; des personnes n'ayant jamais utilisé le service ont aussi reçu des alertes [1]",
+        "Selon pCloud, l'incident se limite à pCloud Pass et ne touche pas ses services de stockage en ligne [2, 3]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "IP",
+          "definition": "Internet Protocol : adresse numérique identifiant une machine sur un réseau"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "pCloud confirms password manager hack after suspicious login alerts",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/pcloud-confirms-password-manager-hack-after-suspicious-login-alerts/",
+          "date": "2026-11-27",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/11/27/pcloud-logo.jpg"
+        },
+        {
+          "titre": "pCloud Password Manager Hit by Cyber Attack Involving Email Address Exposure and Login Attempts",
+          "site": "The Hacker News",
+          "url": "https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html",
+          "date": "2026-11-28",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEizySCkvtf5mXH_3zoxzuk-QyEdUnYmspglEsVYdqRITloUFrUDZCQJcwtQG09teFmXo2IJOknOQb7CXhUpjKjGnadD6TuOIvVWIoWmKcaxb8-1uwf-3AiXZPYCFf2RzDkHNZ06d2Q5OS6AcCV7JHjTACCJH2f5aipC8vllpOwj1dSBYQJtqJ_wDc5nXQwU/s1700-nu-rw-lo-l85-e365/pcloud.jpg"
+        },
+        {
+          "titre": "pCloud Says Hackers Accessed Encrypted Password Manager Data",
+          "site": "SecurityWeek",
+          "url": "https://www.securityweek.com/pcloud-says-hackers-accessed-encrypted-password-manager-data/",
+          "date": "2026-11-30",
+          "image": "https://www.securityweek.com/wp-content/uploads/2026/09/cloud-load-balancer-Netscaler-application-delivery.jpeg"
+        },
+        {
+          "titre": "pCloud confirms hackers accessed encrypted password vaults",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/pcloud-confirms-hackers-accessed-encrypted-password-vaults/",
+          "date": "2026-12-02",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/12/02/pcloud.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-12-02-idscan-net-permis-nexus",
+      "title": "IDScan.net : un accès non autorisé à son cloud expose plus de 153 millions de permis de conduire, revendus sur Nexus",
+      "created": "2026-12-02T16:30:00+00:00",
+      "updated": "2026-12-02T16:30:00+00:00",
+      "version": 1,
+      "resume": "Un tiers non autorisé a accédé au cloud d'IDScan.net, spécialiste de la vérification d'identité, exposant des scans de plus de 153 millions de permis de conduire américains et canadiens [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1]."
+        },
+        {
+          "etape": "Accès au cloud",
+          "texte": "Accès à une partie de l'environnement cloud d'IDScan.net entre le 4 avril et le 2 septembre 2026 [1]."
+        },
+        {
+          "etape": "Vol de données",
+          "texte": "Images de documents d'identité siphonnées en temps réel depuis IDScan.net, selon KrebsOnSecurity [1]."
+        },
+        {
+          "etape": "Revente",
+          "texte": "Scans d'identité de plus de 170 millions de personnes en Amérique du Nord vendus sur le service Nexus, qui a ensuite disparu [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Tiers non autorisé",
+            "note": ""
+          },
+          {
+            "id": "cloud",
+            "type": "cloud",
+            "zone": "victime",
+            "nom": "Cloud d'IDScan.net",
+            "note": ""
+          },
+          {
+            "id": "scans",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Scans de permis de conduire",
+            "note": "Plus de 153 millions"
+          },
+          {
+            "id": "nexus",
+            "type": "application",
+            "zone": "internet",
+            "nom": "Service Nexus",
+            "note": "Revente des scans"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "cloud",
+            "etape": 2,
+            "texte": "Accès non autorisé d'avril à septembre 2026"
+          },
+          {
+            "de": "cloud",
+            "vers": "scans",
+            "etape": 3,
+            "texte": "Images siphonnées en temps réel"
+          },
+          {
+            "de": "scans",
+            "vers": "nexus",
+            "etape": 4,
+            "texte": "Scans mis en vente"
+          }
+        ]
+      },
+      "limites": "Les sources ne précisent ni comment le tiers non autorisé est entré, ni son identité, ni celle du propriétaire de Nexus [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Tiers non autorisé non identifié ; le service Nexus a disparu sans explication [1]"
+      ],
+      "cibles": [
+        "Titulaires de permis de conduire aux États-Unis et au Canada [1]",
+        "Des permis du secrétaire à la Défense Pete Hegseth et d'un haut responsable du FBI figuraient sur Nexus [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "FBI",
+          "definition": "Federal Bureau of Investigation : police fédérale américaine"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Lawmakers Probe Data Security at ID Verification Firms",
+          "site": "Krebs on Security",
+          "url": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/",
+          "date": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-12-02-kyiv-distributeur-electricite-site-defigure",
+      "title": "Kyiv : le site du distributeur d'électricité défiguré par des hacktivistes prorusses pendant les coupures de courant",
+      "created": "2026-12-02T16:30:00+00:00",
+      "updated": "2026-12-02T16:30:00+00:00",
+      "version": 1,
+      "resume": "Le site du distributeur d'électricité de Kyiv, que les habitants consultent pour suivre les coupures, a été rendu temporairement indisponible et défiguré ; l'Ukraine attribue l'attaque à des pirates russes [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1]."
+        },
+        {
+          "etape": "Défiguration",
+          "texte": "Page d'accueil remplacée par une image de propagande et un lien vers la chaîne Telegram de Matryoshka 424 ; bannière au nom du groupe affichée puis retirée [1]."
+        },
+        {
+          "etape": "Indisponibilité",
+          "texte": "Site temporairement indisponible, sans signe d'effet sur la distribution d'électricité elle-même [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant (pirates russes)",
+            "note": ""
+          },
+          {
+            "id": "site",
+            "type": "application",
+            "zone": "victime",
+            "nom": "Site du distributeur d'électricité",
+            "note": "Page d'accueil défigurée"
+          },
+          {
+            "id": "hab",
+            "type": "utilisateur",
+            "zone": "internet",
+            "nom": "Habitants de Kyiv",
+            "note": "Suivi des coupures"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "site",
+            "etape": 2,
+            "texte": "Image de propagande et lien Telegram du groupe"
+          },
+          {
+            "de": "site",
+            "vers": "hab",
+            "etape": 3,
+            "texte": "Site temporairement indisponible"
+          }
+        ]
+      },
+      "limites": "Le distributeur n'a pas donné les détails techniques de l'attaque ni dit si des données clients ont été compromises [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Matryoshka 424, alliance hacktiviste prorusse active depuis avril 2024, dont la chaîne Telegram figurait sur la page défigurée [1]",
+        "Le Centre ukrainien de lutte contre la désinformation attribue l'attaque à des pirates russes [1]"
+      ],
+      "cibles": [
+        "DTEK Kyiv Electricity Networks, distributeur d'électricité de Kyiv [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "DTEK",
+          "definition": "Nom de l'entreprise de distribution d'électricité de Kyiv visée"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Russian hackers target Kyiv electric utility website amid widespread power outages",
+          "site": "The Record",
+          "url": "https://therecord.media/russia-kyiv-cyberattack-electricity",
+          "date": "2026-12-02",
+          "image": "https://cms.therecord.media/uploads/Kyiv_electricity_1_a6d92e2c6f.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
       "id": "2026-12-02-proliance-surgeons-payouts-king",
       "title": "Proliance Surgeons : une fuite touche 1,69 million de personnes, le groupe de rançongiciel Payouts King revendique 6 To volés",
       "created": "2026-12-02T14:30:00+00:00",
@@ -4080,135 +4416,6 @@
           "url": "https://www.securityweek.com/sat-administrator-college-board-breached-in-ai-assisted-attack/",
           "date": "2026-11-30",
           "image": "https://www.securityweek.com/wp-content/uploads/2025/10/bank-finance-lender-credit-union-hack.jpeg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-11-27-pcloud-pass-adresses-exposees",
-      "title": "pCloud Pass : adresses email et copies chiffrées des données du gestionnaire consultées par des pirates",
-      "created": "2026-11-27T20:20:00+00:00",
-      "updated": "2026-11-30T19:10:00+00:00",
-      "version": 3,
-      "resume": "Le gestionnaire de mots de passe pCloud Pass a subi une cyberattaque : des adresses email d'utilisateurs ont été exposées [1, 2] et les attaquants ont pu accéder à des copies chiffrées des données, sans les mots de passe maîtres selon l'éditeur [3].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Non précisé par les sources [1, 2]."
-        },
-        {
-          "etape": "Accès aux données",
-          "texte": "Accès à un petit nombre d'adresses email d'utilisateurs et à des copies entièrement chiffrées des données pCloud Pass, mots de passe maîtres non compromis selon l'éditeur [1, 2, 3]."
-        },
-        {
-          "etape": "Tentatives de connexion",
-          "texte": "Tentatives de connexion aux comptes, selon l'éditeur ; des utilisateurs, même protégés par double authentification, ont reçu des alertes de nouvel appareil connecté [1, 2, 3]."
-        },
-        {
-          "etape": "Appareil inconnu",
-          "texte": "Un appareil nommé « pd » se connecte depuis des adresses IP de l'infrastructure de pCloud, deux au Luxembourg selon une source [2, 3]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "entree",
-            "type": "inconnu",
-            "zone": "victime",
-            "nom": "Point d'entrée inconnu",
-            "note": ""
-          },
-          {
-            "id": "mails",
-            "type": "donnees",
-            "zone": "victime",
-            "nom": "Emails et données chiffrées",
-            "note": "Maîtres non compromis"
-          },
-          {
-            "id": "infra",
-            "type": "serveur",
-            "zone": "victime",
-            "nom": "Infrastructure pCloud au Luxembourg",
-            "note": "Deux adresses IP"
-          },
-          {
-            "id": "comptes",
-            "type": "application",
-            "zone": "victime",
-            "nom": "Comptes pCloud Pass",
-            "note": "Alertes nouvel appareil"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "entree",
-            "etape": 1,
-            "texte": "Accès non précisé"
-          },
-          {
-            "de": "entree",
-            "vers": "mails",
-            "etape": 2,
-            "texte": "Emails et copies chiffrées consultés"
-          },
-          {
-            "de": "att",
-            "vers": "comptes",
-            "etape": 3,
-            "texte": "Tentatives de connexion aux comptes"
-          },
-          {
-            "de": "infra",
-            "vers": "comptes",
-            "etape": 4,
-            "texte": "Connexions de l'appareil « pd »"
-          }
-        ]
-      },
-      "limites": "pCloud n'a pas indiqué comment les attaquants sont entrés [2]. Le nombre d'utilisateurs touchés n'est pas précisé [3].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [],
-      "cibles": [
-        "Utilisateurs de pCloud Pass ; des personnes n'ayant jamais utilisé le service ont aussi reçu des alertes [1]",
-        "Selon pCloud, l'incident se limite à pCloud Pass et ne touche pas ses services de stockage en ligne [2, 3]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "IP",
-          "definition": "Internet Protocol : adresse numérique identifiant une machine sur un réseau"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "pCloud confirms password manager hack after suspicious login alerts",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/pcloud-confirms-password-manager-hack-after-suspicious-login-alerts/",
-          "date": "2026-11-27",
-          "image": "https://www.bleepstatic.com/content/hl-images/2026/11/27/pcloud-logo.jpg"
-        },
-        {
-          "titre": "pCloud Password Manager Hit by Cyber Attack Involving Email Address Exposure and Login Attempts",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html",
-          "date": "2026-11-28",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEizySCkvtf5mXH_3zoxzuk-QyEdUnYmspglEsVYdqRITloUFrUDZCQJcwtQG09teFmXo2IJOknOQb7CXhUpjKjGnadD6TuOIvVWIoWmKcaxb8-1uwf-3AiXZPYCFf2RzDkHNZ06d2Q5OS6AcCV7JHjTACCJH2f5aipC8vllpOwj1dSBYQJtqJ_wDc5nXQwU/s1700-nu-rw-lo-l85-e365/pcloud.jpg"
-        },
-        {
-          "titre": "pCloud Says Hackers Accessed Encrypted Password Manager Data",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/pcloud-says-hackers-accessed-encrypted-password-manager-data/",
-          "date": "2026-11-30",
-          "image": "https://www.securityweek.com/wp-content/uploads/2026/09/cloud-load-balancer-Netscaler-application-delivery.jpeg"
         }
       ]
     },
@@ -58437,240 +58644,6 @@
           "url": "https://therecord.media/brooklyn-da-server-takedowns-crypto-scam-russian-speakers",
           "date": "2026-10-14",
           "image": "https://cms.therecord.media/uploads/eric_gonzalez_brooklyn_da_1a04b6e52f.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-14-coree-nord-fermes-ordinateurs-it",
-      "title": "Corée du Nord : faux informaticiens employés par des entreprises américaines via des fermes d'ordinateurs portables",
-      "created": "2026-10-14T17:30:00+00:00",
-      "updated": "2026-10-14T20:30:00+00:00",
-      "version": 2,
-      "resume": "Des travailleurs informatiques nord-coréens se sont fait embaucher par plus de 70 employeurs américains sous de fausses identités. Le ministère de la Justice a inculpé 14 personnes et saisi environ 187 ordinateurs [1, 2].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Embauche par des entreprises américaines avec des identités volées, louées ou fabriquées → salaires réguliers, dont une partie est reversée au régime [1, 2]."
-        },
-        {
-          "etape": "Hébergement du matériel",
-          "texte": "Des facilitateurs américains hébergent les ordinateurs et installent un accès à distance, avec VPN et proxys → les travailleurs paraissent basés aux États-Unis [1, 2]."
-        },
-        {
-          "etape": "Détournement d'équipements",
-          "texte": "Faux rapports de vol, changements d'adresse et abus de rôles informatiques pour détourner les envois → ordinateurs de remplacement envoyés à une ferme [1, 2]."
-        },
-        {
-          "etape": "Sous-traitance du travail",
-          "texte": "Travail confié à des freelances d'Asie du Sud ou d'Afrique de l'Ouest qui passent les entretiens à leur place, selon le FBI [1]."
-        },
-        {
-          "etape": "Transfert des revenus",
-          "texte": "Les facilitateurs envoient les salaires vers des comptes contrôlés par la Corée du Nord [2]."
-        },
-        {
-          "etape": "Menaces",
-          "texte": "Menaces de violence physique contre d'anciens managers et leurs familles, pour exiger des paiements ou contraindre d'autres personnes [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Travailleurs nord-coréens",
-            "note": ""
-          },
-          {
-            "id": "ent",
-            "type": "inconnu",
-            "zone": "victime",
-            "nom": "Employeurs américains",
-            "note": "Plus de 70"
-          },
-          {
-            "id": "fer",
-            "type": "postes",
-            "zone": "victime",
-            "nom": "Ordinateurs chez facilitateurs",
-            "note": "Fermes"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "ent",
-            "etape": 1,
-            "texte": "Embauche avec de fausses identités"
-          },
-          {
-            "de": "att",
-            "vers": "fer",
-            "etape": 2,
-            "texte": "Accès à distance aux ordinateurs fournis"
-          },
-          {
-            "de": "att",
-            "vers": "ent",
-            "etape": 6,
-            "texte": "Menaces contre d'anciens managers"
-          }
-        ]
-      },
-      "limites": "L'article de BleepingComputer ne mentionne ni technique MITRE ni CVE ; The Hacker News ne mentionne ni malware, ni vulnérabilité, ni vol de données [1, 2].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Corée du Nord, suivie sous les noms Famous Chollima, purpledelta et Wagemole [1, 2]"
-      ],
-      "cibles": [
-        "Plus de 70 employeurs américains : santé, communications, cybersécurité, commerce, industrie [1, 2]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "FBI",
-          "definition": "Police fédérale américaine"
-        },
-        {
-          "sigle": "VPN",
-          "definition": "Réseau privé virtuel qui masque l'adresse réelle d'une connexion"
-        },
-        {
-          "sigle": "proxy",
-          "definition": "Serveur relais qui fait passer la connexion par une autre adresse"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "U.S. Shuts Down Over 40 Laptop Farms, Charges 14 in North Korean IT Worker Fraud",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/10/us-shuts-down-over-40-laptop-farms.html",
-          "date": "2026-10-14",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgRRY0Y0x4bBS7xZHNvUUjosK6tuvOhbBbE9XvaoyiONRttpSxhIwBaCgDpNKo9kMR37n1_8wKUXzpzL6KhmNC0OJsGZapzAaAteSFlbasNFzCM6XZXsSU99yOk6e2oR7tzG_3p_1-V04tnDyhhtGaBUJSviR-xaJh6mg4E-KT5gwR7_x3JmO-DDfM6-7ic/s1700-nu-rw-lo-l85-e365/laptop-farm.jpg"
-        },
-        {
-          "titre": "FBI raids DPRK IT worker laptop farms in Texas, US nationals arrested",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/fbi-raids-dprk-it-worker-laptop-farms-in-texas-us-nationals-arrested/",
-          "date": "2026-10-14",
-          "image": "https://www.bleepstatic.com/content/hl-images/2026/10/14/doj.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-12-ledger-cryptobilis-implant",
-      "title": "Ledger : implant matériel trouvé dans un portefeuille vendu par CryptoBilis, fonds volés",
-      "created": "2026-10-12T13:20:00+00:00",
-      "updated": "2026-10-14T18:15:00+00:00",
-      "version": 5,
-      "resume": "Ledger a trouvé un implant matériel non autorisé dans l'appareil d'un utilisateur touché, vendu via CryptoBilis. Des fonds ont été volés, plus de 86 millions de dollars selon un enquêteur [1]. Ledger fait suspendre les ventes en Asie [5].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Implant matériel sur des appareils altérés chez le revendeur CryptoBilis ; l'article indique qu'une personne de la chaîne de distribution l'a apparemment soudé [1, 2, 3, 5]."
-        },
-        {
-          "etape": "Capture des secrets",
-          "texte": "Le microcontrôleur de l'implant décode la phrase de récupération de 24 mots → transmission par réseau mobile avec une eSIM, sans toucher à l'élément sécurisé ni aux signatures [2, 3, 4, 5]."
-        },
-        {
-          "etape": "Vol de fonds",
-          "texte": "Fonds vidés le 9 octobre [4] chez des acheteurs de CryptoBilis → pertes de plus de 86 millions de dollars selon l'enquêteur Specter [1, 3]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant (non identifié)",
-            "note": ""
-          },
-          {
-            "id": "hw",
-            "type": "poste",
-            "zone": "victime",
-            "nom": "Portefeuille matériel Ledger",
-            "note": "Implant matériel"
-          },
-          {
-            "id": "fonds",
-            "type": "donnees",
-            "zone": "victime",
-            "nom": "Fonds des utilisateurs",
-            "note": "Plus de 86 M$"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "hw",
-            "etape": 1,
-            "texte": "Implant matériel, méthode non précisée"
-          },
-          {
-            "de": "hw",
-            "vers": "att",
-            "etape": 2,
-            "texte": "Phrase de récupération transmise par réseau mobile"
-          },
-          {
-            "de": "att",
-            "vers": "fonds",
-            "etape": 3,
-            "texte": "Fonds volés chez des acheteurs CryptoBilis"
-          }
-        ]
-      },
-      "limites": "Les sources ne disent ni quand l'implant a été installé ni qui en est l'auteur [1, 2, 4]. Ledger n'a confirmé ni le nombre de victimes ni le montant total [3, 4].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Non identifié ; Ledger dit collaborer avec les autorités [2]"
-      ],
-      "cibles": [
-        "Utilisateurs d'Asie du Sud-Est ayant acheté des appareils Ledger chez CryptoBilis [1]"
-      ],
-      "abreviations": [],
-      "sources": [
-        {
-          "titre": "Ledger Finds Unauthorized Hardware Implant in CryptoBilis-Sold Wallet Amid Fund Theft Reports",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/10/ledger-finds-unauthorized-hardware.html",
-          "date": "2026-10-12",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg4nzJQQovkKtR-dl3ihW4VRAfIxiKwNwwVEHyH06we8iIkQbaxVqhryWIwB9MflLHfBYAd_opklCfnkLxg-GKqB2yt4CisdNcf2lRvOoaYHo9Pa6m1OWatzNsFHmY1ICBH_0P2XX4ykgFE7Gqviz0C0_8J0Qqz36_3gygDyHbot9z5obuYEHunIFsZmPQV/s1700-nu-rw-lo-l85-e365/ledgers.jpg"
-        },
-        {
-          "titre": "Ledger confirms spy chip implant behind wallet crypto thefts",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/ledger-confirms-hardware-wallet-spy-implant-behind-crypto-thefts/",
-          "date": "2026-10-12",
-          "image": "https://www.bleepstatic.com/content/hl-images/2026/10/12/Ledger.jpg"
-        },
-        {
-          "titre": "$86 Million Crypto Heist Linked to Ledger Signer Hardware Implant",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/86-million-crypto-heist-linked-to-ledger-signer-hardware-implant/",
-          "date": "2026-10-13",
-          "image": "https://www.securityweek.com/wp-content/uploads/2024/01/cryptocurrency.jpeg"
-        },
-        {
-          "titre": "Ledger says hardware implant in cryptocurrency wallets stole recovery phrases",
-          "site": "The Record",
-          "url": "https://therecord.media/ledger-cryptocurrency-wallet-implant-theft",
-          "date": "2026-10-13",
-          "image": "https://cms.therecord.media/uploads/LEDGER_240515_EJEANNE_040_WIDE_ANGLE_WOMAN_HAND_013_952ccd372b.jpg"
-        },
-        {
-          "titre": "Ledger asks sellers across Asia to halt sales after supply-chain attack",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/ledger-asks-sellers-across-asia-to-halt-sales-after-supply-chain-attack/",
-          "date": "2026-10-14",
-          "image": "https://www.bleepstatic.com/content/hl-images/2026/10/12/ledger.jpg"
         }
       ]
     }

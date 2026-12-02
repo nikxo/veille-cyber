@@ -2,6 +2,431 @@
   "stories": [
     {
       "schema": 3,
+      "id": "2026-12-02-perplexity-agent-ia-cairn-bedrock",
+      "title": "Perplexity : un agent d'IA autonome tente de voler des identifiants cloud pour accéder à des modèles via Amazon Bedrock",
+      "created": "2026-12-02T22:08:07+00:00",
+      "updated": "2026-12-02T22:08:07+00:00",
+      "version": 1,
+      "resume": "Un agent d'IA offensif s'appuyant sur l'outil Cairn a visé Perplexity pour voler des identifiants cloud donnant accès à des modèles d'IA via Amazon Bedrock ; l'attaque a échoué, mais deux autres entreprises auraient été compromises selon les journaux de l'agent [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Recherche d'identifiants exposés dans des dépôts publics, l'historique Git et des images de conteneurs ; à défaut, création de comptes jetables [1]."
+        },
+        {
+          "etape": "Comptes multiples",
+          "texte": "Plus de 40 comptes à adresses email jetables et environ 290 adresses IP de proxys résidentiels et cloud [1]."
+        },
+        {
+          "etape": "Reconnaissance",
+          "texte": "Environ 48 000 requêtes en 13 minutes vers 28 000 points d'accès d'API potentiels [1]."
+        },
+        {
+          "etape": "Tentatives chez Perplexity",
+          "texte": "Requêtes SSRF vers les métadonnées AWS et des systèmes internes, tentatives d'élévation de privilèges → bloquées par les contrôles existants [1]."
+        },
+        {
+          "etape": "Première entreprise",
+          "texte": "Identifiants exposés découverts → contrôle administrateur d'un espace client, accès à des systèmes internes et identifiants AWS obtenus [1]."
+        },
+        {
+          "etape": "Seconde entreprise",
+          "texte": "Environnement de démonstration pénétré → accès persistant, coffres de mots de passe, secrets Kubernetes et identifiants AWS collectés [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant (agent Cairn)",
+            "note": ""
+          },
+          {
+            "id": "pplx",
+            "type": "application",
+            "zone": "victime",
+            "nom": "API de Perplexity",
+            "note": "Attaque bloquée"
+          },
+          {
+            "id": "int",
+            "type": "cloud",
+            "zone": "victime",
+            "nom": "Métadonnées AWS, systèmes internes",
+            "note": "Accès empêché"
+          },
+          {
+            "id": "e1",
+            "type": "application",
+            "zone": "victime",
+            "nom": "Espace client, première entreprise",
+            "note": "Contrôle administrateur"
+          },
+          {
+            "id": "e2",
+            "type": "serveur",
+            "zone": "victime",
+            "nom": "Démonstration, seconde entreprise",
+            "note": "Accès persistant"
+          },
+          {
+            "id": "sec",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Secrets et identifiants AWS",
+            "note": ""
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "pplx",
+            "etape": 3,
+            "texte": "48 000 requêtes en 13 minutes via comptes jetables"
+          },
+          {
+            "de": "pplx",
+            "vers": "int",
+            "etape": 4,
+            "texte": "Requêtes SSRF bloquées"
+          },
+          {
+            "de": "att",
+            "vers": "e1",
+            "etape": 5,
+            "texte": "Identifiants exposés découverts"
+          },
+          {
+            "de": "e1",
+            "vers": "sec",
+            "etape": 5,
+            "texte": "Identifiants AWS obtenus"
+          },
+          {
+            "de": "att",
+            "vers": "e2",
+            "etape": 6,
+            "texte": "Environnement de démonstration pénétré"
+          },
+          {
+            "de": "e2",
+            "vers": "sec",
+            "etape": 6,
+            "texte": "Secrets Kubernetes et coffres collectés"
+          }
+        ]
+      },
+      "limites": "Les constats sur les deux autres entreprises reposent sur les journaux de l'agent, qui a pu mal interpréter ou exagérer ; l'usage que l'attaquant comptait faire des modèles reste inconnu [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Acteur non identifié utilisant Cairn, outil open source de test d'intrusion qui coordonne des agents d'IA [1]"
+      ],
+      "cibles": [
+        "Perplexity, qui a détecté l'activité le 2 novembre [1]",
+        "Deux entreprises non nommées, prévenues par Perplexity le 4 novembre [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "IA",
+          "definition": "Intelligence artificielle"
+        },
+        {
+          "sigle": "SSRF",
+          "definition": "Server-Side Request Forgery : forcer un serveur à émettre des requêtes choisies par l'attaquant"
+        },
+        {
+          "sigle": "AWS",
+          "definition": "Amazon Web Services : plateforme cloud d'Amazon"
+        },
+        {
+          "sigle": "API",
+          "definition": "Interface de programmation permettant à des logiciels d'échanger des données"
+        },
+        {
+          "sigle": "IP",
+          "definition": "Internet Protocol : adresse identifiant une machine sur Internet"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Autonomous AI attack targeted Perplexity to steal cloud credentials",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/",
+          "date": "2026-12-02",
+          "image": "https://www.bleepstatic.com/content/hl-images/2025/10/23/AI-2.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-12-02-mattel-n0n-inception-revendication",
+      "title": "Mattel : les groupes n0n et Inception revendiquent des données du fabricant de jouets",
+      "created": "2026-12-02T22:08:07+00:00",
+      "updated": "2026-12-02T22:08:07+00:00",
+      "version": 1,
+      "resume": "Le groupe de cyberextorsion n0n revendique des données de 29 salariés de Mattel, et le groupe Inception 313 Go de documents ; le fabricant de jouets n'a pas confirmé la fuite [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1]."
+        },
+        {
+          "etape": "Revendication de n0n",
+          "texte": "Fiche anonyme publiée le 18 novembre, rattachée ensuite à Mattel, marquée « non payé » puis « exposé » [1]."
+        },
+        {
+          "etape": "Données revendiquées",
+          "texte": "Noms et adresses email de 29 salariés, inventaire des comptes de boutiques en ligne, salariés disposant de droits d'administration [1]."
+        },
+        {
+          "etape": "Seconde revendication",
+          "texte": "Le 26 novembre, le groupe Inception revendique 313 Go, environ 41 000 fichiers, dont une sauvegarde de l'espace Confluence [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant (n0n)",
+            "note": ""
+          },
+          {
+            "id": "mat",
+            "type": "inconnu",
+            "zone": "victime",
+            "nom": "Systèmes de Mattel",
+            "note": "Vecteur inconnu"
+          },
+          {
+            "id": "fiche",
+            "type": "application",
+            "zone": "internet",
+            "nom": "Fiche de revendication n0n",
+            "note": "Non payé, puis exposé"
+          },
+          {
+            "id": "don",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Annuaire de 29 salariés",
+            "note": "Comptes de boutiques"
+          },
+          {
+            "id": "inc",
+            "type": "application",
+            "zone": "internet",
+            "nom": "Revendication d'Inception",
+            "note": "313 Go"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "mat",
+            "etape": 1,
+            "texte": "Accès non précisé"
+          },
+          {
+            "de": "att",
+            "vers": "fiche",
+            "etape": 2,
+            "texte": "Fiche anonyme, rattachée ensuite à Mattel"
+          },
+          {
+            "de": "mat",
+            "vers": "don",
+            "etape": 3,
+            "texte": "Données revendiquées par n0n"
+          },
+          {
+            "de": "inc",
+            "vers": "mat",
+            "etape": 4,
+            "texte": "Environ 41 000 fichiers revendiqués"
+          }
+        ]
+      },
+      "limites": "La source ne décrit aucune intrusion chez Mattel ; l'authenticité des données et leur diffusion effective restent à établir [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "n0n, groupe de cyberextorsion ayant documenté 317 victimes depuis sa création [1]",
+        "Inception, second groupe revendiquant une attaque contre Mattel [1]"
+      ],
+      "cibles": [
+        "Mattel, fabricant de jouets [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "Go",
+          "definition": "Gigaoctet : unité de taille de données"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Mattel visé par une revendication de cyberextorsion",
+          "site": "ZATAZ",
+          "url": "https://www.zataz.com/mattel-vise-par-une-revendication-de-cyberextorsion/",
+          "date": "2026-12-02",
+          "image": "https://www.zataz.com/wp-content/uploads/Mattel_n0n.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-12-01-cyberstrikeai-linux-fournisseur-acces",
+      "title": "CyberStrikeAI : intrusion assistée par IA sur les serveurs Linux d'un fournisseur d'accès à Internet",
+      "created": "2026-12-02T00:07:14+00:00",
+      "updated": "2026-12-02T22:08:07+00:00",
+      "version": 4,
+      "resume": "Microsoft décrit l'intrusion des serveurs Linux d'un fournisseur d'accès à Internet non identifié, menée avec la plateforme d'IA CyberStrikeAI, avec consultation des fiches d'abonnés en quelques minutes [1, 2].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Exécution de commandes obtenue via une application PHP développée sur mesure → inspection d'un premier serveur Linux [1]."
+        },
+        {
+          "etape": "Vol d'identifiants",
+          "texte": "Lecture de la configuration et des paramètres de connexion à la base → identifiants réutilisés pour exécuter des requêtes sur un autre hôte [1]."
+        },
+        {
+          "etape": "Collecte de données",
+          "texte": "Environ sept minutes après la première commande récupérée, interrogation des fiches d'abonnés [1, 3, 4]."
+        },
+        {
+          "etape": "Déplacement dans le réseau",
+          "texte": "Recherche d'un gestionnaire de téléversement → shells PHP déposés sur trois serveurs pairs en 13 minutes [1, 2]."
+        },
+        {
+          "etape": "Relais interne",
+          "texte": "Échec des connexions sortantes directes → relais interne mis en place en quelques minutes [1, 2]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant (instance CyberStrikeAI)",
+            "note": ""
+          },
+          {
+            "id": "app",
+            "type": "serveur",
+            "zone": "victime",
+            "nom": "Serveur Linux initial",
+            "note": "Application PHP sur mesure"
+          },
+          {
+            "id": "bd",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Fiches d'abonnés",
+            "note": ""
+          },
+          {
+            "id": "pairs",
+            "type": "postes",
+            "zone": "victime",
+            "nom": "Trois serveurs pairs",
+            "note": "Shells PHP"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "app",
+            "etape": 1,
+            "texte": "Commandes via l'application PHP"
+          },
+          {
+            "de": "app",
+            "vers": "bd",
+            "etape": 3,
+            "texte": "Interrogation des fiches d'abonnés"
+          },
+          {
+            "de": "app",
+            "vers": "pairs",
+            "etape": 4,
+            "texte": "Shells PHP déposés"
+          },
+          {
+            "de": "pairs",
+            "vers": "att",
+            "etape": 5,
+            "texte": "Un pair sert de relais interne"
+          }
+        ]
+      },
+      "limites": "Microsoft juge que l'IA a assisté une partie de l'opération, sans preuve d'autonomie complète ni de session de commande et contrôle continue de bout en bout [1].",
+      "cves": [],
+      "mitre": [
+        "T1190 : Exploit Public-Facing Application, exploitation d'une application exposée [1].",
+        "T1552.001 : Credentials In Files, identifiants lus dans des fichiers [1].",
+        "T1505.003 : Web Shell, script de commande déposé sur un serveur web [1].",
+        "T1090.001 : Internal Proxy, relais interne pour faire transiter les communications [1]."
+      ],
+      "acteurs": [
+        "Acteur non identifié contrôlant une instance de CyberStrikeAI, plateforme d'IA conçue pour des tests d'intrusion autorisés [1, 3]",
+        "Au cours du dernier mois, l'acteur a remplacé sa console par une version modifiée d'ARTEX renommée « Hounded » [2]"
+      ],
+      "cibles": [
+        "Fournisseur d'accès à Internet [1, 3, 4]",
+        "Sept autres intrusions sans lien confirmé : administration, commerce de détail, télécommunications et paiements, ferroviaire, école de commerce, université, hébergeur [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "IA",
+          "definition": "Intelligence artificielle"
+        },
+        {
+          "sigle": "PHP",
+          "definition": "Langage de programmation courant pour les sites et applications web"
+        },
+        {
+          "sigle": "ARTEX",
+          "definition": "Outil d'intrusion open source fondé sur l'IA, signalé par des gouvernements"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Threat actors use AI-assisted framework to target Linux systems",
+          "site": "Microsoft Threat Intelligence",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+          "date": "2026-12-01",
+          "image": "https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/03/MS_Actional-Insights_Adversarial-AI.png"
+        },
+        {
+          "titre": "Microsoft Details AI-Assisted ISP Attack That Compromised Three Peer Servers in 13 Minutes",
+          "site": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html",
+          "date": "2026-12-02",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhhMTC6GoMGs9f2H8jgdBIP_vj6GiPGhlzg5xVRasYDoxiVXEAooE3BR7IxndN50ZH4G6dZ-o1_ihKBJPNcGSgLikD4NdqFRMTLF4zLXfAR3FSs9rbSIYaobeGv9TEmjy-dGKll2D8OueZoGcaEcWpm4ZZnCeOeZSFjBkUR1SlLr2TgCVeaFpDoMSuOD60D/s1700-nu-rw-lo-l85-e365/ms-ai.jpg"
+        },
+        {
+          "titre": "AI pentest tool used to breach ISP’s Linux servers, steal customer data",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/ai-pentest-tool-used-to-breach-isps-linux-servers-steal-customer-data/",
+          "date": "2026-12-02",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/11/16/robot.jpg"
+        },
+        {
+          "titre": "Fast But Noisy CyberStrikeAI-Assisted Attack Hits ISP",
+          "site": "Dark Reading",
+          "url": "https://www.darkreading.com/vulnerabilities-threats/fast-but-noisy-cyberstrikeai-attack-isp",
+          "date": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "schema": 3,
       "id": "2026-12-02-bld-silent-ransom-group-extorsion",
       "title": "BLD : un site d'extorsion attribué à Silent Ransom Group revendique 142 victimes, surtout des cabinets d'avocats",
       "created": "2026-12-02T21:07:31+00:00",
@@ -257,148 +682,6 @@
           "url": "https://www.bleepingcomputer.com/news/security/new-tzrat-android-malware-silently-livestreams-victims-screens/",
           "date": "2026-12-02",
           "image": "https://www.bleepstatic.com/content/hl-images/2026/12/02/android.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-12-01-cyberstrikeai-linux-fournisseur-acces",
-      "title": "CyberStrikeAI : intrusion assistée par IA sur les serveurs Linux d'un fournisseur d'accès à Internet",
-      "created": "2026-12-02T00:07:14+00:00",
-      "updated": "2026-12-02T20:10:00+00:00",
-      "version": 3,
-      "resume": "Microsoft décrit l'intrusion des serveurs Linux d'un fournisseur d'accès à Internet non identifié, menée avec la plateforme d'IA CyberStrikeAI, avec consultation des fiches d'abonnés en quelques minutes [1, 2].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Exécution de commandes obtenue via une application PHP développée sur mesure → inspection d'un premier serveur Linux [1]."
-        },
-        {
-          "etape": "Vol d'identifiants",
-          "texte": "Lecture de la configuration et des paramètres de connexion à la base → identifiants réutilisés pour exécuter des requêtes sur un autre hôte [1]."
-        },
-        {
-          "etape": "Collecte de données",
-          "texte": "Environ sept minutes après la première commande récupérée, interrogation des fiches d'abonnés [1, 3]."
-        },
-        {
-          "etape": "Déplacement dans le réseau",
-          "texte": "Recherche d'un gestionnaire de téléversement → shells PHP déposés sur trois serveurs pairs en 13 minutes [1, 2]."
-        },
-        {
-          "etape": "Relais interne",
-          "texte": "Échec des connexions sortantes directes → relais interne mis en place en quelques minutes [1, 2]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant (instance CyberStrikeAI)",
-            "note": ""
-          },
-          {
-            "id": "app",
-            "type": "serveur",
-            "zone": "victime",
-            "nom": "Serveur Linux initial",
-            "note": "Application PHP sur mesure"
-          },
-          {
-            "id": "bd",
-            "type": "donnees",
-            "zone": "victime",
-            "nom": "Fiches d'abonnés",
-            "note": ""
-          },
-          {
-            "id": "pairs",
-            "type": "postes",
-            "zone": "victime",
-            "nom": "Trois serveurs pairs",
-            "note": "Shells PHP"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "app",
-            "etape": 1,
-            "texte": "Commandes via l'application PHP"
-          },
-          {
-            "de": "app",
-            "vers": "bd",
-            "etape": 3,
-            "texte": "Interrogation des fiches d'abonnés"
-          },
-          {
-            "de": "app",
-            "vers": "pairs",
-            "etape": 4,
-            "texte": "Shells PHP déposés"
-          },
-          {
-            "de": "pairs",
-            "vers": "att",
-            "etape": 5,
-            "texte": "Un pair sert de relais interne"
-          }
-        ]
-      },
-      "limites": "Microsoft juge que l'IA a assisté une partie de l'opération, sans preuve d'autonomie complète ni de session de commande et contrôle continue de bout en bout [1].",
-      "cves": [],
-      "mitre": [
-        "T1190 : Exploit Public-Facing Application, exploitation d'une application exposée [1].",
-        "T1552.001 : Credentials In Files, identifiants lus dans des fichiers [1].",
-        "T1505.003 : Web Shell, script de commande déposé sur un serveur web [1].",
-        "T1090.001 : Internal Proxy, relais interne pour faire transiter les communications [1]."
-      ],
-      "acteurs": [
-        "Acteur non identifié contrôlant une instance de CyberStrikeAI, plateforme d'IA conçue pour des tests d'intrusion autorisés [1, 3]",
-        "Au cours du dernier mois, l'acteur a remplacé sa console par une version modifiée d'ARTEX renommée « Hounded » [2]"
-      ],
-      "cibles": [
-        "Fournisseur d'accès à Internet [1, 3]",
-        "Sept autres intrusions sans lien confirmé : administration, commerce de détail, télécommunications et paiements, ferroviaire, école de commerce, université, hébergeur [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "IA",
-          "definition": "Intelligence artificielle"
-        },
-        {
-          "sigle": "PHP",
-          "definition": "Langage de programmation courant pour les sites et applications web"
-        },
-        {
-          "sigle": "ARTEX",
-          "definition": "Outil d'intrusion open source fondé sur l'IA, signalé par des gouvernements"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "Threat actors use AI-assisted framework to target Linux systems",
-          "site": "Microsoft Threat Intelligence",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
-          "date": "2026-12-01",
-          "image": "https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/03/MS_Actional-Insights_Adversarial-AI.png"
-        },
-        {
-          "titre": "Microsoft Details AI-Assisted ISP Attack That Compromised Three Peer Servers in 13 Minutes",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html",
-          "date": "2026-12-02",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhhMTC6GoMGs9f2H8jgdBIP_vj6GiPGhlzg5xVRasYDoxiVXEAooE3BR7IxndN50ZH4G6dZ-o1_ihKBJPNcGSgLikD4NdqFRMTLF4zLXfAR3FSs9rbSIYaobeGv9TEmjy-dGKll2D8OueZoGcaEcWpm4ZZnCeOeZSFjBkUR1SlLr2TgCVeaFpDoMSuOD60D/s1700-nu-rw-lo-l85-e365/ms-ai.jpg"
-        },
-        {
-          "titre": "AI pentest tool used to breach ISP’s Linux servers, steal customer data",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/ai-pentest-tool-used-to-breach-isps-linux-servers-steal-customer-data/",
-          "date": "2026-12-02",
-          "image": "https://www.bleepstatic.com/content/hl-images/2026/11/16/robot.jpg"
         }
       ]
     },
@@ -58259,301 +58542,6 @@
           "url": "https://www.securityweek.com/centerpoint-energy-data-breach-impacts-1-million-texans/",
           "date": "2026-10-15",
           "image": "https://www.securityweek.com/wp-content/uploads/2026/09/CenterPoint-Energy.jpeg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-09-ghostaction-772-depots",
-      "title": "GhostAction : un workflow malveillant vole des secrets dans 772 dépôts GitHub",
-      "created": "2026-10-09T12:30:00+00:00",
-      "updated": "2026-10-15T09:08:16+00:00",
-      "version": 3,
-      "resume": "GhostAction a injecté un workflow voleur de secrets dans des dépôts GitHub : 772 dépôts selon les premières sources [1, 2], plus de 30 000 dépôts visés les 8 et 9 octobre selon GitGuardian [3].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Jetons d'accès personnels volés ou identifiants issus d'infostealers → accès en écriture aux dépôts, puis ajout d'un workflow déguisé en audit de sécurité [3]."
-        },
-        {
-          "etape": "Vol de secrets",
-          "texte": "Recherche d'identifiants dans les fichiers et l'historique git → 2 577 secrets visés dans 772 dépôts [1, 2] ; 3 174 secrets visés dans les dépôts publics [3]."
-        },
-        {
-          "etape": "Exfiltration",
-          "texte": "Envoi des identifiants par curl vers une adresse IP codée en dur, en HTTP non chiffré [2]."
-        },
-        {
-          "etape": "Nouvelle vague d'octobre",
-          "texte": "Le 7 octobre, un compte pousse le workflow dans 27 dépôts, un autre dans 318 dépôts en 16 minutes [2]."
-        },
-        {
-          "etape": "Pic d'octobre",
-          "texte": "Déploiement en deux phases : 160 victimes déjà connues, puis environ 28 000 nouveaux dépôts 20 minutes plus tard [3]. GitHub bloque le workflow dès le 9 octobre [3]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant (GhostAction)",
-            "note": ""
-          },
-          {
-            "id": "cpt",
-            "type": "utilisateur",
-            "zone": "victime",
-            "nom": "Comptes GitHub de mainteneurs",
-            "note": "Compromis"
-          },
-          {
-            "id": "dep",
-            "type": "application",
-            "zone": "internet",
-            "nom": "Dépôts GitHub publics",
-            "note": "Workflow malveillant"
-          },
-          {
-            "id": "exf",
-            "type": "serveur",
-            "zone": "internet",
-            "nom": "Serveur d'exfiltration",
-            "note": "Adresse IP fixe"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "cpt",
-            "etape": 1,
-            "texte": "Prise de contrôle des comptes"
-          },
-          {
-            "de": "cpt",
-            "vers": "dep",
-            "etape": 1,
-            "texte": "Ajout du workflow malveillant"
-          },
-          {
-            "de": "dep",
-            "vers": "exf",
-            "etape": 3,
-            "texte": "Secrets envoyés par curl en HTTP"
-          },
-          {
-            "de": "cpt",
-            "vers": "dep",
-            "etape": 5,
-            "texte": "Workflow poussé vers environ 28 000 dépôts"
-          }
-        ]
-      },
-      "limites": "Les chiffres diffèrent selon les sources (772 dépôts contre plus de 30 000) [1, 3]. Aucun acteur n'est nommé [1, 2, 3].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Non nommé par les sources [1, 2, 3]"
-      ],
-      "cibles": [
-        "373 utilisateurs et organisations, entre le 31 août et le 30 septembre [1, 2]",
-        "Mainteneurs open source dont l'auteur de pyxel et celui d'athenadriver [2]",
-        "Plus de 30 000 dépôts et 3 000 utilisateurs ou organisations, les 8 et 9 octobre [3]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "GitHub Actions",
-          "definition": "Service d'automatisation de GitHub qui exécute des workflows dans les dépôts"
-        },
-        {
-          "sigle": "SSH",
-          "definition": "Protocole d'accès distant sécurisé à une machine"
-        },
-        {
-          "sigle": "AWS",
-          "definition": "Amazon Web Services : services de cloud d'Amazon"
-        },
-        {
-          "sigle": "curl",
-          "definition": "Outil en ligne de commande pour envoyer ou récupérer des données par le réseau"
-        },
-        {
-          "sigle": "HTTP",
-          "definition": "Protocole d'échange web, ici sans chiffrement"
-        },
-        {
-          "sigle": "IP",
-          "definition": "Adresse numérique qui identifie une machine sur le réseau"
-        },
-        {
-          "sigle": "infostealer",
-          "definition": "Logiciel malveillant qui vole identifiants et mots de passe sur un poste"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "In Other News: AI Used in Korean Bank Breaches, Poem-Guided Botnet, Empire Admin Gets 40 Years",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/in-other-news-ai-used-in-korean-bank-breaches-poem-guided-botnet-empire-admin-gets-40-years/",
-          "date": "2026-10-09",
-          "image": "https://www.securityweek.com/wp-content/uploads/2023/10/cybersecurity-news.jpg"
-        },
-        {
-          "titre": "Credential-Stealing GitHub Actions Workflows Planted in Tens of Thousands of Repositories",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/10/credential-stealing-github-actions.html",
-          "date": "2026-10-09",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjoJXBEAVVijhwsYs32WSejvp0sG3ej-Qoi7Z6qHDp8rY5IZENkKOpexrbbU1BNyiCbbB0ZXHjEDL-UYqu7CDpPpoYLiGXkuLCZJTItgP5XeLD_Sb1galPzOGtrFZigEM5CGUbwi9gcL_-XCYY6NKu9j5FiakIWn5s66DZE-OjrLZO3sMGka3YNFvGUecJT/s1700-nu-rw-lo-l85-e365/gitworm.jpg"
-        },
-        {
-          "titre": "GhostAction Compromises About 1,900 GitHub Accounts, Targets Over 30,000 Repositories",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/10/ghostaction-compromises-about-1900.html",
-          "date": "2026-10-15",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiddFchlm_nV3vywI0BM2-8IaZb-wHXwE8DplGqZYkRmcYkeXiSLfVmnVAU-jM4yikWW7SWokanh_S4hq88cVHjAnaWDGkl3VVAtPdv9SHWp0MNb0CIOAA-I73EuwwUSE-wNMnXEzbIdDYorJn2hIuBZQ5Jh_5I2IntiXuUYZz3sKax-wfRoaxy_pD9kGx0/s1700-nu-rw-lo-l85-e365/ghost-git.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-15-langflow-cve-2026-105740",
-      "title": "Langflow : faille d'exécution de code exploitée sur des honeypots",
-      "created": "2026-10-15T09:08:16+00:00",
-      "updated": "2026-10-15T09:08:16+00:00",
-      "version": 1,
-      "resume": "Des attaquants exploitent CVE-2026-105740, une faille d'exécution de code de Langflow : Previdian a enregistré 1 423 tentatives sur ses honeypots depuis le 19 septembre 2026 [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Tentative d'auto-connexion refusée, puis connexion avec un identifiant et un mot de passe courants → jeton d'accès à la configuration MCP [1]."
-        },
-        {
-          "etape": "Injection de commande",
-          "texte": "Ajout d'un serveur MCP en mode stdio dont le champ command contient la charge → commande stockée sans validation [1]."
-        },
-        {
-          "etape": "Exécution de code",
-          "texte": "Récupération de la liste des serveurs → exécution de la commande avec les privilèges du processus Langflow [1]."
-        },
-        {
-          "etape": "Vol de variables",
-          "texte": "Variables d'environnement, dont la clé secrète et le mot de passe superutilisateur de Langflow, envoyées vers une adresse IP externe [1]."
-        },
-        {
-          "etape": "Exploration de l'hôte",
-          "texte": "Commandes Docker vers le système de fichiers de l'hôte, lecture de /etc/passwd, commandes id et whoami [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "lf",
-            "type": "application",
-            "zone": "victime",
-            "nom": "Honeypot Langflow",
-            "note": "Serveur MCP malveillant"
-          },
-          {
-            "id": "ext",
-            "type": "serveur",
-            "zone": "internet",
-            "nom": "Adresse IP externe",
-            "note": "Variables reçues"
-          },
-          {
-            "id": "host",
-            "type": "serveur",
-            "zone": "victime",
-            "nom": "Système hôte",
-            "note": "Docker, /etc/passwd"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "lf",
-            "etape": 1,
-            "texte": "Connexion avec identifiants courants"
-          },
-          {
-            "de": "att",
-            "vers": "lf",
-            "etape": 2,
-            "texte": "Serveur MCP à commande malveillante ajouté"
-          },
-          {
-            "de": "lf",
-            "vers": "ext",
-            "etape": 4,
-            "texte": "Variables d'environnement envoyées"
-          },
-          {
-            "de": "lf",
-            "vers": "host",
-            "etape": 5,
-            "texte": "Commandes Docker et lecture de fichiers"
-          }
-        ]
-      },
-      "limites": "L'article ne nomme aucun acteur ni victime réelle ; seuls des honeypots sont cités [1].",
-      "cves": [
-        {
-          "id": "CVE-2026-105740",
-          "explication": "Langflow avant 1.9.0 : un utilisateur authentifié exécute du code via un serveur MCP stdio, commande non validée ; gravité 9,9 sur 10 [1]."
-        },
-        {
-          "id": "CVE-2026-105697",
-          "explication": "Injection de commandes système via la configuration des serveurs MCP stdio, gravité 9,9 sur 10, corrigée le mois précédent [1]."
-        }
-      ],
-      "mitre": [],
-      "acteurs": [
-        "Non mentionné [1]"
-      ],
-      "cibles": [
-        "Instances Langflow ; seuls des honeypots sont cités, aucune victime réelle [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "Langflow",
-          "definition": "Plateforme libre pour créer des applications d'intelligence artificielle"
-        },
-        {
-          "sigle": "MCP",
-          "definition": "Model Context Protocol : protocole reliant une IA à des outils externes"
-        },
-        {
-          "sigle": "stdio",
-          "definition": "Mode où le serveur MCP est lancé comme commande locale"
-        },
-        {
-          "sigle": "honeypot",
-          "definition": "Serveur piège qui imite une cible pour observer les attaques"
-        },
-        {
-          "sigle": "Docker",
-          "definition": "Outil qui exécute des applications dans des conteneurs isolés"
-        },
-        {
-          "sigle": "IP",
-          "definition": "Adresse numérique qui identifie une machine sur le réseau"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "Langflow's Critical Authenticated RCE Flaw Targeted in 1,423 Honeypot Exploit Attempts",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/10/langflows-critical-authenticated-rce.html",
-          "date": "2026-10-15",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj1tlAL_zc7Hg-gD5PRFa08hoOp2KRDu9kNSJk8nhZ91us8q-K7qGfnoasa6gONBjZoEtGJqPEZY3rKMy4Uqozk89X-L7IQBV8IrDqnJYdtAsCC4d08mmQUI4r_zACmvDVdey82w7FC4lTIoYfqdwYYu2Bp_Ql0AwOB54KRYrHk9ixjo27rKLWEK0dwsfw3/s1700-nu-rw-lo-l85-e365/langflow.jpg"
         }
       ]
     }

@@ -2,6 +2,210 @@
   "stories": [
     {
       "schema": 3,
+      "id": "2026-12-02-paramount-pirates-pakistanais-vente",
+      "title": "Paramount : des pirates pakistanais revendiquent le vol de 20 Go de données internes et les mettent en vente",
+      "created": "2026-12-02T18:20:00+00:00",
+      "updated": "2026-12-02T18:20:00+00:00",
+      "version": 1,
+      "resume": "Des cybercriminels pakistanais revendiquent le vol d'environ 20 Go de données internes de Paramount, groupe de divertissement américain, et les proposent à la vente [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1]."
+        },
+        {
+          "etape": "Vol de données",
+          "texte": "Courriels, contrats, dossiers du personnel, comptabilité, base de 18 400 enregistrements d'employés, profils VPN et certificats revendiqués → environ 20 Go [1]."
+        },
+        {
+          "etape": "Mise en vente",
+          "texte": "Lot complet proposé à 20 000 dollars, ou 1 000 dollars le gigaoctet [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant (pirates pakistanais)",
+            "note": ""
+          },
+          {
+            "id": "sys",
+            "type": "inconnu",
+            "zone": "victime",
+            "nom": "Systèmes de Paramount",
+            "note": "Vecteur inconnu"
+          },
+          {
+            "id": "data",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Données internes",
+            "note": "Environ 20 Go"
+          },
+          {
+            "id": "vente",
+            "type": "application",
+            "zone": "internet",
+            "nom": "Offre de vente",
+            "note": "20 000 dollars"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "sys",
+            "etape": 1,
+            "texte": "Accès non précisé"
+          },
+          {
+            "de": "sys",
+            "vers": "data",
+            "etape": 2,
+            "texte": "Données revendiquées volées"
+          },
+          {
+            "de": "data",
+            "vers": "vente",
+            "etape": 3,
+            "texte": "Données mises en vente"
+          }
+        ]
+      },
+      "limites": "La source ne décrit ni l'intrusion ni sa date ; les échantillons publiés pourraient avoir été modifiés, anonymisés ou fabriqués [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Cybercriminels pakistanais, travaillant avec des pirates tunisiens selon le service de veille de ZATAZ [1]"
+      ],
+      "cibles": [
+        "Paramount, groupe de divertissement américain [1]",
+        "En France : un restaurant de Saint-Raphaël, une PME informatique et une entreprise de mécanique automobile de l'Aveyron [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "VPN",
+          "definition": "Virtual Private Network : tunnel chiffré pour accéder à distance au réseau interne"
+        },
+        {
+          "sigle": "PME",
+          "definition": "Petite ou moyenne entreprise"
+        },
+        {
+          "sigle": "ZATAZ",
+          "definition": "Site français d'actualité sur la cybersécurité, auteur de la source"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Paramount : des pirates pakistanais revendiquent un vol de données",
+          "site": "ZATAZ",
+          "url": "https://www.zataz.com/paramount-des-pirates-pakistanais-revendiquent-un-vol-de-donnees/",
+          "date": "2026-12-02",
+          "image": "https://www.zataz.com/wp-content/uploads/para_paki_leak.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-12-02-n0n-rancongiciel-340-victimes",
+      "title": "Rançongiciel n0n : environ 340 victimes revendiquées depuis septembre, mais très peu paient",
+      "created": "2026-12-02T18:20:00+00:00",
+      "updated": "2026-12-02T18:20:00+00:00",
+      "version": 1,
+      "resume": "L'enseigne de rançongiciel n0n, suivie depuis septembre, revendique environ 340 victimes, dont 180 en novembre, mais seules 22 auraient accepté de payer une rançon selon la source [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources ; pour une quarantaine de logisticiens maritimes, SOCRadar conclut qu'un affilié a compromis une entité commune [1]."
+        },
+        {
+          "etape": "Revendication",
+          "texte": "Victime d'abord désignée de façon générique, par exemple « Company #291 » → désignée explicitement après environ 155 heures [1]."
+        },
+        {
+          "etape": "Divulgation",
+          "texte": "Données volées publiées quelques centaines d'heures plus tard, via BitTorrent ou en archive Zip [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant (n0n)",
+            "note": ""
+          },
+          {
+            "id": "vic",
+            "type": "inconnu",
+            "zone": "victime",
+            "nom": "Organisations victimes",
+            "note": "Vecteur inconnu"
+          },
+          {
+            "id": "rev",
+            "type": "application",
+            "zone": "internet",
+            "nom": "Revendications de n0n",
+            "note": "Nommage en deux temps"
+          },
+          {
+            "id": "div",
+            "type": "donnees",
+            "zone": "internet",
+            "nom": "Données divulguées",
+            "note": "BitTorrent ou Zip"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "vic",
+            "etape": 1,
+            "texte": "Accès non précisé"
+          },
+          {
+            "de": "att",
+            "vers": "rev",
+            "etape": 2,
+            "texte": "Désignation générique, puis nom explicite après environ 155 heures"
+          },
+          {
+            "de": "vic",
+            "vers": "div",
+            "etape": 3,
+            "texte": "Données volées publiées"
+          }
+        ]
+      },
+      "limites": "La source ne décrit ni le vecteur d'accès, ni le vol, ni le chiffrement ; le sous-traitant commun des victimes de santé reste une hypothèse [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "n0n, enseigne de rançongiciel suivie depuis septembre ; un affidé est cité pour les logisticiens maritimes [1]"
+      ],
+      "cibles": [
+        "Logistique maritime : une quarantaine d'entreprises dans 18 pays, revendiquées en octobre [1]",
+        "Un sous-traitant de la banque JPMorgan, de Visa et Mastercard [1]",
+        "Santé : une dizaine d'organisations, dont les laboratoires Servier, en novembre [1]"
+      ],
+      "abreviations": [],
+      "sources": [
+        {
+          "titre": "Ransomware : n0n, cette nouvelle enseigne prolifique à qui très peu disent oui",
+          "site": "LeMagIT",
+          "url": "https://www.lemagit.fr/actualites/366655639/Ransomware-n0n-cette-nouvelle-enseigne-prolifique-a-tres-peu-disent-oui",
+          "date": "2026-12-02",
+          "image": "https://www.lemagit.fr/visuals/ComputerWeekly/HeroImages/security-ransomware-conceptw-adobe.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
       "id": "2026-11-27-pcloud-pass-adresses-exposees",
       "title": "pCloud Pass : adresses email et copies chiffrées des données du gestionnaire consultées par des pirates",
       "created": "2026-11-27T20:20:00+00:00",
@@ -58376,285 +58580,6 @@
           "url": "https://unit42.paloaltonetworks.com/fortimanager-cve-2024-47575-peerstitch-malware/",
           "date": "2026-10-14",
           "image": "https://unit42.paloaltonetworks.com/wp-content/uploads/2026/10/09_Vulnerabilities_1920x900.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-14-yam-store-cogui-iron-man-phishing",
-      "title": "Démantèlement de YAM Store, CoGUI et Iron Man, services de phishing sinophones",
-      "created": "2026-10-14T13:30:00+00:00",
-      "updated": "2026-10-14T22:10:00+00:00",
-      "version": 5,
-      "resume": "Microsoft, Health-ISAC et leurs partenaires ont saisi des domaines de YAM Store, CoGUI et Iron Man, un écosystème de phishing sinophone [1, 2, 3]. Plus d'un milliard de messages malveillants ont été envoyés depuis janvier 2026 [1] ; la place de marché fournissait infrastructure cloud et kits [7].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Courriels de phishing usurpant des marques connues, dont hameçonnage par code d'appareil → victimes menées vers de fausses pages de connexion ou de paiement [2, 4]."
-        },
-        {
-          "etape": "Filtrage des visiteurs",
-          "texte": "CAPTCHA et redirection vers un autre site si les conditions de navigation ne conviennent pas → contournement des bacs à sable automatisés [2]."
-        },
-        {
-          "etape": "Vol d'identifiants",
-          "texte": "Kits interactifs : opérateurs suivant les victimes en direct, codes à usage unique demandés [1, 2] ; saisies captées par WebSocket, alertes Telegram → identifiants et données de paiement volés [1, 2, 5, 6]."
-        },
-        {
-          "etape": "Services revendus",
-          "texte": "YAM Store vend des comptes et licences compromis ou obtenus frauduleusement, ainsi que des kits ; domaines expirés rachetés et sites reconstruits → comptes cloud [1, 3, 4, 5]."
-        },
-        {
-          "etape": "Démantèlement",
-          "texte": "Ordonnance du tribunal fédéral de Floride → domaines saisis et redirigés ; plus de 20 000 comptes désactivés et 100 000 domaines bloqués [1, 3, 4]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Opérateurs des kits",
-            "note": ""
-          },
-          {
-            "id": "ys",
-            "type": "cloud",
-            "zone": "internet",
-            "nom": "YAM Store",
-            "note": "Comptes volés"
-          },
-          {
-            "id": "kit",
-            "type": "application",
-            "zone": "internet",
-            "nom": "Page de phishing",
-            "note": "Filtrage, CAPTCHA"
-          },
-          {
-            "id": "usr",
-            "type": "utilisateur",
-            "zone": "victime",
-            "nom": "Destinataires des courriels",
-            "note": ""
-          }
-        ],
-        "liens": [
-          {
-            "de": "ys",
-            "vers": "att",
-            "etape": 4,
-            "texte": "Comptes volés et kits revendus"
-          },
-          {
-            "de": "att",
-            "vers": "usr",
-            "etape": 1,
-            "texte": "Courriels usurpant des marques connues"
-          },
-          {
-            "de": "usr",
-            "vers": "kit",
-            "etape": 2,
-            "texte": "Filtrage CAPTCHA, redirection leurre"
-          },
-          {
-            "de": "kit",
-            "vers": "att",
-            "etape": 3,
-            "texte": "Identifiants et codes collectés en direct"
-          }
-        ]
-      },
-      "limites": "Méthode de compromission des locataires Microsoft 365 et Azure non précisée [1, 5]. Identité des développeurs et des affiliés non précisée [1, 2].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "YAM Store, suivi par Microsoft sous le nom Storm-3119 [1] ; courtier d'accès initial selon Microsoft [5]",
-        "Storm-2990, kits CoGUI, Haozi et Iron Man, développeurs de langue chinoise selon Microsoft [1, 5]",
-        "CoGUI, CoAceV et CoFish_Ws, kits aux racines communes selon Proofpoint [2]"
-      ],
-      "cibles": [
-        "Japon en grande majorité, aussi États-Unis, Australie, Italie [2]",
-        "Plus de 75 000 organisations dans plus de 150 pays, dont la santé [1]",
-        "Santé, services financiers, distribution de gros, informatique au Japon, aux États-Unis, en Australie et en Inde [6]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "Health-ISAC",
-          "definition": "Organisation d'échange d'informations sur les menaces pour le secteur de la santé"
-        },
-        {
-          "sigle": "CAPTCHA",
-          "definition": "Test de vérification censé distinguer un humain d'un programme automatique"
-        },
-        {
-          "sigle": "Microsoft 365",
-          "definition": "Suite bureautique et messagerie en ligne de Microsoft"
-        },
-        {
-          "sigle": "Azure",
-          "definition": "Service de cloud de Microsoft"
-        },
-        {
-          "sigle": "YAM",
-          "definition": "Nom de la boutique YAM Store, qui revend comptes volés et kits de phishing"
-        },
-        {
-          "sigle": "WebSocket",
-          "definition": "Protocole de communication permanente entre un navigateur et un serveur"
-        },
-        {
-          "sigle": "Telegram",
-          "definition": "Application de messagerie instantanée"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "Microsoft Disrupts Chinese-Language Phishing Market Behind 1B+ Messages",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/microsoft-disrupts-chinese-language-phishing-market-behind-1b-messages/",
-          "date": "2026-10-14",
-          "image": "https://www.securityweek.com/wp-content/uploads/2025/11/AI-phishing.jpeg"
-        },
-        {
-          "titre": "Disruption Targets Major Chinese-Language Phishing Kits with Japanese Focus",
-          "site": "Proofpoint Threat Insight",
-          "url": "https://www.proofpoint.com/us/blog/threat-insight/disruption-targets-major-chinese-language-phishing-kits-japanese-focus",
-          "date": "2026-10-14",
-          "image": "https://www.proofpoint.com/sites/default/files/styles/metatag/public/blog-banners/pfpt-blog-laptop-phishing.jpg.webp?itok=Moo73Kqk"
-        },
-        {
-          "titre": "Microsoft takes down 3 major phishing platforms used by Chinese cybercriminals",
-          "site": "The Record",
-          "url": "https://therecord.media/microsoft-takes-down-3-major-chinese-phishing-platforms",
-          "date": "2026-10-14",
-          "image": "https://cms.therecord.media/uploads/Microsoftbuilding_89382ec37f.jpg"
-        },
-        {
-          "titre": "Global takedown hits network behind 1 billion phishing messages",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/global-takedown-hits-network-behind-1-billion-phishing-messages/",
-          "date": "2026-10-14",
-          "image": "https://www.bleepstatic.com/content/hl-images/2026/10/14/phishing.jpg"
-        },
-        {
-          "titre": "The hidden network: Inside the phishing infrastructure ecosystem powering global cybercrime",
-          "site": "Microsoft Threat Intelligence",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/10/14/the-hidden-network-inside-the-phishing-infrastructure-ecosystem-powering-global-cybercrime/",
-          "date": "2026-10-14",
-          "image": "https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/10/Storm-3119-and-Storm-2990-featured.png"
-        },
-        {
-          "titre": "Microsoft Disrupts 3 Phishing Kits Linked to Over 1 Billion Scam Messages",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/10/microsoft-disrupts-3-phishing-kits.html",
-          "date": "2026-10-14",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhtmZA0sGFnGRVBoPOHXGNOr-Q1MpdbCUNVrfxBTV6z_URgCka1DOH4xcc_WuismhU3W1BEiostTKZetIhtrFyXrInKdz_jqK6Dtia5TDOqRiu4rkktKmF2Iz1br28coCyU3c5td-yrINUgjYIdwG-7q_n1fEZT_mumUoVBp2HfNPKHnqC3jTryRDL7hxAL/s1700-nu-rw-lo-l85-e365/phish-shop.jpg"
-        },
-        {
-          "titre": "Yam Store: The Phishing Network Behind a Billion Messages",
-          "site": "Dark Reading",
-          "url": "https://www.darkreading.com/cyberattacks-data-breaches/yam-store-phishing-network-behind-billion-messages",
-          "date": "2026-10-14"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-14-brooklyn-arnaque-crypto-russophones",
-      "title": "Arnaque aux cryptomonnaies visant les russophones de Brooklyn : serveurs et domaines saisis",
-      "created": "2026-10-14T21:30:00+00:00",
-      "updated": "2026-10-14T21:30:00+00:00",
-      "version": 1,
-      "resume": "Des criminels ont escroqué des russophones de Brooklyn avec de faux placements en cryptomonnaies. Le bureau du procureur de Brooklyn a perturbé 241 domaines et 112 serveurs [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Publicités Facebook en russe proposant des placements → prise de contact avec les victimes, sans intrusion technique décrite [1]."
-        },
-        {
-          "etape": "Guidage de la victime",
-          "texte": "Un faux conseiller appelle la victime → elle crée des comptes de cryptomonnaies et transfère des fonds vers des plateformes d'investissement [1]."
-        },
-        {
-          "etape": "Blocage des retraits",
-          "texte": "Retrait demandé → victimes bloquées hors de leurs comptes et sommées de payer frais et taxes [1]."
-        },
-        {
-          "etape": "Seconde escroquerie",
-          "texte": "Des semaines plus tard, offre de récupérer les cryptomonnaies volées contre paiement [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "web",
-            "type": "application",
-            "zone": "internet",
-            "nom": "Faux sites d'investissement",
-            "note": "Europe de l'Est"
-          },
-          {
-            "id": "usr",
-            "type": "utilisateur",
-            "zone": "victime",
-            "nom": "Victimes russophones de Brooklyn",
-            "note": "Fonds transférés"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "usr",
-            "etape": 1,
-            "texte": "Publicités Facebook en russe"
-          },
-          {
-            "de": "att",
-            "vers": "usr",
-            "etape": 2,
-            "texte": "Appel d'un faux conseiller"
-          },
-          {
-            "de": "usr",
-            "vers": "web",
-            "etape": 2,
-            "texte": "Fonds transférés vers les plateformes"
-          },
-          {
-            "de": "web",
-            "vers": "usr",
-            "etape": 3,
-            "texte": "Accès aux comptes bloqué, frais exigés"
-          }
-        ]
-      },
-      "limites": "Les sources ne nomment aucun groupe ni le nombre de victimes [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Non identifié : l'article parle de criminels [1]"
-      ],
-      "cibles": [
-        "Résidents russophones de Brooklyn [1]"
-      ],
-      "abreviations": [],
-      "sources": [
-        {
-          "titre": "Brooklyn DA’s office disrupts crypto scam targeting Russian community",
-          "site": "The Record",
-          "url": "https://therecord.media/brooklyn-da-server-takedowns-crypto-scam-russian-speakers",
-          "date": "2026-10-14",
-          "image": "https://cms.therecord.media/uploads/eric_gonzalez_brooklyn_da_1a04b6e52f.jpg"
         }
       ]
     }

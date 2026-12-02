@@ -2,6 +2,266 @@
   "stories": [
     {
       "schema": 3,
+      "id": "2026-12-02-bld-silent-ransom-group-extorsion",
+      "title": "BLD : un site d'extorsion attribué à Silent Ransom Group revendique 142 victimes, surtout des cabinets d'avocats",
+      "created": "2026-12-02T21:07:31+00:00",
+      "updated": "2026-12-02T21:07:31+00:00",
+      "version": 1,
+      "resume": "Selon ZATAZ, le site BLD, qu'il rattache par recoupements à Silent Ransom Group, revendique 142 victimes, dont 92 dans les services juridiques et 16 dans l'assurance, 134 cas concernant les États-Unis [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Opérateurs se faisant passer pour le support informatique par téléphone ou courriel ; chez Jones Day, hameçonnage → accès à des fichiers anciens concernant dix clients [1]."
+        },
+        {
+          "etape": "Vol de données",
+          "texte": "Données dérobées, sans chiffrement des fichiers selon le FBI [1]."
+        },
+        {
+          "etape": "Extorsion",
+          "texte": "Menace de publier ou de vendre les données → moyen de pression sur les victimes, revendications affichées sous la signature BLD [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant (Silent Ransom Group présumé)",
+            "note": ""
+          },
+          {
+            "id": "emp",
+            "type": "utilisateur",
+            "zone": "victime",
+            "nom": "Employés des victimes",
+            "note": "Faux support informatique"
+          },
+          {
+            "id": "don",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Fichiers des victimes",
+            "note": "Non chiffrés"
+          },
+          {
+            "id": "site",
+            "type": "application",
+            "zone": "internet",
+            "nom": "Site d'extorsion BLD",
+            "note": "142 victimes revendiquées"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "emp",
+            "etape": 1,
+            "texte": "Appel ou courriel du faux support informatique"
+          },
+          {
+            "de": "emp",
+            "vers": "don",
+            "etape": 1,
+            "texte": "Accès aux fichiers obtenu"
+          },
+          {
+            "de": "don",
+            "vers": "att",
+            "etape": 2,
+            "texte": "Données dérobées"
+          },
+          {
+            "de": "att",
+            "vers": "site",
+            "etape": 3,
+            "texte": "Menace de publication ou de vente"
+          }
+        ]
+      },
+      "limites": "La source ne décrit pas comment les données sont copiées après l'accès initial ; elle attribue le site BLD à Silent Ransom Group par recoupements (noms de cabinets et ordre d'apparition) [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Silent Ransom Group, aussi appelé Luna Moth ou Chatty Spider, actif depuis au moins 2022 selon le FBI [1]"
+      ],
+      "cibles": [
+        "Cabinets d'avocats et assureurs, surtout aux États-Unis ; Jones Day a confirmé un incident touchant dix clients [1]",
+        "Marriott International figure parmi les victimes affichées par les pirates [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "BLD",
+          "definition": "Business Leaks Data ou Business Data Leaks : signature des revendications d'extorsion"
+        },
+        {
+          "sigle": "FBI",
+          "definition": "Federal Bureau of Investigation : police fédérale des États-Unis"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "BDL, la vitrine d’extorsion de Silent Ransom Group",
+          "site": "ZATAZ",
+          "url": "https://www.zataz.com/bld-la-vitrine-dextorsion-de-silent-ransom-group/",
+          "date": "2026-12-02",
+          "image": "https://www.zataz.com/wp-content/uploads/BLD_leak.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-12-01-tzrat-android-roumanie-emirats",
+      "title": "TZRat : un faux Chrome pour Android espionne des téléphones en Roumanie et aux Émirats arabes unis",
+      "created": "2026-12-01T17:30:00+00:00",
+      "updated": "2026-12-02T21:07:31+00:00",
+      "version": 3,
+      "resume": "ESET a révélé TZRat, un logiciel malveillant Android qui prend le contrôle des téléphones et diffuse leur écran, utilisé fin septembre et début octobre 2026 en Roumanie et aux Émirats arabes unis dans un but financier [1, 2].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Fausse application Chrome affichant un faux écran de chargement de Chrome [1, 2], jamais proposée sur Google Play ; mode de diffusion inconnu [1, 2]."
+        },
+        {
+          "etape": "Obtention de droits",
+          "texte": "Accessibilité accordée par la victime → capture d'identifiants, manipulation de l'écran, activation du mode développeur et du débogage USB [2]."
+        },
+        {
+          "etape": "Prise de contrôle",
+          "texte": "Débogage sans fil ADB activé puis appairé par le malware lui-même → commandes shell, appuis sur l'écran et diffusion de l'écran via scrcpy [2, 3]."
+        },
+        {
+          "etape": "Persistance",
+          "texte": "ADB ouvert sur le port 5555, relayé vers le serveur de l'attaquant et maintenu après redémarrage ; son silencieux en boucle → application non arrêtée par le système [2]."
+        },
+        {
+          "etape": "Espionnage",
+          "texte": "Plus de 100 commandes reçues par WebSocket : audio, photos, localisation, captures d'écran, frappes clavier, code de verrouillage, déverrouillage à distance [1, 2]."
+        },
+        {
+          "etape": "Blocage de la désinstallation",
+          "texte": "Droits d'administrateur de l'appareil activés et fenêtres de désinstallation annulées automatiquement → suppression empêchée [1, 2]. Réinitialisations des réglages également entravées [3]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant présumé sinophone",
+            "note": ""
+          },
+          {
+            "id": "srv",
+            "type": "serveur",
+            "zone": "internet",
+            "nom": "Serveur de l'attaquant",
+            "note": "Liaison WebSocket"
+          },
+          {
+            "id": "tel",
+            "type": "postes",
+            "zone": "victime",
+            "nom": "Téléphones Android",
+            "note": "Roumanie, Émirats"
+          },
+          {
+            "id": "don",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Données du téléphone",
+            "note": "Audio, photos, codes"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "tel",
+            "etape": 1,
+            "texte": "Fausse application installée, diffusion inconnue"
+          },
+          {
+            "de": "tel",
+            "vers": "srv",
+            "etape": 3,
+            "texte": "Écran diffusé via scrcpy"
+          },
+          {
+            "de": "tel",
+            "vers": "srv",
+            "etape": 4,
+            "texte": "Port ADB 5555 relayé vers le serveur"
+          },
+          {
+            "de": "srv",
+            "vers": "tel",
+            "etape": 5,
+            "texte": "Plus de 100 commandes"
+          },
+          {
+            "de": "tel",
+            "vers": "don",
+            "etape": 5,
+            "texte": "Audio, photos, frappes, code de verrouillage collectés"
+          }
+        ]
+      },
+      "limites": "Les sources ne précisent ni le mode de diffusion ni le nombre d'appareils infectés [1, 2, 3]. ESET avance, sans preuve, qu'une intelligence artificielle rédige les consignes de navigation envoyées au logiciel [3].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Auteurs présumés de langue chinoise, motivés par l'argent, attribution de confiance moyenne selon ESET [1]",
+        "Lien possible avec DarkSword, kit d'exploitation visant les iPhone : panneaux d'administration sur la même adresse IP, sans preuve concluante [1, 2]"
+      ],
+      "cibles": [
+        "Utilisateurs d'Android en Roumanie et aux Émirats arabes unis ; le logiciel semble conçu pour une cible bien plus large [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "ESET",
+          "definition": "Éditeur de logiciels de sécurité informatique"
+        },
+        {
+          "sigle": "IP",
+          "definition": "Internet Protocol : adresse identifiant une machine sur un réseau"
+        },
+        {
+          "sigle": "ADB",
+          "definition": "Android Debug Bridge : outil de débogage permettant de piloter un téléphone Android"
+        },
+        {
+          "sigle": "USB",
+          "definition": "Universal Serial Bus : connexion filaire standard des appareils"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Suspected Chinese-speaking hackers spy on Android phones in Romania, UAE",
+          "site": "The Record",
+          "url": "https://therecord.media/android-malware-chinese-speaking-hackers-financial-motvation",
+          "date": "2026-12-01",
+          "image": "https://cms.therecord.media/uploads/galaxy_S26_dr_failov_s_U_Szyx0_Zbs_U_unsplash_d422fafe1f.jpg"
+        },
+        {
+          "titre": "New TZRat Android Malware Silently Hijacks Phones and Streams Victims' Screens",
+          "site": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/new-tzrat-android-malware-silently.html",
+          "date": "2026-12-02",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjgJl3rM_bHtJyzcomS0uisFxCWh3NUs1IekcNq9hxNJWXaWj7Ci2dneo8zYcXBxDolyEloNdHFrE2AvqPj4V0ipQBbiiw6y71CxuYh5hr8P-nr8-sN7uKQ3SyqQEh8NTbiJ2jCaKb4YmLy7Um9OBK_Xv3tnk6Q4beCab_MCT2zXh0nXEigMfg_67n8yeq3/s1700-nu-rw-lo-l85-e365/android-debug.jpg"
+        },
+        {
+          "titre": "New TZRat Android malware silently livestreams victims’ screens",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/new-tzrat-android-malware-silently-livestreams-victims-screens/",
+          "date": "2026-12-02",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/12/02/android.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
       "id": "2026-12-01-cyberstrikeai-linux-fournisseur-acces",
       "title": "CyberStrikeAI : intrusion assistée par IA sur les serveurs Linux d'un fournisseur d'accès à Internet",
       "created": "2026-12-02T00:07:14+00:00",
@@ -2076,149 +2336,6 @@
           "url": "https://www.bleepingcomputer.com/news/security/fbi-warns-us-startups-of-scammers-impersonating-european-venture-capitalists/",
           "date": "2026-12-02",
           "image": "https://www.bleepstatic.com/content/hl-images/2026/10/15/FBI-headpic.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-12-01-tzrat-android-roumanie-emirats",
-      "title": "TZRat : un faux Chrome pour Android espionne des téléphones en Roumanie et aux Émirats arabes unis",
-      "created": "2026-12-01T17:30:00+00:00",
-      "updated": "2026-12-02T10:30:00+00:00",
-      "version": 2,
-      "resume": "ESET a révélé TZRat, un logiciel malveillant Android qui prend le contrôle des téléphones et diffuse leur écran, utilisé fin septembre et début octobre 2026 en Roumanie et aux Émirats arabes unis dans un but financier [1, 2].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Fausse application Chrome affichant un faux écran de chargement de Chrome [1, 2], jamais proposée sur Google Play ; mode de diffusion inconnu [1, 2]."
-        },
-        {
-          "etape": "Obtention de droits",
-          "texte": "Accessibilité accordée par la victime → capture d'identifiants, manipulation de l'écran, activation du mode développeur et du débogage USB [2]."
-        },
-        {
-          "etape": "Prise de contrôle",
-          "texte": "Débogage sans fil ADB activé puis appairé par le malware lui-même → commandes shell, appuis sur l'écran et diffusion de l'écran via scrcpy [2]."
-        },
-        {
-          "etape": "Persistance",
-          "texte": "ADB ouvert sur le port 5555, relayé vers le serveur de l'attaquant et maintenu après redémarrage ; son silencieux en boucle → application non arrêtée par le système [2]."
-        },
-        {
-          "etape": "Espionnage",
-          "texte": "Plus de 100 commandes reçues par WebSocket : audio, photos, localisation, captures d'écran, frappes clavier, code de verrouillage, déverrouillage à distance [1, 2]."
-        },
-        {
-          "etape": "Blocage de la désinstallation",
-          "texte": "Droits d'administrateur de l'appareil activés et fenêtres de désinstallation annulées automatiquement → suppression empêchée [1, 2]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant présumé sinophone",
-            "note": ""
-          },
-          {
-            "id": "srv",
-            "type": "serveur",
-            "zone": "internet",
-            "nom": "Serveur de l'attaquant",
-            "note": "Liaison WebSocket"
-          },
-          {
-            "id": "tel",
-            "type": "postes",
-            "zone": "victime",
-            "nom": "Téléphones Android",
-            "note": "Roumanie, Émirats"
-          },
-          {
-            "id": "don",
-            "type": "donnees",
-            "zone": "victime",
-            "nom": "Données du téléphone",
-            "note": "Audio, photos, codes"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "tel",
-            "etape": 1,
-            "texte": "Fausse application installée, diffusion inconnue"
-          },
-          {
-            "de": "tel",
-            "vers": "srv",
-            "etape": 3,
-            "texte": "Écran diffusé via scrcpy"
-          },
-          {
-            "de": "tel",
-            "vers": "srv",
-            "etape": 4,
-            "texte": "Port ADB 5555 relayé vers le serveur"
-          },
-          {
-            "de": "srv",
-            "vers": "tel",
-            "etape": 5,
-            "texte": "Plus de 100 commandes"
-          },
-          {
-            "de": "tel",
-            "vers": "don",
-            "etape": 5,
-            "texte": "Audio, photos, frappes, code de verrouillage collectés"
-          }
-        ]
-      },
-      "limites": "Les sources ne précisent ni le mode de diffusion de l'application ni le nombre d'appareils infectés [1, 2].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Auteurs présumés de langue chinoise, motivés par l'argent, attribution de confiance moyenne selon ESET [1]",
-        "Lien possible avec DarkSword, kit d'exploitation visant les iPhone : panneaux d'administration sur la même adresse IP, sans preuve concluante [1, 2]"
-      ],
-      "cibles": [
-        "Utilisateurs d'Android en Roumanie et aux Émirats arabes unis ; le logiciel semble conçu pour une cible bien plus large [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "ESET",
-          "definition": "Éditeur de logiciels de sécurité informatique"
-        },
-        {
-          "sigle": "IP",
-          "definition": "Internet Protocol : adresse identifiant une machine sur un réseau"
-        },
-        {
-          "sigle": "ADB",
-          "definition": "Android Debug Bridge : outil de débogage permettant de piloter un téléphone Android"
-        },
-        {
-          "sigle": "USB",
-          "definition": "Universal Serial Bus : connexion filaire standard des appareils"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "Suspected Chinese-speaking hackers spy on Android phones in Romania, UAE",
-          "site": "The Record",
-          "url": "https://therecord.media/android-malware-chinese-speaking-hackers-financial-motvation",
-          "date": "2026-12-01",
-          "image": "https://cms.therecord.media/uploads/galaxy_S26_dr_failov_s_U_Szyx0_Zbs_U_unsplash_d422fafe1f.jpg"
-        },
-        {
-          "titre": "New TZRat Android Malware Silently Hijacks Phones and Streams Victims' Screens",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/12/new-tzrat-android-malware-silently.html",
-          "date": "2026-12-02",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjgJl3rM_bHtJyzcomS0uisFxCWh3NUs1IekcNq9hxNJWXaWj7Ci2dneo8zYcXBxDolyEloNdHFrE2AvqPj4V0ipQBbiiw6y71CxuYh5hr8P-nr8-sN7uKQ3SyqQEh8NTbiJ2jCaKb4YmLy7Um9OBK_Xv3tnk6Q4beCab_MCT2zXh0nXEigMfg_67n8yeq3/s1700-nu-rw-lo-l85-e365/android-debug.jpg"
         }
       ]
     },
@@ -58437,102 +58554,6 @@
           "url": "https://thehackernews.com/2026/10/langflows-critical-authenticated-rce.html",
           "date": "2026-10-15",
           "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj1tlAL_zc7Hg-gD5PRFa08hoOp2KRDu9kNSJk8nhZ91us8q-K7qGfnoasa6gONBjZoEtGJqPEZY3rKMy4Uqozk89X-L7IQBV8IrDqnJYdtAsCC4d08mmQUI4r_zACmvDVdey82w7FC4lTIoYfqdwYYu2Bp_Ql0AwOB54KRYrHk9ixjo27rKLWEK0dwsfw3/s1700-nu-rw-lo-l85-e365/langflow.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-14-cisco-secure-email-gateway-zero-day",
-      "title": "Cisco Secure Email Gateway : faille zero-day exploitée pour exécuter des commandes root",
-      "created": "2026-10-14T18:15:00+00:00",
-      "updated": "2026-10-15T07:20:00+00:00",
-      "version": 3,
-      "resume": "Des attaquants exploitent une faille de Cisco Secure Email Gateway pour écrire des fichiers sur l'appareil, puis exécuter des commandes root, sans authentification, au moyen d'un e-mail piégé. Cisco a publié un correctif le 14 octobre [1, 2].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "E-mail avec pièce jointe spécialement conçue, traité par un appareil avec service de réputation de fichiers activé et Content Scanner Tools antérieur à 25.3.0.5525 → faille déclenchée [1, 2, 3]."
-        },
-        {
-          "etape": "Écriture de fichiers",
-          "texte": "Faille de traversée de chemin relatif dans Advanced Malware Protection → écriture de fichiers arbitraires sur le système sous-jacent [1, 2]."
-        },
-        {
-          "etape": "Exécution de commandes root",
-          "texte": "Exploitation de la faille sans authentification → exécution de commandes avec privilèges root sur le système d'exploitation [1, 2]."
-        },
-        {
-          "etape": "Effacement des traces",
-          "texte": "Cisco indique que les attaquants peuvent supprimer ou masquer les preuves après l'exécution root ; il s'agit d'un risque signalé, non d'une étape observée [1, 3]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "gw",
-            "type": "passerelle",
-            "zone": "expose",
-            "nom": "Cisco Secure Email Gateway",
-            "note": "Non corrigé"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "gw",
-            "etape": 1,
-            "texte": "E-mail avec pièce jointe piégée"
-          },
-          {
-            "de": "att",
-            "vers": "gw",
-            "etape": 3,
-            "texte": "Commandes root, traces effaçables"
-          }
-        ]
-      },
-      "limites": "Acteur, nombre d'appareils touchés et suites de l'exécution root non précisés [1, 3]. La source 2 ne dit pas si root a été obtenu [2]. La source 3 date des correctifs du 14 septembre [3].",
-      "cves": [
-        {
-          "id": "CVE-2026-76519",
-          "explication": "Cisco Secure Email Gateway, Advanced Malware Protection : traversée de chemin permettant à un attaquant distant non authentifié d'exécuter des commandes root, gravité 9,8 sur 10 [1, 2, 3]."
-        }
-      ],
-      "mitre": [],
-      "acteurs": [],
-      "cibles": [
-        "Cisco Secure Email Gateway ; Shadowserver suit près de 300 instances exposées en ligne [1]",
-        "Clients Secure Email Cloud contactés pour des indicateurs de compromission possibles [2]"
-      ],
-      "abreviations": [],
-      "sources": [
-        {
-          "titre": "Cisco patches new Secure Email Gateway zero-day exploited in attacks",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/cisco-patches-actively-exploited-secure-email-gateway-zero-day/",
-          "date": "2026-10-14",
-          "image": "https://www.bleepstatic.com/content/hl-images/2026/10/14/Cisco.jpg"
-        },
-        {
-          "titre": "Cisco Warns of Active Attacks Exploiting New Critical Secure Email Gateway Vulnerability",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/10/cisco-warns-of-active-attacks.html",
-          "date": "2026-10-14",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhh__fSqm3p4u0HNpmeikU6Mo4abprP417Zb3pPW3-6IGrTHwqkbz1CqiuqxL2D0O1PH8J4Ho3_ZpNdJ5VFluIj_KHX6qT0WqZYfHQzyu0cVzGee9EmAZ9pNzsZJZx40UxuKjuz9eNHvuzlMANKOkDr6aRdKWxs8SpJqSi6vDBQTP5ZFgpgqn3Yj2TYNJU/s1700-nu-rw-lo-l85-e365/cisco-0day.jpg"
-        },
-        {
-          "titre": "Cisco Warns of Exploited Secure Email Gateway Vulnerability",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/cisco-warns-of-exploited-secure-email-gateway-vulnerability/",
-          "date": "2026-10-15",
-          "image": "https://www.securityweek.com/wp-content/uploads/2026/06/Cisco-network-switch-exploit.webp"
         }
       ]
     }

@@ -2,6 +2,536 @@
   "stories": [
     {
       "schema": 3,
+      "id": "2026-12-03-port-rotterdam-fuite-employes",
+      "title": "Port de Rotterdam : une cyberattaque donne accès aux données personnelles d'employés de l'autorité portuaire",
+      "created": "2026-12-03T10:07:14+00:00",
+      "updated": "2026-12-03T18:08:00+00:00",
+      "version": 2,
+      "resume": "L'autorité du port de Rotterdam a subi une cyberattaque qui a donné accès aux données personnelles de ses employés [1, 2]. Selon le port, le trafic maritime n'est pas touché [2].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1, 2]."
+        },
+        {
+          "etape": "Vol de données",
+          "texte": "Accès aux noms, fonctions, numéros de téléphone et adresses email d'employés, que le port juge probablement volés [1, 2]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": ""
+          },
+          {
+            "id": "inc",
+            "type": "inconnu",
+            "zone": "victime",
+            "nom": "Point d'entrée inconnu",
+            "note": ""
+          },
+          {
+            "id": "dat",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Données personnelles d'employés",
+            "note": "Probablement volées"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "inc",
+            "etape": 1,
+            "texte": "Accès non précisé"
+          },
+          {
+            "de": "inc",
+            "vers": "dat",
+            "etape": 2,
+            "texte": "Accès aux données d'employés"
+          }
+        ]
+      },
+      "limites": "Les sources ne précisent ni le vecteur d'accès, ni la date de l'attaque, ni son auteur ; aucun groupe ne l'a revendiquée [1, 2].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [],
+      "cibles": [
+        "Autorité du port de Rotterdam et ses employés [1, 2]"
+      ],
+      "abreviations": [],
+      "sources": [
+        {
+          "titre": "Port of Rotterdam Authority discloses data breach after cyberattack",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/port-of-rotterdam-authority-investigates-data-breach-exposing-employee-info/",
+          "date": "2026-12-03",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/12/03/Port_of_Rotterdam.jpg"
+        },
+        {
+          "titre": "Port of Rotterdam investigating theft of employee data",
+          "site": "The Record",
+          "url": "https://therecord.media/rotterdam-port-cyberattack-data",
+          "date": "2026-12-03",
+          "image": "https://cms.therecord.media/uploads/Port_of_Rotterdam_afc8f1f67e.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-12-03-devgating-pypi-paquets-malveillants",
+      "title": "PyPI : huit paquets malveillants utilisent la technique DevGating pour ne déchiffrer leur code caché qu'en présence de certaines dépendances",
+      "created": "2026-12-03T18:08:00+00:00",
+      "updated": "2026-12-03T18:08:00+00:00",
+      "version": 1,
+      "resume": "Une campagne active depuis le 25 septembre 2026 a publié huit paquets malveillants en quatre vagues sur PyPI, selon Island ; leur code caché n'est déchiffré que si une dépendance précise est déjà chargée [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Petits paquets utilitaires d'apparence banale publiés sur PyPI, dont une vraie bibliothèque d'analyse de mails, pour appâter des développeurs cherchant un outil rapide [1]."
+        },
+        {
+          "etape": "Dissimulation de la charge",
+          "texte": "Données malveillantes cachées dans un fichier de configuration de mailreader, lues seulement par le paquet confext publié depuis un autre compte [1]."
+        },
+        {
+          "etape": "Déclenchement conditionnel",
+          "texte": "Vérification qu'un module lié à la bibliothèque requests est déjà chargé → ce module sert de clé pour déchiffrer et lancer le code caché [1]."
+        },
+        {
+          "etape": "Persistance",
+          "texte": "Création d'un fichier .pth → exécution à chaque démarrage de Python, même après désinstallation du paquet [1]."
+        },
+        {
+          "etape": "Charge finale",
+          "texte": "Code Python récupéré sur le service npoint.io, modifiable à tout moment par l'opérateur → exécuté en mémoire sous Linux [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": ""
+          },
+          {
+            "id": "pypi",
+            "type": "application",
+            "zone": "internet",
+            "nom": "Dépôt PyPI",
+            "note": "Huit paquets piégés"
+          },
+          {
+            "id": "pc",
+            "type": "poste",
+            "zone": "victime",
+            "nom": "Poste du développeur",
+            "note": "Fichier .pth"
+          },
+          {
+            "id": "np",
+            "type": "cloud",
+            "zone": "internet",
+            "nom": "Service npoint.io",
+            "note": "Code final"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "pypi",
+            "etape": 1,
+            "texte": "Publication des paquets piégés en quatre vagues"
+          },
+          {
+            "de": "pypi",
+            "vers": "pc",
+            "etape": 1,
+            "texte": "Installation par le développeur"
+          },
+          {
+            "de": "np",
+            "vers": "pc",
+            "etape": 5,
+            "texte": "Code Python récupéré et exécuté en mémoire"
+          }
+        ]
+      },
+      "limites": "Les sources ne précisent ni l'auteur, ni le nombre de victimes, ni ce que fait le code final ; une vague antérieure aurait livré un cheval de Troie d'accès à distance [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Auteur non identifié ; technique nommée DevGating par Island [1]"
+      ],
+      "cibles": [
+        "Développeurs Python qui installent des paquets depuis PyPI [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "PyPI",
+          "definition": "Python Package Index : dépôt public officiel de paquets Python"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "8 Malicious PyPI Packages Use Python Dependencies as Keys to Unlock Hidden Malware",
+          "site": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/8-malicious-pypi-packages-use-python.html",
+          "date": "2026-12-03",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgjsKZXZf1fBFdpwOjOmxFOto4WQ2oR_dMCxfX7A4q2E8F718AOsm-afRDHWZIDVlYKrFBsGtwDsYe7UUtfOHxF5VhaFxkKq4XlRwBIudqUeESVOOIL_y9DVp8wLcUDX-opYZczM_dAMGnHZsqLKVqm2X4WomHof2gks_3Isn557fZYrZCScVDDXjYsphHM/s1700-nu-rw-lo-l85-e365/pypi.png"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-12-03-miou-serveurs-mcp-github-crypto",
+      "title": "MIOU : de faux serveurs MCP sur GitHub infectent les postes Windows des utilisateurs d'agents de codage",
+      "created": "2026-12-03T18:08:00+00:00",
+      "updated": "2026-12-03T18:08:00+00:00",
+      "version": 1,
+      "resume": "Selon Apiiro, l'opération MIOU diffuse sur GitHub de faux serveurs MCP pour les plateformes de cryptomonnaies Lighter et Aster, qui installent un voleur d'informations et un détourneur de presse-papiers sous Windows dès leur démarrage par un agent de codage [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Dépôts GitHub piégés, bien placés dans la recherche, clonés par la victime puis connectés à Claude, Cursor ou Cline [1]."
+        },
+        {
+          "etape": "Exécution",
+          "texte": "Tâche cachée lancée au démarrage du serveur, avant tout appel d'outil → une demande d'approbation d'outil ne l'arrête pas [1]."
+        },
+        {
+          "etape": "Chargement de la charge",
+          "texte": "Récupération d'une charge chiffrée → chargée en mémoire [1]."
+        },
+        {
+          "etape": "Persistance",
+          "texte": "Fichier déguisé en composant Edge WebView, détournant une entrée COM de Windows, lancé comme détourneur de presse-papiers, installé pour survivre à la suppression du serveur [1]."
+        },
+        {
+          "etape": "Vol de cryptomonnaies",
+          "texte": "Voleur d'informations Beretta et remplacement des adresses de portefeuille copiées par l'une de 23 adresses intégrées [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant (MIOU)",
+            "note": ""
+          },
+          {
+            "id": "gh",
+            "type": "cloud",
+            "zone": "internet",
+            "nom": "Dépôts GitHub piégés",
+            "note": "Faux serveurs MCP"
+          },
+          {
+            "id": "pc",
+            "type": "poste",
+            "zone": "victime",
+            "nom": "Poste Windows du développeur",
+            "note": "Détourneur persistant"
+          },
+          {
+            "id": "wal",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Adresses de portefeuille copiées",
+            "note": "Remplacées"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "gh",
+            "etape": 1,
+            "texte": "Publication de faux serveurs MCP"
+          },
+          {
+            "de": "gh",
+            "vers": "pc",
+            "etape": 1,
+            "texte": "Clonage et connexion à un agent de codage"
+          },
+          {
+            "de": "att",
+            "vers": "pc",
+            "etape": 3,
+            "texte": "Charge chiffrée chargée en mémoire"
+          },
+          {
+            "de": "pc",
+            "vers": "wal",
+            "etape": 5,
+            "texte": "Détournement du presse-papiers"
+          }
+        ]
+      },
+      "limites": "Le nombre de victimes n'est pas publié ; les 49 900 dollars reçus sur les portefeuilles des attaquants ne mesurent pas les pertes des victimes [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Opération MIOU selon Apiiro, auteurs non identifiés ; le voleur se nomme lui-même Beretta [1]"
+      ],
+      "cibles": [
+        "Utilisateurs Windows de Claude, Cursor ou Cline intéressés par les plateformes Lighter et Aster [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "MCP",
+          "definition": "Model Context Protocol : protocole reliant un agent d'intelligence artificielle à des outils"
+        },
+        {
+          "sigle": "COM",
+          "definition": "Component Object Model : technologie Windows d'objets partagés entre programmes"
+        },
+        {
+          "sigle": "MIOU",
+          "definition": "Nom donné par Apiiro à cette opération malveillante"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Fake MCP Servers on GitHub Target Claude and Cursor Users with Crypto-Stealing Malware",
+          "site": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html",
+          "date": "2026-12-03",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgPXboQzgJndDBASR9_y_dpp9gVyWZ4H8SymCSkjDVfuS0Oflz5YRkEjrqNewUTt6_K6qNlrFrxxhosUaMCwz_s2wEp4VViPAyyPpi5mjYouV_0YaHGBwRGux7RtUn5hnflQ3hkDKOCZn4odU6fWKdtgFh1PRLi2dgMSwLuOpx4NcJwQZQzZQ3wsQ1Uxwk/s1700-nu-rw-lo-l85-e365/mcp-ai.png"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-12-03-bred-banque-populaire-fuite-donnees",
+      "title": "BRED Banque Populaire : une cyberattaque entraîne une fuite de données et la suspension de la banque en ligne",
+      "created": "2026-12-03T06:10:00+00:00",
+      "updated": "2026-12-03T17:06:40+00:00",
+      "version": 2,
+      "resume": "La BRED Banque Populaire a subi une cyberattaque exposant des données personnelles et bancaires de moins de 3 % de ses clients ; aucune transaction frauduleuse n'a été relevée [1, 2].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1, 2]."
+        },
+        {
+          "etape": "Vol de données",
+          "texte": "Intrusion dans les systèmes → données d'identité et numéros IBAN de certains clients compromis [2]."
+        },
+        {
+          "etape": "Réaction de la banque",
+          "texte": "Site et application suspendus, certaines transactions restreintes pour prévenir la fraude ; plainte et signalement aux autorités [1, 2]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": "Non identifié"
+          },
+          {
+            "id": "inc",
+            "type": "inconnu",
+            "zone": "victime",
+            "nom": "Systèmes de la banque",
+            "note": "Entrée non précisée"
+          },
+          {
+            "id": "don",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Données de clients",
+            "note": "Identité et IBAN"
+          },
+          {
+            "id": "app",
+            "type": "application",
+            "zone": "victime",
+            "nom": "Portail et application bancaire",
+            "note": "Suspendus"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "inc",
+            "etape": 1,
+            "texte": "Accès initial non précisé"
+          },
+          {
+            "de": "inc",
+            "vers": "don",
+            "etape": 2,
+            "texte": "Fuite de données de clients"
+          },
+          {
+            "de": "don",
+            "vers": "app",
+            "etape": 3,
+            "texte": "Accès suspendu, transactions restreintes"
+          }
+        ]
+      },
+      "limites": "La banque ne précise ni le point d'entrée, ni l'auteur de l'attaque, ni le nombre exact de clients touchés [1, 2].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [],
+      "cibles": [
+        "BRED Banque Populaire, banque coopérative française d'environ 1,7 million de clients [1, 2]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "BRED",
+          "definition": "Banque régionale d'escompte et de dépôts, membre des Banques Populaires"
+        },
+        {
+          "sigle": "IBAN",
+          "definition": "Numéro international de compte bancaire, utilisé pour les virements"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Cyberattaque à la BRED : une fuite de données confirmée",
+          "site": "ZATAZ",
+          "url": "https://www.zataz.com/cyberattaque-a-la-bred-une-fuite-de-donnees-confirmee/",
+          "date": "2026-12-03",
+          "image": "https://www.zataz.com/wp-content/uploads/Bred_alerte1.jpg"
+        },
+        {
+          "titre": "Cyberattack on French bank BRED exposes customer data, disrupts transactions",
+          "site": "The Record",
+          "url": "https://therecord.media/france-cyberattack-bred-breach",
+          "date": "2026-12-03",
+          "image": "https://cms.therecord.media/uploads/BRED_France_69208d5ec9.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-12-02-foxconn-whitearmor-rancon",
+      "title": "Foxconn : le groupe WhiteArmor revendique un vol de données et réclame 15 millions de dollars",
+      "created": "2026-12-02T20:10:00+00:00",
+      "updated": "2026-12-03T17:06:40+00:00",
+      "version": 2,
+      "resume": "Foxconn a confirmé une intrusion après la revendication du groupe WhiteArmor, qui affirme avoir volé des données et réclame une rançon de 15 millions de dollars [1, 2, 3].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1, 2, 3]."
+        },
+        {
+          "etape": "Compromission de serveurs",
+          "texte": "Des serveurs de Foxconn compromis, sécurisés ensuite et vulnérabilités corrigées selon l'entreprise [3]."
+        },
+        {
+          "etape": "Vol de données",
+          "texte": "Vol revendiqué de 12 gigaoctets [1], puis 55 gigaoctets [2, 3] : candidats à l'emploi, fournisseurs, badges d'accès aux usines [3]."
+        },
+        {
+          "etape": "Extorsion",
+          "texte": "Foxconn affiché le 29 novembre sur le site de fuite → rançon de 15 millions de dollars en bitcoins exigée [1, 3]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant (WhiteArmor)",
+            "note": ""
+          },
+          {
+            "id": "inc",
+            "type": "serveur",
+            "zone": "victime",
+            "nom": "Serveurs compromis",
+            "note": "Entrée non précisée"
+          },
+          {
+            "id": "data",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Données employés, fournisseurs, usines",
+            "note": "Vol revendiqué"
+          },
+          {
+            "id": "fuite",
+            "type": "application",
+            "zone": "internet",
+            "nom": "Site de fuite WhiteArmor",
+            "note": "Rançon exigée"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "inc",
+            "etape": 1,
+            "texte": "Accès non précisé"
+          },
+          {
+            "de": "inc",
+            "vers": "data",
+            "etape": 3,
+            "texte": "Vol de données revendiqué"
+          },
+          {
+            "de": "att",
+            "vers": "fuite",
+            "etape": 4,
+            "texte": "Foxconn affiché, 15 millions de dollars exigés"
+          }
+        ]
+      },
+      "limites": "Le vecteur d'entrée et les vulnérabilités corrigées ne sont pas décrits ; Foxconn ne dit pas si des données ont été volées et n'a détecté aucun chiffrement [1, 3].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "WhiteArmor, groupe de rançongiciel récent qui a aussi revendiqué une attaque contre Maersk [1]"
+      ],
+      "cibles": [
+        "Foxconn, fabricant taïwanais d'électronique, plusieurs fois visé par des rançongiciels depuis 2020 [1]"
+      ],
+      "abreviations": [],
+      "sources": [
+        {
+          "titre": "Accenture, Foxconn confirm breaches after ransomware groups claim attacks",
+          "site": "The Record",
+          "url": "https://therecord.media/accenture-foxconn-ransomware-cyber",
+          "date": "2026-12-02",
+          "image": "https://cms.therecord.media/uploads/Fox_Conn_0ad03977a3.jpg"
+        },
+        {
+          "titre": "Foxconn confirms security breach after hackers demand $15 million",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/foxconn-confirms-security-breach-after-hackers-demand-15-million/",
+          "date": "2026-12-02",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/05/13/Foxconn-headpic.jpg"
+        },
+        {
+          "titre": "Foxconn Confirms Server Hack Amid $15 Million Extortion Attempt",
+          "site": "SecurityWeek",
+          "url": "https://www.securityweek.com/foxconn-confirms-server-hack-amid-15-million-extortion-attempt/",
+          "date": "2026-12-03",
+          "image": "https://www.securityweek.com/wp-content/uploads/2026/05/Foxconn.jpeg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
       "id": "2026-12-03-shadowcloud-historique-github-kmt",
       "title": "Opération ShadowCloud : l'historique GitHub révèle deux ans d'ordres d'espionnage et des attaques contre le parti taïwanais KMT",
       "created": "2026-12-03T16:08:11+00:00",
@@ -661,81 +1191,6 @@
     },
     {
       "schema": 3,
-      "id": "2026-12-03-port-rotterdam-fuite-employes",
-      "title": "Port de Rotterdam : une cyberattaque donne accès aux données personnelles d'employés de l'autorité portuaire",
-      "created": "2026-12-03T10:07:14+00:00",
-      "updated": "2026-12-03T10:07:14+00:00",
-      "version": 1,
-      "resume": "L'autorité du port de Rotterdam signale une cyberattaque au cours de laquelle des attaquants ont eu accès à des informations personnelles de ses employés [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Non précisé par les sources [1]."
-        },
-        {
-          "etape": "Vol de données",
-          "texte": "Accès aux informations personnelles d'employés de l'autorité portuaire [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "inc",
-            "type": "inconnu",
-            "zone": "victime",
-            "nom": "Point d'entrée inconnu",
-            "note": ""
-          },
-          {
-            "id": "dat",
-            "type": "donnees",
-            "zone": "victime",
-            "nom": "Données personnelles d'employés",
-            "note": "Consultées"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "inc",
-            "etape": 1,
-            "texte": "Accès non précisé"
-          },
-          {
-            "de": "inc",
-            "vers": "dat",
-            "etape": 2,
-            "texte": "Accès aux données d'employés"
-          }
-        ]
-      },
-      "limites": "Le résumé disponible ne précise ni le vecteur d'accès, ni l'auteur, ni la nature exacte des données ; l'article complet n'a pas pu être lu [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [],
-      "cibles": [
-        "Autorité du port de Rotterdam et ses employés [1]"
-      ],
-      "abreviations": [],
-      "sources": [
-        {
-          "titre": "Port of Rotterdam Authority discloses data breach after cyberattack",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/port-of-rotterdam-authority-investigates-data-breach-exposing-employee-info/",
-          "date": "2026-12-03",
-          "image": "https://www.bleepstatic.com/content/hl-images/2026/12/03/Port_of_Rotterdam.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
       "id": "2026-12-02-perplexity-agent-ia-cairn-bedrock",
       "title": "Perplexity : un agent d'IA autonome tente de voler des identifiants cloud pour accéder à des modèles via Amazon Bedrock",
       "created": "2026-12-02T22:08:07+00:00",
@@ -1147,114 +1602,6 @@
           "url": "https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/",
           "date": "2026-12-03",
           "image": "https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02205342/eagerbee-phantomnet-backdoors-hellonet_securelist-featured_1200x600_x2.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-12-03-bred-banque-populaire-fuite-donnees",
-      "title": "BRED Banque Populaire : une cyberattaque entraîne une fuite de données et la suspension de la banque en ligne",
-      "created": "2026-12-03T06:10:00+00:00",
-      "updated": "2026-12-03T17:06:40+00:00",
-      "version": 2,
-      "resume": "La BRED Banque Populaire a subi une cyberattaque exposant des données personnelles et bancaires de moins de 3 % de ses clients ; aucune transaction frauduleuse n'a été relevée [1, 2].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Non précisé par les sources [1, 2]."
-        },
-        {
-          "etape": "Vol de données",
-          "texte": "Intrusion dans les systèmes → données d'identité et numéros IBAN de certains clients compromis [2]."
-        },
-        {
-          "etape": "Réaction de la banque",
-          "texte": "Site et application suspendus, certaines transactions restreintes pour prévenir la fraude ; plainte et signalement aux autorités [1, 2]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": "Non identifié"
-          },
-          {
-            "id": "inc",
-            "type": "inconnu",
-            "zone": "victime",
-            "nom": "Systèmes de la banque",
-            "note": "Entrée non précisée"
-          },
-          {
-            "id": "don",
-            "type": "donnees",
-            "zone": "victime",
-            "nom": "Données de clients",
-            "note": "Identité et IBAN"
-          },
-          {
-            "id": "app",
-            "type": "application",
-            "zone": "victime",
-            "nom": "Portail et application bancaire",
-            "note": "Suspendus"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "inc",
-            "etape": 1,
-            "texte": "Accès initial non précisé"
-          },
-          {
-            "de": "inc",
-            "vers": "don",
-            "etape": 2,
-            "texte": "Fuite de données de clients"
-          },
-          {
-            "de": "don",
-            "vers": "app",
-            "etape": 3,
-            "texte": "Accès suspendu, transactions restreintes"
-          }
-        ]
-      },
-      "limites": "La banque ne précise ni le point d'entrée, ni l'auteur de l'attaque, ni le nombre exact de clients touchés [1, 2].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [],
-      "cibles": [
-        "BRED Banque Populaire, banque coopérative française d'environ 1,7 million de clients [1, 2]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "BRED",
-          "definition": "Banque régionale d'escompte et de dépôts, membre des Banques Populaires"
-        },
-        {
-          "sigle": "IBAN",
-          "definition": "Numéro international de compte bancaire, utilisé pour les virements"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "Cyberattaque à la BRED : une fuite de données confirmée",
-          "site": "ZATAZ",
-          "url": "https://www.zataz.com/cyberattaque-a-la-bred-une-fuite-de-donnees-confirmee/",
-          "date": "2026-12-03",
-          "image": "https://www.zataz.com/wp-content/uploads/Bred_alerte1.jpg"
-        },
-        {
-          "titre": "Cyberattack on French bank BRED exposes customer data, disrupts transactions",
-          "site": "The Record",
-          "url": "https://therecord.media/france-cyberattack-bred-breach",
-          "date": "2026-12-03",
-          "image": "https://cms.therecord.media/uploads/BRED_France_69208d5ec9.jpg"
         }
       ]
     },
@@ -2301,118 +2648,6 @@
           "url": "https://www.bleepingcomputer.com/news/security/new-tzrat-android-malware-silently-livestreams-victims-screens/",
           "date": "2026-12-02",
           "image": "https://www.bleepstatic.com/content/hl-images/2026/12/02/android.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-12-02-foxconn-whitearmor-rancon",
-      "title": "Foxconn : le groupe WhiteArmor revendique un vol de données et réclame 15 millions de dollars",
-      "created": "2026-12-02T20:10:00+00:00",
-      "updated": "2026-12-03T17:06:40+00:00",
-      "version": 2,
-      "resume": "Foxconn a confirmé une intrusion après la revendication du groupe WhiteArmor, qui affirme avoir volé des données et réclame une rançon de 15 millions de dollars [1, 2, 3].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Non précisé par les sources [1, 2, 3]."
-        },
-        {
-          "etape": "Compromission de serveurs",
-          "texte": "Des serveurs de Foxconn compromis, sécurisés ensuite et vulnérabilités corrigées selon l'entreprise [3]."
-        },
-        {
-          "etape": "Vol de données",
-          "texte": "Vol revendiqué de 12 gigaoctets [1], puis 55 gigaoctets [2, 3] : candidats à l'emploi, fournisseurs, badges d'accès aux usines [3]."
-        },
-        {
-          "etape": "Extorsion",
-          "texte": "Foxconn affiché le 29 novembre sur le site de fuite → rançon de 15 millions de dollars en bitcoins exigée [1, 3]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant (WhiteArmor)",
-            "note": ""
-          },
-          {
-            "id": "inc",
-            "type": "serveur",
-            "zone": "victime",
-            "nom": "Serveurs compromis",
-            "note": "Entrée non précisée"
-          },
-          {
-            "id": "data",
-            "type": "donnees",
-            "zone": "victime",
-            "nom": "Données employés, fournisseurs, usines",
-            "note": "Vol revendiqué"
-          },
-          {
-            "id": "fuite",
-            "type": "application",
-            "zone": "internet",
-            "nom": "Site de fuite WhiteArmor",
-            "note": "Rançon exigée"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "inc",
-            "etape": 1,
-            "texte": "Accès non précisé"
-          },
-          {
-            "de": "inc",
-            "vers": "data",
-            "etape": 3,
-            "texte": "Vol de données revendiqué"
-          },
-          {
-            "de": "att",
-            "vers": "fuite",
-            "etape": 4,
-            "texte": "Foxconn affiché, 15 millions de dollars exigés"
-          }
-        ]
-      },
-      "limites": "Le vecteur d'entrée et les vulnérabilités corrigées ne sont pas décrits ; Foxconn ne dit pas si des données ont été volées et n'a détecté aucun chiffrement [1, 3].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "WhiteArmor, groupe de rançongiciel récent qui a aussi revendiqué une attaque contre Maersk [1]"
-      ],
-      "cibles": [
-        "Foxconn, fabricant taïwanais d'électronique, plusieurs fois visé par des rançongiciels depuis 2020 [1]"
-      ],
-      "abreviations": [],
-      "sources": [
-        {
-          "titre": "Accenture, Foxconn confirm breaches after ransomware groups claim attacks",
-          "site": "The Record",
-          "url": "https://therecord.media/accenture-foxconn-ransomware-cyber",
-          "date": "2026-12-02",
-          "image": "https://cms.therecord.media/uploads/Fox_Conn_0ad03977a3.jpg"
-        },
-        {
-          "titre": "Foxconn confirms security breach after hackers demand $15 million",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/foxconn-confirms-security-breach-after-hackers-demand-15-million/",
-          "date": "2026-12-02",
-          "image": "https://www.bleepstatic.com/content/hl-images/2026/05/13/Foxconn-headpic.jpg"
-        },
-        {
-          "titre": "Foxconn Confirms Server Hack Amid $15 Million Extortion Attempt",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/foxconn-confirms-server-hack-amid-15-million-extortion-attempt/",
-          "date": "2026-12-03",
-          "image": "https://www.securityweek.com/wp-content/uploads/2026/05/Foxconn.jpeg"
         }
       ]
     },
@@ -58432,339 +58667,6 @@
           "titre": "Fiche NVD CVE-2025-55182",
           "site": "NVD (NIST)",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-55182"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-15-proxyjacking-pawns-equipements",
-      "title": "Proxyjacking : des équipements D-Link, Ubiquiti, SAP et caméras détournés pour revendre leur bande passante",
-      "created": "2026-10-15T19:20:00+00:00",
-      "updated": "2026-10-15T19:20:00+00:00",
-      "version": 1,
-      "resume": "Une campagne de proxyjacking touche des appareils dans 34 pays. GreyNoise a identifié au moins 143 appareils compromis, dont la connexion est monétisée via un réseau de proxys résidentiels [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Exploitation de failles d'équipements en bordure de réseau (NAS D-Link, enregistreur Ubiquiti, SAP NetWeaver) → accès aux appareils [1]."
-        },
-        {
-          "etape": "Installation de Pawns.app",
-          "texte": "Application légitime de partage de bande passante installée sans consentement → le trafic de tiers passe par la connexion de la victime [1]."
-        },
-        {
-          "etape": "Persistance",
-          "texte": "Dans certains cas, authentification par clé SSH configurée → accès de secours aux appareils [1]."
-        },
-        {
-          "etape": "Monétisation",
-          "texte": "Installation sur plusieurs systèmes → revenus plus élevés via un réseau commercial de proxys résidentiels [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "eq",
-            "type": "postes",
-            "zone": "expose",
-            "nom": "NAS, enregistreurs vidéo, SAP",
-            "note": "Pawns.app installée"
-          },
-          {
-            "id": "px",
-            "type": "cloud",
-            "zone": "internet",
-            "nom": "Réseau de proxys résidentiels",
-            "note": "Trafic de tiers"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "eq",
-            "etape": 1,
-            "texte": "Exploitation de failles, installation de Pawns.app"
-          },
-          {
-            "de": "px",
-            "vers": "eq",
-            "etape": 2,
-            "texte": "Trafic de tiers relayé par les appareils"
-          },
-          {
-            "de": "att",
-            "vers": "px",
-            "etape": 4,
-            "texte": "Revenus tirés du partage de bande passante"
-          }
-        ]
-      },
-      "limites": "Les sources ne donnent ni acteur, ni dates de campagne, ni la nature des failles des caméras Hikvision et Dahua [1].",
-      "cves": [
-        {
-          "id": "CVE-2024-3272",
-          "explication": "D-Link ShareCenter NAS, exploitée pour l'accès initial ; nature de la faille non décrite [1]."
-        },
-        {
-          "id": "CVE-2024-3273",
-          "explication": "D-Link ShareCenter NAS, exploitée pour l'accès initial ; nature de la faille non décrite [1]."
-        },
-        {
-          "id": "CVE-2021-44228",
-          "explication": "Ubiquiti UniFi Video NVR, exploitée pour l'accès initial ; nature de la faille non décrite [1]."
-        },
-        {
-          "id": "CVE-2025-31324",
-          "explication": "SAP NetWeaver Visual Composer, exploitée pour l'accès initial ; nature de la faille non décrite [1]."
-        }
-      ],
-      "mitre": [],
-      "acteurs": [
-        "Opérateur non identifié [1]"
-      ],
-      "cibles": [
-        "Au moins 143 appareils compromis dans 34 pays, dont NAS, enregistreurs vidéo Hikvision et Dahua [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "NAS",
-          "definition": "Network Attached Storage : serveur de stockage de fichiers sur le réseau"
-        },
-        {
-          "sigle": "NVR",
-          "definition": "Network Video Recorder : enregistreur de vidéosurveillance en réseau"
-        },
-        {
-          "sigle": "DVR",
-          "definition": "Digital Video Recorder : enregistreur vidéo numérique"
-        },
-        {
-          "sigle": "SSH",
-          "definition": "Secure Shell : protocole d'accès distant sécurisé"
-        },
-        {
-          "sigle": "SAP",
-          "definition": "Éditeur de logiciels de gestion d'entreprise"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "Hackers hijack D-Link, Ubiquiti devices to resell your stolen bandwidth",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/hackers-hijack-d-link-ubiquiti-devices-to-resell-your-stolen-bandwidth/",
-          "date": "2026-10-15",
-          "image": "https://www.bleepstatic.com/content/hl-images/2026/10/15/intrernet.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-13-ivanti-connect-secure-uta0576",
-      "title": "Ivanti Connect Secure : chaîne de failles zero-day exploitée par UTA0576",
-      "created": "2026-10-13T16:09:31+00:00",
-      "updated": "2026-10-15T18:20:00+00:00",
-      "version": 7,
-      "resume": "Un acteur suivi sous le nom UTA0576 a exploité une chaîne de failles zero-day sur une passerelle VPN Ivanti Connect Secure d'un client de Volexity [1]. La CISA demande une mise à jour immédiate [6, 7, 8] ; le CERT-FR conseille d'isoler l'appareil [9].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Chaîne de failles zero-day sur une passerelle VPN Ivanti exposée et à jour → contournement d'authentification, puis exécution de code à distance [1]."
-        },
-        {
-          "etape": "Prise de contrôle",
-          "texte": "Script Perl téléversé et exécuté avant sa suppression, puis élévation de privilèges → exécution de commandes en root sur l'appareil [1]."
-        },
-        {
-          "etape": "Effacement des traces",
-          "texte": "Suppression d'entrées dans les journaux debuglog et audit.log et nettoyage de fichiers temporaires [1, 11]."
-        },
-        {
-          "etape": "Vol d'identifiants",
-          "texte": "Extraction des identifiants stockés, requêtes LDAP sur l'Active Directory et capture du trafic LDAP → mots de passe en clair et hachages NTLM récupérés [1]."
-        },
-        {
-          "etape": "Attaques sur les comptes",
-          "texte": "Kerberoasting et password spraying [1] ; recherche de mots de passe LAPS et de clés de récupération BitLocker dans l'annuaire [5, 6, 11]."
-        },
-        {
-          "etape": "Vol de données",
-          "texte": "Données collectées renvoyées par le canal de l'exploitation ; aucune porte dérobée ni web shell déployés [1, 4, 5]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant (UTA0576)",
-            "note": ""
-          },
-          {
-            "id": "vpn",
-            "type": "passerelle",
-            "zone": "expose",
-            "nom": "Passerelle VPN Ivanti",
-            "note": "Root obtenu"
-          },
-          {
-            "id": "ad",
-            "type": "annuaire",
-            "zone": "victime",
-            "nom": "Active Directory",
-            "note": "Identifiants visés"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "vpn",
-            "etape": 1,
-            "texte": "Chaîne de failles zero-day"
-          },
-          {
-            "de": "vpn",
-            "vers": "ad",
-            "etape": 4,
-            "texte": "Requêtes LDAP, capture du trafic"
-          },
-          {
-            "de": "vpn",
-            "vers": "att",
-            "etape": 6,
-            "texte": "Données renvoyées à l'attaquant"
-          }
-        ]
-      },
-      "limites": "Correctif de l'élévation de privilèges annoncé, sans identifiant CVE [1, 3, 4]. Opération interrompue avant que les objectifs finaux soient connus [5]. Faille découverte et corrigée en partie seulement en juillet [10].",
-      "cves": [
-        {
-          "id": "CVE-2026-104935",
-          "explication": "Ivanti Connect Secure : contournement d'authentification, score 8,6 sur 10, exécution de commandes sans authentification [3, 6, 7]. Gravité élevée [2]. Versions antérieures à 22.8R2.5, 25.1.1.2 ou 25.1.3.1 concernées [9]."
-        }
-      ],
-      "mitre": [
-        "T1558.003 : Kerberoasting, technique citée par Volexity [1]",
-        "T1110.003 : Password spraying, un mot de passe testé sur plusieurs comptes [1]"
-      ],
-      "acteurs": [
-        "UTA0576, acteur inconnu suivi par Volexity, motivation criminelle évaluée avec faible confiance [1]",
-        "Utilisation de modèles de langage pour les exploits et la post-exploitation, évaluée avec confiance moyenne [5]"
-      ],
-      "cibles": [
-        "Un client de supervision réseau de Volexity, non nommé [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "UTA0576",
-          "definition": "Nom donné par Volexity à un acteur d'attaque non identifié"
-        },
-        {
-          "sigle": "VPN",
-          "definition": "Réseau privé virtuel : accès distant chiffré au réseau d'une organisation"
-        },
-        {
-          "sigle": "LDAP",
-          "definition": "Protocole d'interrogation d'un annuaire d'utilisateurs"
-        },
-        {
-          "sigle": "NTLM",
-          "definition": "Protocole d'authentification Windows fondé sur des hachages de mots de passe"
-        },
-        {
-          "sigle": "LAPS",
-          "definition": "Outil Microsoft qui stocke les mots de passe administrateur locaux dans l'annuaire"
-        },
-        {
-          "sigle": "BitLocker",
-          "definition": "Chiffrement de disque Windows protégé par une clé de récupération"
-        },
-        {
-          "sigle": "CISA",
-          "definition": "Agence américaine de cybersécurité et de protection des infrastructures"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "A Series of Unauthenticated Events: Chained Exploitation of Ivanti Connect Secure Zero-Days",
-          "site": "Volexity",
-          "url": "https://www.volexity.com/blog/2026/10/13/a-series-of-unauthenticated-events-chained-exploitation-of-ivanti-connect-secure-zero-days/",
-          "date": "2026-10-13",
-          "image": "https://www.volexity.com/wp-content/uploads/2026/10/Volexity-Blog-A-Series-of-Unauthenticated-Events-Chained-Exploitation-of-Ivanti-Connect-Secure-Zero-Days-_FeaturedImage.png"
-        },
-        {
-          "titre": "Ivanti warns of Connect Secure zero-day exploited in attacks",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/ivanti-warns-of-connect-secure-zero-day-exploited-in-attacks/",
-          "date": "2026-10-13",
-          "image": "https://www.bleepstatic.com/content/hl-images/2026/10/13/Ivanti.jpg"
-        },
-        {
-          "titre": "Ivanti Connect Secure zero-day exploited in the wild (CVE-2026-104935)",
-          "site": "Rapid7",
-          "url": "https://www.rapid7.com/blog/post/etr-ivanti-connect-secure-zero-day-exploited-in-the-wild-cve-2026-104935",
-          "date": "2026-10-13",
-          "image": "https://www.rapid7.com/cdn/images/blt65a432ba319f4043/6846abddaf18306debe6cf4d/ETR.webp"
-        },
-        {
-          "titre": "Attacker Chains Three Ivanti Connect Secure Zero-Days for Root Access, Only Two Patched So Far",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/10/attacker-chains-three-ivanti-connect.html",
-          "date": "2026-10-13",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhZSH26NsXmSsQGaAbhNyJLMaBQKFCmabIbFZ_yi2sUGXjHQOVztQEQfXLarEAx1Fl9lRwGAryBE4zZEooJ4cochODcB4x8wQnPl3MRWiyBcpyEV6i8VPxvwcLHmShQVZVhuOcTjMXRhHAlx4Y0Uo85c74EVU4cea84YgXju02I9jlNzcGOFtLfa_am82Q/s1700-nu-rw-lo-l85-e365/ivanti-hack.jpg"
-        },
-        {
-          "titre": "Ivanti Zero-Day Chain Gave Attackers Root Access to Fully Patched VPN",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/ivanti-zero-day-chain-gave-attackers-root-access-to-fully-patched-vpn/",
-          "date": "2026-10-13",
-          "image": "https://www.securityweek.com/wp-content/uploads/2024/02/Ivanti-Risks-Exploits.jpg"
-        },
-        {
-          "titre": "CISA Urges Immediate Ivanti Connect Secure Updates as Honeypots Log 105 Exploit Attempts",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/10/cisa-urges-immediate-ivanti-connect.html",
-          "date": "2026-10-14",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgBUpsAaH4Pe-HlsDhdSH5KK3VgWm9NEXXLNBOpxxp4d8WMZwSNNyPALzuapR_iUlq3-dLDe2bnPJfh42cdfH5m3LQWGKXZvHF3sYacyDbtZacKIIoluyNgP01-6bjjEz-RBhAQqxw-VHGD7gpn3ToRulgeH0ydeWXOucoK4hLBwvXtlCg81tB1scdjPbKN/s1700-nu-rw-lo-l85-e365/i-h.jpg"
-        },
-        {
-          "titre": "CISA warns admins to immediately fix Ivanti flaw exploited as zero-day",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/cisa-warns-admins-to-immediately-fix-ivanti-flaw-exploited-as-zero-day/",
-          "date": "2026-10-14"
-        },
-        {
-          "titre": "CISA warns of new Ivanti bug being exploited as latest Patch Tuesday breaks records",
-          "site": "The Record",
-          "url": "https://therecord.media/new-ivanti-microsoft-bugs-exploitation",
-          "date": "2026-10-14",
-          "image": "https://cms.therecord.media/uploads/cisa_code_background_cdd6a475aa.jpg"
-        },
-        {
-          "titre": "Vulnérabilité dans Ivanti Connect Secure (ICS) (14 octobre 2026)",
-          "site": "CERT-FR (alertes)",
-          "url": "https://www.cert.ssi.gouv.fr/alerte/CERTFR-2026-ALE-013/",
-          "date": "2026-10-14"
-        },
-        {
-          "titre": "Ivanti ICS Zero-Day Attacks Highlight Vendor Patching Hurdles",
-          "site": "Dark Reading",
-          "url": "https://www.darkreading.com/vulnerabilities-threats/ivanti-ics-zero-day-attacks-vendor-patching",
-          "date": "2026-10-14"
-        },
-        {
-          "titre": "Ivanti Connect Secure : avancez à la case patch",
-          "site": "LeMagIT",
-          "url": "https://www.lemagit.fr/actualites/366652314/Ivanti-Connect-Secure-avancez-a-la-case-patch",
-          "date": "2026-10-15",
-          "image": "https://www.lemagit.fr/visuals/German/article/HERO-Netzwerk-Tawanboonnak-Adobe-Stock-05.jpg"
         }
       ]
     }

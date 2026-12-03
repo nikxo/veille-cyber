@@ -2,12 +2,136 @@
   "stories": [
     {
       "schema": 3,
+      "id": "2026-12-03-lunex-extension-google-translate-hotellerie",
+      "title": "Lunex : une fausse extension Google Translate vole les données d'entreprises hôtelières européennes",
+      "created": "2026-12-03T15:20:00+00:00",
+      "updated": "2026-12-03T15:20:00+00:00",
+      "version": 1,
+      "resume": "Le voleur de données Lunex, proposé en location, cible des entreprises de l'hôtellerie en Europe via une nouvelle chaîne d'infection décrite par ThreatDown, qui envoie mots de passe, cookies et cartes de paiement à l'opérateur [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources ; le fichier JScript malveillant a été observé hébergé sur Dropbox [1]."
+        },
+        {
+          "etape": "Exécution",
+          "texte": "Fichier JScript fortement obfusqué → déchiffrement d'un lanceur PowerShell qui dépose un chargeur et une base de données [1]."
+        },
+        {
+          "etape": "Chargement du voleur",
+          "texte": "Le chargeur extrait une bibliothèque chiffrée → lancement du voleur Lunex [1]."
+        },
+        {
+          "etape": "Prise de contrôle navigateur",
+          "texte": "Fausse extension Google Translate supprimant les protections CSP, plus un hôte de messagerie native pour Chrome et Edge → accès aux fichiers, commandes et contrôle du navigateur [1]."
+        },
+        {
+          "etape": "Commande à distance",
+          "texte": "Adresse du serveur de commande lue dans un contrat Ethereum (EtherHiding) → infrastructure modifiable sans recompiler le logiciel [1]."
+        },
+        {
+          "etape": "Vol de données",
+          "texte": "Envoi des mots de passe, cookies, jetons, portefeuilles de cryptomonnaies, données Telegram et cartes de paiement [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant (opérateur Lunex)",
+            "note": ""
+          },
+          {
+            "id": "dbx",
+            "type": "cloud",
+            "zone": "internet",
+            "nom": "Dropbox",
+            "note": "JScript hébergé"
+          },
+          {
+            "id": "pc",
+            "type": "poste",
+            "zone": "victime",
+            "nom": "Poste de l'entreprise hôtelière",
+            "note": "Voleur Lunex installé"
+          },
+          {
+            "id": "nav",
+            "type": "application",
+            "zone": "victime",
+            "nom": "Navigateur Chrome",
+            "note": "Fausse extension"
+          },
+          {
+            "id": "eth",
+            "type": "cloud",
+            "zone": "internet",
+            "nom": "Contrat Ethereum",
+            "note": "Adresse du serveur"
+          }
+        ],
+        "liens": [
+          {
+            "de": "dbx",
+            "vers": "pc",
+            "etape": 1,
+            "texte": "Fichier JScript hébergé sur Dropbox"
+          },
+          {
+            "de": "pc",
+            "vers": "nav",
+            "etape": 4,
+            "texte": "Fausse extension Google Translate installée"
+          },
+          {
+            "de": "eth",
+            "vers": "pc",
+            "etape": 5,
+            "texte": "Adresse du serveur de commande lue"
+          },
+          {
+            "de": "pc",
+            "vers": "att",
+            "etape": 6,
+            "texte": "Mots de passe, cookies et cartes envoyés"
+          }
+        ]
+      },
+      "limites": "La source ne précise ni le vecteur d'accès initial, ni le nombre de victimes, ni les pays touchés [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Lunex, plateforme de vol de données louée comme service ; aucun opérateur nommé, chaîne analysée par ThreatDown [1]."
+      ],
+      "cibles": [
+        "Entreprises du secteur de l'hôtellerie en Europe [1]."
+      ],
+      "abreviations": [
+        {
+          "sigle": "CSP",
+          "definition": "Content Security Policy : règles du site limitant les scripts qu'une page peut charger"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Lunex Stealer Targets European Hospitality Firms With Fake Google Translate Extension",
+          "site": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/lunex-stealer-targets-european.html",
+          "date": "2026-12-03",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi3WzYoVcQRKRALMfy8PnWRc45Z4SZ14c5PUr3Pb6TzZgFQKknKziqr9ze599ulyzqE_2VBa3Z2tsF0_N_9VZ8wrVSNX3ClctZywlbairoI8gErUej-JVi5wmZhlLknapHs_LmmdiU2HQN7oYwDekp-6hXOr_9GeBdPvQjcODWIJnP-vXfenqhQtTbl1mrq/s1700-nu-rw-lo-l85-e365/firms.png"
+        }
+      ]
+    },
+    {
+      "schema": 3,
       "id": "2026-12-03-hameconnage-code-appareil-entra-id",
       "title": "Microsoft 365 : une campagne d'hameçonnage par code d'appareil enregistre des centaines d'appareils frauduleux dans Entra ID",
       "created": "2026-12-03T14:20:00+00:00",
-      "updated": "2026-12-03T14:20:00+00:00",
-      "version": 1,
-      "resume": "En novembre 2026, une campagne d'hameçonnage par code d'appareil a enregistré 468 appareils frauduleux dans Entra ID, touchant 326 identités dans 305 organisations clientes de Microsoft 365 [1].",
+      "updated": "2026-12-03T15:20:00+00:00",
+      "version": 2,
+      "resume": "En novembre 2026, une campagne d'hameçonnage par code d'appareil a enregistré 468 appareils frauduleux dans Entra ID, touchant 326 identités dans 305 organisations clientes de Microsoft 365 [1, 2].",
       "chaine": [
         {
           "etape": "Accès initial",
@@ -19,11 +143,11 @@
         },
         {
           "etape": "Persistance",
-          "texte": "Appareil au nom commençant par « MH- » enregistré, avec ROADtools selon Huntress → jeton principal d'actualisation (PRT) qui survit à une réinitialisation du mot de passe [1]."
+          "texte": "Appareil au nom commençant par « MH- » enregistré, avec ROADtools selon Huntress → jeton principal d'actualisation (PRT) qui survit à une réinitialisation du mot de passe [1, 2]."
         },
         {
           "etape": "Accès aux ressources",
-          "texte": "Jeton principal utilisé pour se connecter aux services Microsoft → accès à OneDrive, SharePoint ou Exchange [1]."
+          "texte": "Connexions aux services Microsoft → accès à OneDrive, SharePoint ou Exchange, dans un but apparent de vol de données selon BleepingComputer [1, 2]."
         }
       ],
       "parcours": {
@@ -84,7 +208,7 @@
           }
         ]
       },
-      "limites": "La source ne nomme aucun acteur et ne précise pas quelles données ont été consultées ni si des données ont été volées [1].",
+      "limites": "Les sources ne nomment aucun acteur et ne précisent pas quelles données ont été consultées ni si des données ont été volées [1, 2].",
       "cves": [],
       "mitre": [
         "T1566 : Phishing, hameçonnage pour obtenir l'approbation de la victime [1].",
@@ -99,7 +223,7 @@
         "Aucun acteur nommé ; la source évoque Storm-2372 pour des méthodes similaires, sans lien établi [1]."
       ],
       "cibles": [
-        "326 identités dans 305 organisations utilisant Microsoft 365, en novembre 2026 [1]."
+        "326 identités dans 305 organisations utilisant Microsoft 365 en novembre 2026, dont 168 organisations les deux premières semaines [1, 2]."
       ],
       "abreviations": [
         {
@@ -122,6 +246,13 @@
           "url": "https://www.huntress.com/blog/device-code-phishing-m365-registrations",
           "date": "2026-12-03",
           "image": "https://images.huntress.com/asset/file/52a6a88fc07e4726a5df7dd32d3d0cd3"
+        },
+        {
+          "titre": "Device-code phishing campaign plants rogue devices in 305 Entra tenants",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants/",
+          "date": "2026-12-03",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/12/03/microsoft365.jpg"
         }
       ]
     },
@@ -58576,154 +58707,6 @@
           "url": "https://www.bleepingcomputer.com/news/security/fake-arch-linux-packages-push-malware-with-root-privileges/",
           "date": "2026-10-15",
           "image": "https://www.bleepstatic.com/content/hl-images/2025/07/18/arch-linux-white.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-14-uat-6275-gouvernements-cei",
-      "title": "UAT-6275 vise des organisations gouvernementales de la CEI",
-      "created": "2026-10-14T14:08:31+00:00",
-      "updated": "2026-10-15T17:20:00+00:00",
-      "version": 3,
-      "resume": "Cisco Talos et Recorded Future décrivent l'activité de UAT-6275 contre des organisations gouvernementales de la Communauté des États indépendants [1, 3]. The Record compte au moins huit campagnes depuis janvier 2025 dans neuf pays [2].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Selon la période : documents Word à macros, téléchargeurs PS2EXE, raccourci dans archive RAR [1, 3], courriels piégés de comptes gouvernementaux compromis [2, 3], puis archive RAR exploitant CVE-2025-8088 [1, 2, 3]."
-        },
-        {
-          "etape": "Téléchargement de code",
-          "texte": "Les macros téléchargent et exécutent un binaire de second étage ; un script hébergé sur GitHub fournit un accès shell distant [1, 3]."
-        },
-        {
-          "etape": "Persistance",
-          "texte": "Tâches planifiées (juillet 2025) ; PickleShell dans le dossier Démarrage (avril 2026) → exécution à la prochaine ouverture de session [1, 2, 3]."
-        },
-        {
-          "etape": "Accès distant",
-          "texte": "Reverse shells Chvost, Laplas et PickleShell → exécution de commandes [1]."
-        },
-        {
-          "etape": "Collecte d'identifiants",
-          "texte": "Site imitant l'Agence d'État azerbaïdjanaise pour les services publics, utilisé dans une campagne de collecte d'identifiants [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant (UAT-6275)",
-            "note": ""
-          },
-          {
-            "id": "gh",
-            "type": "cloud",
-            "zone": "internet",
-            "nom": "Script hébergé sur GitHub",
-            "note": ""
-          },
-          {
-            "id": "pc",
-            "type": "postes",
-            "zone": "victime",
-            "nom": "Postes d'organisations publiques",
-            "note": "PickleShell, Démarrage"
-          },
-          {
-            "id": "fk",
-            "type": "application",
-            "zone": "internet",
-            "nom": "Faux site d'agence azerbaïdjanaise",
-            "note": ""
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "pc",
-            "etape": 1,
-            "texte": "Documents Word, raccourci, archive RAR piégés"
-          },
-          {
-            "de": "gh",
-            "vers": "pc",
-            "etape": 2,
-            "texte": "Script fournissant un accès shell distant"
-          },
-          {
-            "de": "att",
-            "vers": "pc",
-            "etape": 4,
-            "texte": "Reverse shells : exécution de commandes"
-          },
-          {
-            "de": "att",
-            "vers": "fk",
-            "etape": 5,
-            "texte": "Site imitant une agence, collecte d'identifiants"
-          }
-        ]
-      },
-      "limites": "Mouvement latéral, élévation de privilèges et exfiltration non mentionnés [1, 2]. Une preuve de concept pour FortiWeb (CVE-2025-25257) a été retrouvée, sans exploitation décrite [1].",
-      "cves": [
-        {
-          "id": "CVE-2025-8088",
-          "explication": "WinRAR : faille exploitée via une archive RAR pour placer PickleShell dans le dossier Démarrage, première exploitation de vulnérabilité observée chez cet acteur [1, 2, 3]."
-        },
-        {
-          "id": "CVE-2025-25257",
-          "explication": "FortiWeb : injection SQL, preuve de concept retrouvée dans l'infrastructure de l'acteur, utilisation dans une attaque non mentionnée [1, 3]."
-        }
-      ],
-      "mitre": [],
-      "acteurs": [
-        "UAT-6275 (Cisco Talos), aussi TAG-193 (Recorded Future), lien avec le Kazakhstan évalué avec confiance moyenne [1, 2]"
-      ],
-      "cibles": [
-        "Organisations gouvernementales de neuf pays de la Communauté des États indépendants, dont Russie, Biélorussie, Arménie, Ouzbékistan, Tadjikistan ; eau et énergie [1, 2]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "RAR",
-          "definition": "Format d'archive compressée"
-        },
-        {
-          "sigle": "CEI",
-          "definition": "Communauté des États indépendants, regroupement d'anciennes républiques soviétiques"
-        },
-        {
-          "sigle": "PS2EXE",
-          "definition": "Outil qui empaquette un script PowerShell en exécutable Windows"
-        },
-        {
-          "sigle": "SQL",
-          "definition": "Structured Query Language : langage d'interrogation des bases de données"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "Break the silence: Kazakhstan-nexus UAT-6275 targets CIS government organizations",
-          "site": "Cisco Talos",
-          "url": "https://blog.talosintelligence.com/break-the-silence-kazakhstan-nexus-uat-6275-targets-cis-government-organizations/",
-          "date": "2026-10-14",
-          "image": "https://storage.ghost.io/c/af/a0/afa04ee3-414f-4481-8d23-7e7c146f192e/content/images/size/w1200/2026/10/UAT-6275-Header.jpg"
-        },
-        {
-          "titre": "Suspected Kazakhstan-linked hackers target governments across former Soviet states",
-          "site": "The Record",
-          "url": "https://therecord.media/suspected-kazakhstan-phishing-central-asia-espionage",
-          "date": "2026-10-15",
-          "image": "https://cms.therecord.media/uploads/Baiterek_paws_and_prints_unsplash_67789aeb4f.jpg"
-        },
-        {
-          "titre": "Silent Lynx Exploits WinRAR Flaw to Deploy Reverse Shell in CIS Government Attacks",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/10/silent-lynx-exploits-winrar-flaw-to.html",
-          "date": "2026-10-15",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjX-Vi04Qyk2-RKyXrnolcZ8TTBRKY43kIB_B7l-1Na3Xta_ed00DJtXclvIdp65s6Sdf3ksabzWKXmYTmKwx9xAlROi6eas704naXFtyx93xru04krAQ9kViM9rjKSgKhdMR0weIs4xOd7htm_gI_7CLg-N16wjCKt59vAoC-3UpMFJf8QawlMkfpRh745/s1700-nu-rw-lo-l85-e365/winrar-hacker.jpg"
         }
       ]
     }

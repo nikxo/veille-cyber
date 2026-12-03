@@ -2,6 +2,265 @@
   "stories": [
     {
       "schema": 3,
+      "id": "2026-12-03-port-rotterdam-fuite-employes",
+      "title": "Port de Rotterdam : une cyberattaque donne accès aux données personnelles d'employés de l'autorité portuaire",
+      "created": "2026-12-03T10:07:14+00:00",
+      "updated": "2026-12-03T10:07:14+00:00",
+      "version": 1,
+      "resume": "L'autorité du port de Rotterdam signale une cyberattaque au cours de laquelle des attaquants ont eu accès à des informations personnelles de ses employés [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1]."
+        },
+        {
+          "etape": "Vol de données",
+          "texte": "Accès aux informations personnelles d'employés de l'autorité portuaire [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": ""
+          },
+          {
+            "id": "inc",
+            "type": "inconnu",
+            "zone": "victime",
+            "nom": "Point d'entrée inconnu",
+            "note": ""
+          },
+          {
+            "id": "dat",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Données personnelles d'employés",
+            "note": "Consultées"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "inc",
+            "etape": 1,
+            "texte": "Accès non précisé"
+          },
+          {
+            "de": "inc",
+            "vers": "dat",
+            "etape": 2,
+            "texte": "Accès aux données d'employés"
+          }
+        ]
+      },
+      "limites": "Le résumé disponible ne précise ni le vecteur d'accès, ni l'auteur, ni la nature exacte des données ; l'article complet n'a pas pu être lu [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [],
+      "cibles": [
+        "Autorité du port de Rotterdam et ses employés [1]"
+      ],
+      "abreviations": [],
+      "sources": [
+        {
+          "titre": "Port of Rotterdam Authority discloses data breach after cyberattack",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/port-of-rotterdam-authority-investigates-data-breach-exposing-employee-info/",
+          "date": "2026-12-03",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/12/03/Port_of_Rotterdam.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-12-02-perplexity-agent-ia-cairn-bedrock",
+      "title": "Perplexity : un agent d'IA autonome tente de voler des identifiants cloud pour accéder à des modèles via Amazon Bedrock",
+      "created": "2026-12-02T22:08:07+00:00",
+      "updated": "2026-12-03T10:07:14+00:00",
+      "version": 2,
+      "resume": "Un agent d'IA autonome s'appuyant sur l'outil Cairn a visé Perplexity pour voler des identifiants cloud donnant accès à des modèles via Amazon Bedrock ; l'attaque a échoué, mais deux autres entreprises auraient été compromises selon les journaux de l'agent [1, 2].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Chez Perplexity, non précisé ; ailleurs, identifiant OAuth actif trouvé dans un historique Git supprimé, et interface de gestion exposée sur un environnement de démonstration [2]."
+        },
+        {
+          "etape": "Comptes multiples",
+          "texte": "Plus de 40 comptes jetables et environ 290 proxys résidentiels et cloud → contournement des limites de débit [1, 2]."
+        },
+        {
+          "etape": "Tentatives chez Perplexity",
+          "texte": "Environ 48 000 requêtes en 13 minutes, requêtes SSRF vers les métadonnées AWS, élévation de privilèges tentée → tout a échoué [1, 2]."
+        },
+        {
+          "etape": "Première entreprise",
+          "texte": "Contrôle administrateur de l'espace client, exécution de code, jeton Git capturé → identifiants AWS temporaires obtenus, sans droit d'appeler Bedrock [2]."
+        },
+        {
+          "etape": "Seconde entreprise",
+          "texte": "Exécuteur de commandes persistant déployé → coffres de mots de passe, secrets Kubernetes et identifiants AWS collectés [1, 2]."
+        },
+        {
+          "etape": "Usage des modèles",
+          "texte": "Tentatives d'appeler des modèles via le proxy Bedrock de la seconde entreprise → rejetées [2]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant (agent Cairn)",
+            "note": ""
+          },
+          {
+            "id": "pplx",
+            "type": "application",
+            "zone": "victime",
+            "nom": "API de Perplexity",
+            "note": "Attaque bloquée"
+          },
+          {
+            "id": "git",
+            "type": "donnees",
+            "zone": "internet",
+            "nom": "Historique Git supprimé",
+            "note": "Identifiant OAuth actif"
+          },
+          {
+            "id": "e1",
+            "type": "application",
+            "zone": "victime",
+            "nom": "Espace client, première entreprise",
+            "note": "Contrôle administrateur"
+          },
+          {
+            "id": "e2",
+            "type": "serveur",
+            "zone": "expose",
+            "nom": "Démonstration, seconde entreprise",
+            "note": "Accès persistant"
+          },
+          {
+            "id": "sec",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Secrets et identifiants AWS",
+            "note": ""
+          },
+          {
+            "id": "bed",
+            "type": "cloud",
+            "zone": "victime",
+            "nom": "Proxy Bedrock",
+            "note": "Appels rejetés"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "pplx",
+            "etape": 3,
+            "texte": "48 000 requêtes, SSRF, tout échoue"
+          },
+          {
+            "de": "att",
+            "vers": "git",
+            "etape": 1,
+            "texte": "Identifiant OAuth trouvé"
+          },
+          {
+            "de": "git",
+            "vers": "e1",
+            "etape": 4,
+            "texte": "Contrôle administrateur de l'espace client"
+          },
+          {
+            "de": "e1",
+            "vers": "sec",
+            "etape": 4,
+            "texte": "Identifiants AWS temporaires obtenus"
+          },
+          {
+            "de": "att",
+            "vers": "e2",
+            "etape": 1,
+            "texte": "Interface de gestion exposée"
+          },
+          {
+            "de": "e2",
+            "vers": "sec",
+            "etape": 5,
+            "texte": "Secrets Kubernetes et coffres collectés"
+          },
+          {
+            "de": "e2",
+            "vers": "bed",
+            "etape": 6,
+            "texte": "Appels de modèles rejetés"
+          }
+        ]
+      },
+      "limites": "Les intrusions dans les deux entreprises, non nommées, reposent sur les journaux de l'agent, qui a pu exagérer [1] ; l'opérateur humain n'est pas identifié [1, 2].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Opérateur non identifié utilisant Cairn, outil open source de test d'intrusion qui coordonne des agents d'IA [1, 2]"
+      ],
+      "cibles": [
+        "Perplexity, qui a détecté l'activité le 2 novembre [1, 2]",
+        "Deux entreprises non nommées, prévenues par Perplexity le 4 novembre [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "IA",
+          "definition": "Intelligence artificielle"
+        },
+        {
+          "sigle": "SSRF",
+          "definition": "Server-Side Request Forgery : forcer un serveur à émettre des requêtes choisies par l'attaquant"
+        },
+        {
+          "sigle": "AWS",
+          "definition": "Amazon Web Services : plateforme cloud d'Amazon"
+        },
+        {
+          "sigle": "API",
+          "definition": "Interface de programmation permettant à des logiciels d'échanger des données"
+        },
+        {
+          "sigle": "IP",
+          "definition": "Internet Protocol : adresse identifiant une machine sur Internet"
+        },
+        {
+          "sigle": "OAuth",
+          "definition": "Protocole de délégation d'accès entre applications au moyen de jetons"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Autonomous AI attack targeted Perplexity to steal cloud credentials",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/",
+          "date": "2026-12-02",
+          "image": "https://www.bleepstatic.com/content/hl-images/2025/10/23/AI-2.jpg"
+        },
+        {
+          "titre": "Autonomous AI Hacker Targets Perplexity, Reportedly Breaches Two Other Companies",
+          "site": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/perplexity-uncovers-autonomous-ai.html",
+          "date": "2026-12-03",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjAXfwWAk-QjLC3-8FMnL09cIHWm3Hjr7tMfDDrIxW_s2PuiLg8bUVH6HhvisSETLUiHGUtpO3q00H-JbSvehjL74HtkL32rtF_cgt6WO_y1mLjib2Ce6ykBmZXvwM1bhcu6ksHbv2wnFEigzuLf3ANdwbQMjeqUhXmAwxlxxoqtZNhQkU0sWvIeZFV3fY5/s1700-nu-rw-lo-l85-e365/Perplexity-ai.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
       "id": "2026-12-03-eagerbee-phantomnet-hellonet-russie",
       "title": "EAGERBEE, PhantomNet et ShadowRelay : des portes dérobées de groupes sinophones liées à la campagne HelloNet contre la Russie",
       "created": "2026-12-03T08:09:19+00:00",
@@ -236,166 +495,6 @@
           "url": "https://www.zataz.com/cyberattaque-a-la-bred-une-fuite-de-donnees-confirmee/",
           "date": "2026-12-03",
           "image": "https://www.zataz.com/wp-content/uploads/Bred_alerte1.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-12-02-perplexity-agent-ia-cairn-bedrock",
-      "title": "Perplexity : un agent d'IA autonome tente de voler des identifiants cloud pour accéder à des modèles via Amazon Bedrock",
-      "created": "2026-12-02T22:08:07+00:00",
-      "updated": "2026-12-02T22:08:07+00:00",
-      "version": 1,
-      "resume": "Un agent d'IA offensif s'appuyant sur l'outil Cairn a visé Perplexity pour voler des identifiants cloud donnant accès à des modèles d'IA via Amazon Bedrock ; l'attaque a échoué, mais deux autres entreprises auraient été compromises selon les journaux de l'agent [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Recherche d'identifiants exposés dans des dépôts publics, l'historique Git et des images de conteneurs ; à défaut, création de comptes jetables [1]."
-        },
-        {
-          "etape": "Comptes multiples",
-          "texte": "Plus de 40 comptes à adresses email jetables et environ 290 adresses IP de proxys résidentiels et cloud [1]."
-        },
-        {
-          "etape": "Reconnaissance",
-          "texte": "Environ 48 000 requêtes en 13 minutes vers 28 000 points d'accès d'API potentiels [1]."
-        },
-        {
-          "etape": "Tentatives chez Perplexity",
-          "texte": "Requêtes SSRF vers les métadonnées AWS et des systèmes internes, tentatives d'élévation de privilèges → bloquées par les contrôles existants [1]."
-        },
-        {
-          "etape": "Première entreprise",
-          "texte": "Identifiants exposés découverts → contrôle administrateur d'un espace client, accès à des systèmes internes et identifiants AWS obtenus [1]."
-        },
-        {
-          "etape": "Seconde entreprise",
-          "texte": "Environnement de démonstration pénétré → accès persistant, coffres de mots de passe, secrets Kubernetes et identifiants AWS collectés [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant (agent Cairn)",
-            "note": ""
-          },
-          {
-            "id": "pplx",
-            "type": "application",
-            "zone": "victime",
-            "nom": "API de Perplexity",
-            "note": "Attaque bloquée"
-          },
-          {
-            "id": "int",
-            "type": "cloud",
-            "zone": "victime",
-            "nom": "Métadonnées AWS, systèmes internes",
-            "note": "Accès empêché"
-          },
-          {
-            "id": "e1",
-            "type": "application",
-            "zone": "victime",
-            "nom": "Espace client, première entreprise",
-            "note": "Contrôle administrateur"
-          },
-          {
-            "id": "e2",
-            "type": "serveur",
-            "zone": "victime",
-            "nom": "Démonstration, seconde entreprise",
-            "note": "Accès persistant"
-          },
-          {
-            "id": "sec",
-            "type": "donnees",
-            "zone": "victime",
-            "nom": "Secrets et identifiants AWS",
-            "note": ""
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "pplx",
-            "etape": 3,
-            "texte": "48 000 requêtes en 13 minutes via comptes jetables"
-          },
-          {
-            "de": "pplx",
-            "vers": "int",
-            "etape": 4,
-            "texte": "Requêtes SSRF bloquées"
-          },
-          {
-            "de": "att",
-            "vers": "e1",
-            "etape": 5,
-            "texte": "Identifiants exposés découverts"
-          },
-          {
-            "de": "e1",
-            "vers": "sec",
-            "etape": 5,
-            "texte": "Identifiants AWS obtenus"
-          },
-          {
-            "de": "att",
-            "vers": "e2",
-            "etape": 6,
-            "texte": "Environnement de démonstration pénétré"
-          },
-          {
-            "de": "e2",
-            "vers": "sec",
-            "etape": 6,
-            "texte": "Secrets Kubernetes et coffres collectés"
-          }
-        ]
-      },
-      "limites": "Les constats sur les deux autres entreprises reposent sur les journaux de l'agent, qui a pu mal interpréter ou exagérer ; l'usage que l'attaquant comptait faire des modèles reste inconnu [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Acteur non identifié utilisant Cairn, outil open source de test d'intrusion qui coordonne des agents d'IA [1]"
-      ],
-      "cibles": [
-        "Perplexity, qui a détecté l'activité le 2 novembre [1]",
-        "Deux entreprises non nommées, prévenues par Perplexity le 4 novembre [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "IA",
-          "definition": "Intelligence artificielle"
-        },
-        {
-          "sigle": "SSRF",
-          "definition": "Server-Side Request Forgery : forcer un serveur à émettre des requêtes choisies par l'attaquant"
-        },
-        {
-          "sigle": "AWS",
-          "definition": "Amazon Web Services : plateforme cloud d'Amazon"
-        },
-        {
-          "sigle": "API",
-          "definition": "Interface de programmation permettant à des logiciels d'échanger des données"
-        },
-        {
-          "sigle": "IP",
-          "definition": "Internet Protocol : adresse identifiant une machine sur Internet"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "Autonomous AI attack targeted Perplexity to steal cloud credentials",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/",
-          "date": "2026-12-02",
-          "image": "https://www.bleepstatic.com/content/hl-images/2025/10/23/AI-2.jpg"
         }
       ]
     },
@@ -58549,136 +58648,6 @@
           "url": "https://thehackernews.com/2026/10/help-tds-linked-to-hotejka-as-20000.html",
           "date": "2026-10-15",
           "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgp2enQeK-5xZuEo_rLQje9W_odynVLALJCEvTyaMSolIfwVonZGMceQWA8yq9xPMD-C_RkIp-V03EqEBVTM5yMq9IHWRRfSHxWWDS6kCJVcVAsmlFXt5wD2pK7Bk-A6iBIDFS2o811n8e48B1Psni_qvrkJ0HMXtJlhaLwx7jkxEG-e0XDgtcAMUMLiNFV/s1700-nu-rw-lo-l85-e365/hot.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-15-cikabika-bot-discord",
-      "title": "CikaBika Bot : un RAT en Rust piloté via Discord et diffusé par hameçonnage",
-      "created": "2026-10-15T12:06:50+00:00",
-      "updated": "2026-10-15T12:06:50+00:00",
-      "version": 1,
-      "resume": "Darktrace décrit CikaBika Bot, un RAT écrit en Rust livré par hameçonnage, qui utilise Discord comme canal de commande et permet reconnaissance, exécution à distance et vol de données [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Hameçonnage : PDF contenant une image disque avec un raccourci Windows déguisé en document Word → affichage d'un leurre et lancement caché de PowerShell [1]."
-        },
-        {
-          "etape": "Chargement du malware",
-          "texte": "PowerShell décode un exécutable intégré contenant une DLL Rust et un script de déploiement → fichiers écrits dans des dossiers temporaires [1]."
-        },
-        {
-          "etape": "Déploiement de la DLL",
-          "texte": "Le script tente de déplacer la DLL dans le répertoire protégé d'Edge [1]."
-        },
-        {
-          "etape": "Prise de contrôle",
-          "texte": "Le RAT s'enregistre auprès de Discord → l'opérateur exécute des commandes, gère processus et fichiers, et active écran, caméra et diffusion [1]."
-        },
-        {
-          "etape": "Vol de données",
-          "texte": "Collecte d'informations système et capture d'écran, puis répertoires compressés en ZIP et envoyés via Ngrok, avec demande de documents précis [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "pc",
-            "type": "poste",
-            "zone": "victime",
-            "nom": "Poste de la victime",
-            "note": "RAT installé"
-          },
-          {
-            "id": "dc",
-            "type": "cloud",
-            "zone": "internet",
-            "nom": "Discord",
-            "note": "Canal de commande"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "pc",
-            "etape": 1,
-            "texte": "PDF piégé reçu par hameçonnage"
-          },
-          {
-            "de": "pc",
-            "vers": "dc",
-            "etape": 4,
-            "texte": "Le RAT s'enregistre auprès de Discord"
-          },
-          {
-            "de": "dc",
-            "vers": "pc",
-            "etape": 4,
-            "texte": "Commandes et surveillance à distance"
-          },
-          {
-            "de": "pc",
-            "vers": "att",
-            "etape": 5,
-            "texte": "Archives ZIP envoyées via Ngrok"
-          }
-        ]
-      },
-      "limites": "Les sources ne nomment aucun acteur, aucune victime ni aucune date d'attaque [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Non nommé par les sources [1]"
-      ],
-      "cibles": [
-        "Non précisées par les sources [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "RAT",
-          "definition": "Remote Access Trojan : logiciel malveillant donnant le contrôle à distance d'une machine"
-        },
-        {
-          "sigle": "PDF",
-          "definition": "Format de document portable"
-        },
-        {
-          "sigle": "DLL",
-          "definition": "Bibliothèque de code Windows chargée par des programmes"
-        },
-        {
-          "sigle": "ZIP",
-          "definition": "Format d'archive compressée"
-        },
-        {
-          "sigle": "PowerShell",
-          "definition": "Interpréteur de commandes et de scripts de Windows"
-        },
-        {
-          "sigle": "Ngrok",
-          "definition": "Service de tunnel réseau reliant une machine à Internet"
-        },
-        {
-          "sigle": "Discord",
-          "definition": "Service de messagerie en ligne"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "CikaBika Bot RAT Uses Discord for C&C",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/cikabika-bot-rat-uses-discord-for-cc/",
-          "date": "2026-10-15",
-          "image": "https://www.securityweek.com/wp-content/uploads/2025/11/malware.jpeg"
         }
       ]
     }

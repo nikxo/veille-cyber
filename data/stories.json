@@ -6891,33 +6891,33 @@
       "id": "2026-11-27-softwareok-q-dir-desktopok-pieges",
       "title": "SoftwareOK : les installateurs officiels de Q-Dir et DesktopOK piégés pour installer un logiciel de contrôle à distance",
       "created": "2026-11-27T12:07:35+00:00",
-      "updated": "2026-11-28T16:07:02+00:00",
-      "version": 2,
-      "resume": "Les programmes d'installation de Q-Dir et DesktopOK diffusés par le site officiel SoftwareOK ont été piégés pour installer un cheval de Troie de contrôle à distance écrit en Python [1, 2].",
+      "updated": "2026-12-03T03:07:00+00:00",
+      "version": 3,
+      "resume": "Les programmes d'installation et de mise à jour de Q-Dir et DesktopOK diffusés par le site officiel SoftwareOK ont été piégés pour installer un cheval de Troie de contrôle à distance écrit en Python, ainsi qu'une porte dérobée native [1, 2, 3].",
       "chaine": [
         {
           "etape": "Accès initial",
-          "texte": "Installateurs piégés, signés d'un certificat au nom du développeur, sur le site officiel, au téléchargement comme lors des mises à jour → exécution chez l'utilisateur [1, 2]."
-        },
-        {
-          "etape": "Diversion et téléchargement",
-          "texte": "Lancement du vrai logiciel pour réduire les soupçons et, en même temps, téléchargement de 7zr.exe et d'une archive depuis mail.c1a2[.]top [1]."
+          "texte": "Installateurs et mises à jour piégés sur le canal officiel, seul le vrai logiciel intégré étant signé → exécution chez l'utilisateur, y compris lors de mises à jour normales [1, 2, 3]."
         },
         {
           "etape": "Installation",
-          "texte": "Extraction de l'archive avec 7zr.exe → cheval de Troie et environnement Python exécutés sur la machine [1]."
+          "texte": "Vrai logiciel lancé comme couverture, téléchargement de 7zr.exe et d'une archive depuis mail.c1a2[.]top → cheval de Troie Python DeviceSync installé [1, 3]."
         },
         {
           "etape": "Persistance",
-          "texte": "Tâche planifiée se faisant passer pour Microsoft Edge → relance du script py_client_dsv2.py [1]. Désinstaller le logiciel piégé ne garantit pas le retrait du cheval de Troie [2]."
+          "texte": "Tâche planifiée se faisant passer pour Microsoft Edge et valeur Run DeviceSyncUpdate_b2 → cheval de Troie relancé, même après suppression de Q-Dir ou DesktopOK [1, 3]."
         },
         {
           "etape": "Contrôle à distance",
-          "texte": "Connexion au serveur de commande 8.210.69[.]51 → commandes, code Python, transferts de fichiers et captures d'écran [1]."
+          "texte": "Connexion au serveur de commande 8.210.69[.]51 → commandes, code Python, transferts de fichiers et captures d'écran [1, 3]."
         },
         {
-          "etape": "Repérage des défenses",
-          "texte": "Processus comparés à une liste de produits de sécurité [1], dont 1 206 noms de processus d'antivirus [2], résultat envoyé au serveur pour agir sans être détectés [1, 2]."
+          "etape": "Repérage",
+          "texte": "Processus comparés à une liste de produits de sécurité [1, 2, 3], commandes whoami et ipconfig, recherche d'outils d'intelligence artificielle comme ollama ou langchain [3]."
+        },
+        {
+          "etape": "Porte dérobée native",
+          "texte": "Lancement de winhost.exe et backgroundTask.exe, qui exécutent une charge en mémoire → connexion à d'autres serveurs de commande et modules complémentaires exécutés [3]."
         }
       ],
       "parcours": {
@@ -6956,6 +6956,13 @@
             "zone": "victime",
             "nom": "Machine de l'utilisateur",
             "note": "Tâche planifiée"
+          },
+          {
+            "id": "c2b",
+            "type": "serveur",
+            "zone": "internet",
+            "nom": "Autres serveurs de commande",
+            "note": "Porte dérobée native"
           }
         ],
         "liens": [
@@ -6986,20 +6993,39 @@
           {
             "de": "pc",
             "vers": "c2",
+            "etape": 5,
+            "texte": "Inventaire des produits de sécurité envoyé"
+          },
+          {
+            "de": "pc",
+            "vers": "c2b",
             "etape": 6,
-            "texte": "Liste des produits de sécurité envoyée"
+            "texte": "Connexion de la porte dérobée native"
           }
         ]
       },
-      "limites": "Les sources ne disent pas comment les installateurs du site officiel ont été remplacés ni combien d'utilisateurs sont touchés [1, 2]. Des utilisateurs signalaient des problèmes environ deux semaines avant la parution de l'article [2].",
+      "limites": "Les sources ne disent pas comment les installateurs ont été remplacés ni combien d'utilisateurs sont touchés [1, 2, 3]. Selon Microsoft, l'usage des transferts de fichiers et tout déplacement dans le réseau ne sont pas établis [3].",
       "cves": [],
-      "mitre": [],
+      "mitre": [
+        "T1195.002 : Compromise Software Supply Chain, logiciel piégé chez son éditeur [3].",
+        "T1059.006 : Python, exécution de scripts Python [3].",
+        "T1059.001 : PowerShell, exécution de commandes PowerShell [3].",
+        "T1059.003 : Windows Command Shell, exécution de commandes cmd.exe [3].",
+        "T1547.001 : Registry Run Keys / Startup Folder, lancement automatique au démarrage [3].",
+        "T1053.005 : Scheduled Task, tâche planifiée pour se relancer [3].",
+        "T1518 : Software Discovery, inventaire des logiciels installés [3].",
+        "T1057 : Process Discovery, liste des processus en cours [3].",
+        "T1071.001 : Web Protocols, communications de commande par protocoles web [3].",
+        "T1105 : Ingress Tool Transfer, téléchargement d'outils sur la machine [3].",
+        "T1559 : Inter-Process Communication, échanges entre processus [3]."
+      ],
       "acteurs": [
-        "Non attribué ; AhnLab relève des commentaires en chinois dans le code [1]"
+        "Non attribué à un acteur nommé [3] ; AhnLab relève des commentaires en chinois dans le code [1]"
       ],
       "cibles": [
         "Utilisateurs de Q-Dir 12.83.0.0, 12.84.0.0, 12.85.0.0 et DesktopOK 12.82.0.0, 12.85.0.0 [1, 2]",
-        "Professionnels de l'informatique, utilisateurs avancés et administrateurs système [2]"
+        "Professionnels de l'informatique, utilisateurs avancés et administrateurs système [2]",
+        "Utilisateurs mettant à jour via un gestionnaire de paquets ou l'outil de mise à jour intégré [3]"
       ],
       "abreviations": [],
       "sources": [
@@ -7016,6 +7042,13 @@
           "url": "https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/",
           "date": "2026-11-28",
           "image": "https://www.bleepstatic.com/content/hl-images/2026/11/27/malware.jpg"
+        },
+        {
+          "titre": "Unpacking the SoftwareOK attack chain: A Python RAT and native backdoor",
+          "site": "Microsoft Threat Intelligence",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/",
+          "date": "2026-12-02",
+          "image": "https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/04/MS_Actional-Insights_Access.png"
         }
       ]
     },

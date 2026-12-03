@@ -1291,17 +1291,21 @@
       "id": "2026-12-02-accenture-inc-ransom",
       "title": "Accenture : le groupe de rançongiciel INC revendique le vol de 35 gigaoctets de données",
       "created": "2026-12-02T20:10:00+00:00",
-      "updated": "2026-12-02T20:10:00+00:00",
-      "version": 1,
-      "resume": "Accenture enquête sur une intrusion revendiquée par le groupe de rançongiciel INC, qui dit avoir volé des données d'employés et d'infrastructure réseau [1].",
+      "updated": "2026-12-03T12:20:00+00:00",
+      "version": 2,
+      "resume": "Le groupe de rançongiciel INC revendique le vol de plus de 35 gigaoctets de données d'Accenture ; l'entreprise dit l'incident limité à l'environnement de prestation d'un seul client [1, 2].",
       "chaine": [
         {
           "etape": "Accès initial",
-          "texte": "Non précisé par les sources ; Accenture dit l'intrusion limitée à un seul environnement [1]."
+          "texte": "Non précisé par les sources ; Accenture dit l'incident limité à l'environnement de prestation d'un seul client [1, 2]."
         },
         {
           "etape": "Vol de données",
-          "texte": "Vol revendiqué de 35 gigaoctets de données sur les employés et l'infrastructure réseau [1]."
+          "texte": "Vol revendiqué de plus de 35 gigaoctets, dont des données d'employés et d'infrastructure réseau [1] et des fichiers liés aux clients [2]."
+        },
+        {
+          "etape": "Extorsion",
+          "texte": "Captures de documents présentés comme volés publiées sur le site de fuite, menace de diffuser des identifiants S3 d'un espace Accenture [2]."
         }
       ],
       "parcours": {
@@ -1317,15 +1321,22 @@
             "id": "env",
             "type": "inconnu",
             "zone": "victime",
-            "nom": "Environnement d'Accenture",
+            "nom": "Environnement d'un client",
             "note": "Un seul touché"
           },
           {
             "id": "data",
             "type": "donnees",
             "zone": "victime",
-            "nom": "Données employés et réseau",
+            "nom": "Documents internes et clients",
             "note": "Vol revendiqué"
+          },
+          {
+            "id": "fuite",
+            "type": "application",
+            "zone": "internet",
+            "nom": "Site de fuite d'INC",
+            "note": "Captures publiées"
           }
         ],
         "liens": [
@@ -1339,23 +1350,33 @@
             "de": "env",
             "vers": "data",
             "etape": 2,
-            "texte": "Vol revendiqué de 35 gigaoctets"
+            "texte": "Vol revendiqué de plus de 35 gigaoctets"
+          },
+          {
+            "de": "att",
+            "vers": "fuite",
+            "etape": 3,
+            "texte": "Captures publiées, menace sur identifiants S3"
           }
         ]
       },
-      "limites": "Les sources ne disent pas comment INC est entré ni si des systèmes ont été chiffrés ; elles ne disent pas non plus si le vol a été vérifié [1].",
+      "limites": "Les sources ne disent pas comment INC est entré, si des systèmes ont été chiffrés ni si des données personnelles ont été touchées [1, 2].",
       "cves": [],
       "mitre": [],
       "acteurs": [
-        "INC, groupe de rançongiciel qui vise de grandes organisations depuis 2024 [1]"
+        "INC, groupe de rançongiciel apparu en 2023 revendiquant plus de 1 000 victimes [2], qui vise de grandes organisations depuis 2024 [1]"
       ],
       "cibles": [
-        "Accenture, entreprise de conseil en technologies [1]"
+        "Accenture, entreprise de conseil en technologies [1], et un de ses clients non identifié [2]"
       ],
       "abreviations": [
         {
           "sigle": "INC",
           "definition": "Nom du groupe de rançongiciel, aussi appelé INC Ransom"
+        },
+        {
+          "sigle": "S3",
+          "definition": "Simple Storage Service : service de stockage de fichiers en ligne d'Amazon"
         }
       ],
       "sources": [
@@ -1365,6 +1386,13 @@
           "url": "https://therecord.media/accenture-foxconn-ransomware-cyber",
           "date": "2026-12-02",
           "image": "https://cms.therecord.media/uploads/Fox_Conn_0ad03977a3.jpg"
+        },
+        {
+          "titre": "Accenture Responds to INC Ransomware Group’s Data Theft Claims",
+          "site": "SecurityWeek",
+          "url": "https://www.securityweek.com/accenture-responds-to-inc-ransomware-groups-data-theft-claims/",
+          "date": "2026-12-03",
+          "image": "https://www.securityweek.com/wp-content/uploads/2026/07/Accenture-Data-breach.jpg"
         }
       ]
     },

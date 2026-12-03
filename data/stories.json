@@ -2,6 +2,103 @@
   "stories": [
     {
       "schema": 3,
+      "id": "2026-12-03-bred-banque-populaire-fuite-donnees",
+      "title": "BRED Banque Populaire : une cyberattaque entraîne une fuite de données et la suspension de la banque en ligne",
+      "created": "2026-12-03T06:10:00+00:00",
+      "updated": "2026-12-03T06:10:00+00:00",
+      "version": 1,
+      "resume": "La BRED Banque Populaire a détecté le 1er décembre 2026 une cyberattaque à l'origine d'une fuite de données touchant moins de 3 % de ses clients ; aucune transaction frauduleuse n'a été relevée [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1]."
+        },
+        {
+          "etape": "Vol de données",
+          "texte": "Fuite de données concernant moins de 3 % des clients, dont la nature reste inconnue [1]."
+        },
+        {
+          "etape": "Réaction de la banque",
+          "texte": "Suspension du portail, de l'application et d'une partie des transactions pendant les vérifications, puis plainte et signalement aux autorités [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": "Non identifié"
+          },
+          {
+            "id": "inc",
+            "type": "inconnu",
+            "zone": "victime",
+            "nom": "Point d'entrée inconnu",
+            "note": ""
+          },
+          {
+            "id": "don",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Données de clients",
+            "note": "Moins de 3 %"
+          },
+          {
+            "id": "app",
+            "type": "application",
+            "zone": "victime",
+            "nom": "Portail et application bancaire",
+            "note": "Suspendus"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "inc",
+            "etape": 1,
+            "texte": "Accès initial non précisé"
+          },
+          {
+            "de": "inc",
+            "vers": "don",
+            "etape": 2,
+            "texte": "Fuite de données de clients"
+          },
+          {
+            "de": "don",
+            "vers": "app",
+            "etape": 3,
+            "texte": "Accès suspendu pendant les vérifications"
+          }
+        ]
+      },
+      "limites": "La banque ne précise ni le point d'entrée, ni si ses systèmes ou ceux d'un prestataire sont en cause ; la nature des données compromises et l'auteur restent inconnus [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [],
+      "cibles": [
+        "BRED Banque Populaire, qui revendique environ 1,7 million de clients [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "BRED",
+          "definition": "Banque régionale d'escompte et de dépôts, membre des Banques Populaires"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Cyberattaque à la BRED : une fuite de données confirmée",
+          "site": "ZATAZ",
+          "url": "https://www.zataz.com/cyberattaque-a-la-bred-une-fuite-de-donnees-confirmee/",
+          "date": "2026-12-03",
+          "image": "https://www.zataz.com/wp-content/uploads/Bred_alerte1.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
       "id": "2026-12-02-perplexity-agent-ia-cairn-bedrock",
       "title": "Perplexity : un agent d'IA autonome tente de voler des identifiants cloud pour accéder à des modèles via Amazon Bedrock",
       "created": "2026-12-02T22:08:07+00:00",
@@ -4839,17 +4936,17 @@
       "id": "2026-11-30-cyberav3ngers-automates-eau-energie",
       "title": "CyberAv3ngers : des automates industriels exposés sur Internet manipulés dans les secteurs de l'eau et de l'énergie",
       "created": "2026-11-30T22:20:00+00:00",
-      "updated": "2026-11-30T22:20:00+00:00",
-      "version": 1,
-      "resume": "Unit 42 décrit une campagne du groupe TGR-STA-1128, alias CyberAv3ngers, contre des systèmes de contrôle industriels exposés sur Internet d'organisations de l'eau, des eaux usées et de l'énergie [1].",
+      "updated": "2026-12-03T06:10:00+00:00",
+      "version": 2,
+      "resume": "Unit 42 décrit une campagne soutenue du groupe TGR-STA-1128, alias CyberAv3ngers, contre des systèmes de contrôle industriels exposés sur Internet d'organisations de l'eau, des eaux usées et de l'énergie aux États-Unis et au Royaume-Uni [1, 2].",
       "chaine": [
         {
           "etape": "Accès initial",
-          "texte": "L'attaquant profite d'une mauvaise configuration réseau laissant des automates programmables ouverts sur Internet ; l'attaque ne repose que sur cette exposition [1]."
+          "texte": "Connexion à des automates programmables laissés ouverts sur Internet par une mauvaise configuration réseau, via des protocoles industriels légitimes pour passer inaperçu [1, 2]."
         },
         {
           "etape": "Accès aux projets",
-          "texte": "Une fois connecté, l'attaquant pouvait extraire les fichiers de projet des équipements, modifier et supprimer la logique de projet [1]."
+          "texte": "Une fois connecté, l'attaquant pouvait extraire les fichiers de projet des équipements, modifier et supprimer la logique de projet, y compris des instructions complémentaires (AOI) [1, 2]."
         },
         {
           "etape": "Sabotage de la logique",
@@ -4857,7 +4954,7 @@
         },
         {
           "etape": "Affichages falsifiés",
-          "texte": "L'attaquant pouvait manipuler les valeurs présentées sur les interfaces opérateur et les écrans de supervision [1]."
+          "texte": "L'attaquant pouvait manipuler les valeurs présentées sur les interfaces opérateur et les écrans de supervision [1, 2]."
         }
       ],
       "parcours": {
@@ -4911,22 +5008,34 @@
           }
         ]
       },
-      "limites": "L'article ne nomme ni les fabricants visés, ni le pays d'origine du groupe, ni le nombre de victimes ; l'ordre des actions sur les automates n'est pas précisé [1].",
+      "limites": "Les sources ne nomment pas les fabricants d'automates visés ni le nombre de victimes dans l'eau et l'énergie ; l'ordre des actions sur les automates n'est pas précisé [1, 2].",
       "cves": [],
       "mitre": [
         "T0883 : cité pour le ciblage d'équipements industriels exposés sur Internet [1]"
       ],
       "acteurs": [
-        "TGR-STA-1128, aussi appelé CyberAv3ngers ou Storm-0784 ; activité analysée sur 18 mois, jusqu'en août 2026 [1]"
+        "TGR-STA-1128, aussi appelé CyberAv3ngers ou Storm-0784 ; activité analysée sur 18 mois, jusqu'en août 2026 [1]",
+        "Autres noms cités : Bauxite, GreenJuliett, Hydro Kitten, Shahid Kaveh Group [2]",
+        "Selon DomainTools, le Shahid Kaveh Cyber Group opère sous les Gardiens de la révolution iraniens [2]",
+        "Selon Recorded Future, GreenJuliett se sert de l'IA pour repérer des appareils exposés, tester des identifiants et écrire des scripts [2]"
       ],
       "cibles": [
         "Systèmes d'eau et d'eaux usées aux États-Unis, secteur de l'énergie au Royaume-Uni [1]",
-        "Balayage du 24 novembre 2025 visant 16 organisations : États et collectivités américains, santé, enseignement supérieur [1]"
+        "Balayage du 24 novembre 2025 visant 16 organisations : États et collectivités américains, santé, enseignement supérieur [1]",
+        "Centaines de supermarchés en France en octobre 2026, via leurs contrôleurs de réfrigération mal sécurisés [2]"
       ],
       "abreviations": [
         {
           "sigle": "CISA",
           "definition": "Cybersecurity and Infrastructure Security Agency : agence américaine de cybersécurité"
+        },
+        {
+          "sigle": "AOI",
+          "definition": "Add-On Instructions : blocs de logique réutilisables intégrés au programme d'un automate"
+        },
+        {
+          "sigle": "IA",
+          "definition": "Intelligence artificielle"
         }
       ],
       "sources": [
@@ -4936,6 +5045,13 @@
           "url": "https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/",
           "date": "2026-11-30",
           "image": "https://unit42.paloaltonetworks.com/wp-content/uploads/2026/11/08_Cybercrime_Category_1920x900-1.jpg"
+        },
+        {
+          "titre": "Iran-Linked Hackers Escalate Campaign Targeting U.S. and U.K. Water and Energy Systems",
+          "site": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/iran-linked-hackers-escalate-campaign.html",
+          "date": "2026-12-03",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi04wGsOJTMIwKTOmQH5by1t0x9TzcdnaQ6X6eYV332OTXq7HI5GbANSatMxd73imbuFQsIFFY0epLe4_3ePSzAYbTM6WoAHWrgBJs5kAMuHWua3M-HcD_N21k5KcC2xB_wAwP15R9WV4KEGasR5SYKxOyUPmhcqBpuEAexCTg4FyngLQSXov-ajiwVufKk/s1700-nu-rw-lo-l85-e365/iran-hackers.png"
         }
       ]
     },
@@ -58519,87 +58635,6 @@
           "url": "https://www.securityweek.com/novel-android-banking-rat-hirudo-replaces-banking-apps-with-trojanized-copies/",
           "date": "2026-10-15",
           "image": "https://www.securityweek.com/wp-content/uploads/2024/11/android-banking-malware.png"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-15-centerpoint-energy-fuite-donnees",
-      "title": "CenterPoint Energy : fuite de données de plus d'un million de personnes au Texas",
-      "created": "2026-10-15T10:07:57+00:00",
-      "updated": "2026-10-15T10:07:57+00:00",
-      "version": 1,
-      "resume": "Un pirate a revendiqué sur un forum cybercriminel des enregistrements d'utilisateurs de CenterPoint Energy. L'entreprise déclare plus d'un million de personnes touchées au Texas [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Non précisé par les sources [1]."
-        },
-        {
-          "etape": "Vol de données",
-          "texte": "Un pirate revendique environ 7,5 millions d'enregistrements d'utilisateurs sur un forum cybercriminel → l'entreprise apprend la fuite par ce message public [1]."
-        },
-        {
-          "etape": "Publication des données",
-          "texte": "Mise en ligne le 12 septembre d'une archive de 2,5 Go présentée comme des données volées → données téléchargeables publiquement [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "inc",
-            "type": "inconnu",
-            "zone": "victime",
-            "nom": "Système d'entrée inconnu",
-            "note": ""
-          },
-          {
-            "id": "don",
-            "type": "donnees",
-            "zone": "victime",
-            "nom": "Données clients",
-            "note": "Noms, adresses, identifiants"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "inc",
-            "etape": 1,
-            "texte": "Accès initial non précisé"
-          },
-          {
-            "de": "inc",
-            "vers": "don",
-            "etape": 2,
-            "texte": "Enregistrements clients revendiqués sur un forum"
-          }
-        ]
-      },
-      "limites": "Les sources ne précisent ni le vecteur d'accès, ni l'identité du pirate, ni la date de l'intrusion [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Pirate non identifié, sans nom ni groupe [1]"
-      ],
-      "cibles": [
-        "CenterPoint Energy, fournisseur d'électricité et de gaz de Houston : 1 062 060 résidents du Texas [1]"
-      ],
-      "abreviations": [],
-      "sources": [
-        {
-          "titre": "CenterPoint Energy Data Breach Impacts 1 Million Texans",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/centerpoint-energy-data-breach-impacts-1-million-texans/",
-          "date": "2026-10-15",
-          "image": "https://www.securityweek.com/wp-content/uploads/2026/09/CenterPoint-Energy.jpeg"
         }
       ]
     }

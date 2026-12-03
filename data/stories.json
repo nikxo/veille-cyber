@@ -2,6 +2,168 @@
   "stories": [
     {
       "schema": 3,
+      "id": "2026-12-03-uat-10147-ia-arcgis-vietnam",
+      "title": "UAT-10147 : scans massifs assistés par IA en Asie-Pacifique et attaque d'un serveur ArcGIS gouvernemental vietnamien",
+      "created": "2026-12-03T11:20:00+00:00",
+      "updated": "2026-12-03T11:20:00+00:00",
+      "version": 1,
+      "resume": "Selon Cisco Talos, l'acteur UAT-10147 a mené avec l'IA des scans massifs en Asie-Pacifique, exécuté des commandes sur des serveurs CyberPanel et cPanel, et téléchargé des fichiers d'un serveur ArcGIS gouvernemental vietnamien [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Repérage de serveurs vulnérables (Shodan, listes Masscan) puis failles connues → commandes exécutées sur 24 serveurs CyberPanel, indices d'exécution de code sur 18 systèmes PHP-CGI [1]."
+        },
+        {
+          "etape": "Reconnaissance",
+          "texte": "Scan Nmap d'un serveur ArcGIS gouvernemental vietnamien → services web, file de messages MSMQ et bureau à distance sur un port déplacé repérés [1]."
+        },
+        {
+          "etape": "Premières tentatives",
+          "texte": "Exploitation de la faille MSMQ QueueJumper et attaque par dictionnaire sur le bureau à distance ; la capture de hachages Windows échoue et cette voie est abandonnée [1]."
+        },
+        {
+          "etape": "Attaques web",
+          "texte": "Contournements du CAPTCHA générés par IA, attaques sur l'API de gestion et envoi d'une porte dérobée web → résultats non confirmés [1]."
+        },
+        {
+          "etape": "Vol de données",
+          "texte": "Téléchargement de deux packages de définition de service ArcGIS → noms d'utilisateurs, chemins locaux et schémas de bases géographiques exposés [1]."
+        },
+        {
+          "etape": "Nouvelles tentatives",
+          "texte": "Mots de passe construits à partir de ces packages, essais de réinitialisation et d'envoi de fichiers → résultats non précisés [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant (UAT-10147)",
+            "note": "Assisté par IA"
+          },
+          {
+            "id": "srv",
+            "type": "postes",
+            "zone": "victime",
+            "nom": "Serveurs CyberPanel, PHP-CGI, cPanel",
+            "note": "Commandes exécutées"
+          },
+          {
+            "id": "arc",
+            "type": "serveur",
+            "zone": "victime",
+            "nom": "Serveur ArcGIS vietnamien",
+            "note": "Gouvernemental"
+          },
+          {
+            "id": "data",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Packages de définition ArcGIS",
+            "note": "Utilisateurs, chemins"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "srv",
+            "etape": 1,
+            "texte": "Exploitation de failles connues"
+          },
+          {
+            "de": "att",
+            "vers": "arc",
+            "etape": 2,
+            "texte": "Scan Nmap des services"
+          },
+          {
+            "de": "att",
+            "vers": "arc",
+            "etape": 4,
+            "texte": "Attaques sur l'API de gestion"
+          },
+          {
+            "de": "arc",
+            "vers": "data",
+            "etape": 5,
+            "texte": "Téléchargement de deux packages"
+          },
+          {
+            "de": "data",
+            "vers": "arc",
+            "etape": 6,
+            "texte": "Mots de passe tirés des packages"
+          }
+        ]
+      },
+      "limites": "La source ne confirme ni accès authentifié ni persistance sur le serveur vietnamien, et ne donne pas les dates de cette opération [1].",
+      "cves": [
+        {
+          "id": "CVE-2024-51567",
+          "explication": "CyberPanel : injection de commandes ; exécution de commandes vérifiée sur 24 hôtes parmi 13 028 adresses testées [1]."
+        },
+        {
+          "id": "CVE-2024-4577",
+          "explication": "PHP-CGI sous Windows : injection d'arguments ; 18 systèmes ont renvoyé une sortie indiquant une exécution de code [1]."
+        },
+        {
+          "id": "CVE-2026-41940",
+          "explication": "cPanel et WHM : contournement d'authentification ; preuve de concept publique modifiée avec l'IA, six cibles confirmées exploitables pour exécuter des commandes et changer des mots de passe [1]."
+        },
+        {
+          "id": "CVE-2023-21554",
+          "explication": "MSMQ : faille QueueJumper, visée par trois paquets sur le port 1801 du serveur vietnamien, succès non indiqué [1]."
+        }
+      ],
+      "mitre": [],
+      "acteurs": [
+        "UAT-10147, déjà décrit par Cisco Talos en août 2026 ; toutes les tentatives observées ont été lancées par instructions à un modèle de langage [1]"
+      ],
+      "cibles": [
+        "Serveur gouvernemental vietnamien hébergeant ArcGIS [1]",
+        "Sites WordPress vietnamiens et site de commerce en ligne japonais [1]",
+        "Serveurs exposés visés par des scans concentrés en Asie-Pacifique : CyberPanel, cPanel, PHP-CGI, ThinkPHP, Drupal, Redis [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "IA",
+          "definition": "Intelligence artificielle"
+        },
+        {
+          "sigle": "PHP-CGI",
+          "definition": "Mode d'exécution de PHP, langage web, via l'interface CGI d'un serveur"
+        },
+        {
+          "sigle": "MSMQ",
+          "definition": "Microsoft Message Queuing : service Windows de files de messages"
+        },
+        {
+          "sigle": "CAPTCHA",
+          "definition": "Test censé distinguer un humain d'un robot sur un formulaire"
+        },
+        {
+          "sigle": "API",
+          "definition": "Interface de programmation permettant à un logiciel d'appeler un service"
+        },
+        {
+          "sigle": "WHM",
+          "definition": "Web Host Manager : console d'administration d'hébergement associée à cPanel"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Countering AI with AI: Reconstructing UAT-10147’s observed operational attack chain",
+          "site": "Cisco Talos",
+          "url": "https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/",
+          "date": "2026-12-03",
+          "image": "https://storage.ghost.io/c/af/a0/afa04ee3-414f-4481-8d23-7e7c146f192e/content/images/2026/11/fig0.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
       "id": "2026-12-03-port-rotterdam-fuite-employes",
       "title": "Port de Rotterdam : une cyberattaque donne accès aux données personnelles d'employés de l'autorité portuaire",
       "created": "2026-12-03T10:07:14+00:00",
@@ -58409,111 +58571,6 @@
           "url": "https://thehackernews.com/2026/10/silent-lynx-exploits-winrar-flaw-to.html",
           "date": "2026-10-15",
           "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjX-Vi04Qyk2-RKyXrnolcZ8TTBRKY43kIB_B7l-1Na3Xta_ed00DJtXclvIdp65s6Sdf3ksabzWKXmYTmKwx9xAlROi6eas704naXFtyx93xru04krAQ9kViM9rjKSgKhdMR0weIs4xOd7htm_gI_7CLg-N16wjCKt59vAoC-3UpMFJf8QawlMkfpRh745/s1700-nu-rw-lo-l85-e365/winrar-hacker.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-15-laa-royaume-uni-donnees-1978",
-      "title": "Legal Aid Agency britannique : données volées remontant à 1978",
-      "created": "2026-10-15T09:08:16+00:00",
-      "updated": "2026-10-15T15:08:30+00:00",
-      "version": 2,
-      "resume": "Des attaquants ont pénétré les systèmes de la Legal Aid Agency britannique et volé des données personnelles ; une mise à jour forensique confirme des enregistrements remontant à 1978 [1, 2, 3].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Vulnérabilités des systèmes informatiques exploitées, vecteur précis non précisé [2]."
-        },
-        {
-          "etape": "Vol de données",
-          "texte": "Intrusion en avril 2025 → vol de données de demandeurs, de prestataires et d'identifiants du portail en ligne [1]."
-        },
-        {
-          "etape": "Ampleur confirmée",
-          "texte": "Mise à jour forensique récente : environ 250 000 enregistrements antérieurs à 2007, le plus ancien de 1978, et données de probation consultées [1, 2, 3]."
-        },
-        {
-          "etape": "Extorsion",
-          "texte": "Les données auraient été volées par des extorqueurs ; aucun indice de publication ou de partage selon le ministre de la Justice [2]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "sys",
-            "type": "serveur",
-            "zone": "victime",
-            "nom": "Systèmes informatiques de l'agence",
-            "note": ""
-          },
-          {
-            "id": "don",
-            "type": "donnees",
-            "zone": "victime",
-            "nom": "Dossiers d'aide juridique",
-            "note": "Depuis 1978"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "sys",
-            "etape": 1,
-            "texte": "Intrusion, vecteur non précisé"
-          },
-          {
-            "de": "sys",
-            "vers": "don",
-            "etape": 2,
-            "texte": "Données personnelles et de prestataires volées"
-          },
-          {
-            "de": "don",
-            "vers": "att",
-            "etape": 4,
-            "texte": "Données détenues par des extorqueurs"
-          }
-        ]
-      },
-      "limites": "Ni l'acteur ni le vecteur d'accès ne sont précisés [1, 2, 3]. Aucune preuve de publication des données volées n'est avancée [1, 2].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Groupe d'extorqueurs, nom non précisé [2]"
-      ],
-      "cibles": [
-        "Legal Aid Agency (ministère de la Justice britannique), demandeurs d'aide juridique, prestataires, juges, personnes suivies par la probation [1, 2, 3]"
-      ],
-      "abreviations": [],
-      "sources": [
-        {
-          "titre": "UK Legal Aid Agency: Hackers stole records dating back to 1978",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/uk-legal-aid-agency-hackers-stole-records-dating-back-to-1978/",
-          "date": "2026-10-15",
-          "image": "https://www.bleepstatic.com/content/hl-images/2024/09/02/just-uk.jpg"
-        },
-        {
-          "titre": "UK Legal Aid Agency hack worse than thought, with stolen records dating back to 1978",
-          "site": "The Record",
-          "url": "https://therecord.media/uk-legal-aid-cyberattack-data",
-          "date": "2026-10-15",
-          "image": "https://cms.therecord.media/uploads/Justice_Ministry_UK_44000bf15a.jpg"
-        },
-        {
-          "titre": "UK Legal Aid Agency Hack Scope Widens After Forensic Review",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/uk-legal-aid-agency-hack-scope-widens-after-forensic-review/",
-          "date": "2026-10-15",
-          "image": "https://www.securityweek.com/wp-content/uploads/2025/06/UK_Cyberwarfare.jpg"
         }
       ]
     },

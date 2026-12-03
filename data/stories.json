@@ -2,6 +2,108 @@
   "stories": [
     {
       "schema": 3,
+      "id": "2026-12-03-app-store-faux-meta-ads-manager",
+      "title": "App Store : de fausses applications du gestionnaire de publicités de Meta volaient l'accès aux comptes Facebook",
+      "created": "2026-12-03T23:20:00+00:00",
+      "updated": "2026-12-03T23:20:00+00:00",
+      "version": 1,
+      "resume": "Dix-neuf fausses applications imitant le gestionnaire de publicités de Meta, approuvées sur l'App Store, volaient l'accès aux comptes Facebook ; Apple les a retirées après le signalement du chercheur Hussein Saleh [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Applications approuvées sur l'App Store entre le 18 et le 30 novembre, dont deux affichées en résultats payants au-dessus de l'application officielle de Meta [1]."
+        },
+        {
+          "etape": "Dissimulation",
+          "texte": "Comportement d'outil professionnel inoffensif sans connexion Internet → bascule en imitation du gestionnaire de publicités de Meta en quelques secondes une fois en ligne [1]."
+        },
+        {
+          "etape": "Vol de session",
+          "texte": "Vraie page facebook.com ouverte dans un navigateur contrôlé par l'application → lecture des cookies de session Facebook ; selon le chercheur, la double authentification n'aide pas [1]."
+        },
+        {
+          "etape": "Prise de contrôle",
+          "texte": "Compte de test du chercheur détourné en quelques heures → utilisé pour promouvoir des destinations risquées [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": ""
+          },
+          {
+            "id": "store",
+            "type": "application",
+            "zone": "internet",
+            "nom": "App Store d'Apple",
+            "note": "Applications approuvées"
+          },
+          {
+            "id": "tel",
+            "type": "poste",
+            "zone": "victime",
+            "nom": "iPhone de l'utilisateur",
+            "note": "Fausse application installée"
+          },
+          {
+            "id": "fb",
+            "type": "application",
+            "zone": "internet",
+            "nom": "Compte Facebook",
+            "note": "Détourné"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "store",
+            "etape": 1,
+            "texte": "Applications publiées et approuvées"
+          },
+          {
+            "de": "store",
+            "vers": "tel",
+            "etape": 1,
+            "texte": "Installation de la fausse application"
+          },
+          {
+            "de": "tel",
+            "vers": "att",
+            "etape": 3,
+            "texte": "Cookies de session Facebook lus"
+          },
+          {
+            "de": "att",
+            "vers": "fb",
+            "etape": 4,
+            "texte": "Compte détourné en quelques heures"
+          }
+        ]
+      },
+      "limites": "La source ne nomme pas l'acteur et ne donne pas le nombre de victimes : seul le compte de test du chercheur est documenté [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [],
+      "cibles": [
+        "Comptes Facebook, les applications se présentant comme des outils pour annonceurs [1]"
+      ],
+      "abreviations": [],
+      "sources": [
+        {
+          "titre": "Fake Meta Ads Manager apps in App Store stole Facebook accounts",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/fake-meta-ads-manager-apps-in-app-store-stole-facebook-accounts/",
+          "date": "2026-12-03",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/12/03/apple.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
       "id": "2026-12-03-american-bar-association-site-hors-ligne",
       "title": "American Bar Association : le site de l'association des avocats américains hors ligne depuis plus d'une semaine après une activité malveillante assistée par intelligence artificielle",
       "created": "2026-12-03T22:30:00+00:00",
@@ -58490,85 +58592,6 @@
           "url": "https://therecord.media/russia-datasuckers-hackers-arrested",
           "date": "2026-10-16",
           "image": "https://cms.therecord.media/uploads/Datasuckers_f214f20b32.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-16-burger-king-japon-fuite",
-      "title": "Burger King Japon : fuite de 11 millions d'enregistrements clients",
-      "created": "2026-10-16T12:08:16+00:00",
-      "updated": "2026-10-16T12:08:16+00:00",
-      "version": 1,
-      "resume": "Des attaquants ont accédé sans autorisation à un serveur de comptes de l'application de Burger King Japon : environ 11,18 millions d'enregistrements clients sont concernés [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Non précisé par les sources [1]."
-        },
-        {
-          "etape": "Accès au serveur",
-          "texte": "Accès non autorisé entre le 2 et le 7 octobre 2026 → serveur gérant les comptes de l'application atteint [1]."
-        },
-        {
-          "etape": "Vol de données",
-          "texte": "Données de 11,18 millions de clients (noms, e-mails, téléphones, historique de commandes) → diffusées en ligne [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "srv",
-            "type": "serveur",
-            "zone": "victime",
-            "nom": "Serveur des comptes de l'application",
-            "note": "Accès non autorisé"
-          },
-          {
-            "id": "dat",
-            "type": "donnees",
-            "zone": "victime",
-            "nom": "Enregistrements clients",
-            "note": "11,18 millions"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "srv",
-            "etape": 2,
-            "texte": "Accès non autorisé, méthode non précisée"
-          },
-          {
-            "de": "srv",
-            "vers": "dat",
-            "etape": 3,
-            "texte": "Données clients volées puis divulguées"
-          }
-        ]
-      },
-      "limites": "L'enquête sur la manière dont les attaquants ont accédé au serveur est en cours ; acteur non mentionné [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [],
-      "cibles": [
-        "Burger King Japon, environ 11,18 millions de clients de l'application [1]"
-      ],
-      "abreviations": [],
-      "sources": [
-        {
-          "titre": "Burger King Japan data breach exposes 11 million customer records",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/burger-king-japan-data-breach-exposes-11-million-customer-records/",
-          "date": "2026-10-16",
-          "image": "https://www.bleepstatic.com/content/hl-images/2026/10/16/Burger-King-Japan.jpg"
         }
       ]
     }

@@ -2,6 +2,148 @@
   "stories": [
     {
       "schema": 3,
+      "id": "2026-12-03-eagerbee-phantomnet-hellonet-russie",
+      "title": "EAGERBEE, PhantomNet et ShadowRelay : des portes dérobées de groupes sinophones liées à la campagne HelloNet contre la Russie",
+      "created": "2026-12-03T08:09:19+00:00",
+      "updated": "2026-12-03T08:09:19+00:00",
+      "version": 1,
+      "resume": "Des portes dérobées que Kaspersky attribue au groupe CoughingDown ont infecté des dizaines de machines en Russie et en Biélorussie, dont des administrations et des organismes scientifiques et éducatifs [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1]."
+        },
+        {
+          "etape": "Prise de contrôle",
+          "texte": "Campagne HelloNet : HelloInjector et HelloBackdoor déposés, puis PhantomNet lancé via HelloBackdoor chez moins de dix organisations russes [1]."
+        },
+        {
+          "etape": "Neutralisation des défenses",
+          "texte": "Dans un incident HelloNet, ajout d'autoit3.exe aux exclusions du contrôle d'applications ViPNet [1]."
+        },
+        {
+          "etape": "Persistance",
+          "texte": "EAGERBEE enregistré comme service Windows ; ShadowRelay relancé par un chargeur exécuté comme service [1]."
+        },
+        {
+          "etape": "Déplacement dans le réseau",
+          "texte": "Via ShadowRelay : tunnels SSH inverses avec un plink renommé, exécution à distance par WMI et tâches planifiées → tentatives de lancer ShadowRelay ailleurs [1]."
+        },
+        {
+          "etape": "Vol de données",
+          "texte": "Extraction d'identifiants (WDigest, base SAM, ProcDump) ; sur une machine, documentation de logiciels russes mise en archive chiffrée pour être volée [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant (CoughingDown)",
+            "note": ""
+          },
+          {
+            "id": "srv",
+            "type": "serveur",
+            "zone": "internet",
+            "nom": "Serveur des attaquants",
+            "note": "Tunnels SSH inverses"
+          },
+          {
+            "id": "pc",
+            "type": "poste",
+            "zone": "victime",
+            "nom": "Machine compromise",
+            "note": "PhantomNet, EAGERBEE, ShadowRelay"
+          },
+          {
+            "id": "postes",
+            "type": "postes",
+            "zone": "victime",
+            "nom": "Autres machines du réseau",
+            "note": "Tentatives ShadowRelay"
+          },
+          {
+            "id": "data",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Identifiants et documentation",
+            "note": ""
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "pc",
+            "etape": 2,
+            "texte": "PhantomNet lancé via HelloBackdoor"
+          },
+          {
+            "de": "pc",
+            "vers": "srv",
+            "etape": 5,
+            "texte": "Tunnel SSH inverse via plink renommé"
+          },
+          {
+            "de": "pc",
+            "vers": "postes",
+            "etape": 5,
+            "texte": "Exécution à distance par WMI et tâches planifiées"
+          },
+          {
+            "de": "pc",
+            "vers": "data",
+            "etape": 6,
+            "texte": "Identifiants extraits, documentation archivée"
+          }
+        ]
+      },
+      "limites": "Le vecteur initial est inconnu, un autre groupe a pu mener l'intrusion initiale de HelloNet, et les étapes 5 et 6 ne sont pas rattachées aux incidents PhantomNet [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "CoughingDown, groupe sinophone auquel Kaspersky attribue l'usage de ShadowRelay, EAGERBEE et PhantomNet [1]",
+        "PhantomNet est utilisé depuis 2017 par plusieurs groupes sinophones, dont Worok et IronHusky [1]"
+      ],
+      "cibles": [
+        "Russie et Biélorussie : gouvernement, éducation et science, grandes entreprises, PME [1]",
+        "PhantomNet 2026 : moins de dix organisations en Russie, administrations et science/éducation [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "SSH",
+          "definition": "Secure Shell : protocole d'accès à distance chiffré, utilisable pour créer des tunnels"
+        },
+        {
+          "sigle": "WMI",
+          "definition": "Windows Management Instrumentation : interface d'administration de Windows, exécutable à distance"
+        },
+        {
+          "sigle": "SAM",
+          "definition": "Security Account Manager : base Windows contenant les empreintes des mots de passe locaux"
+        },
+        {
+          "sigle": "PME",
+          "definition": "Petites et moyennes entreprises"
+        },
+        {
+          "sigle": "EAGERBEE",
+          "definition": "Nom d'une porte dérobée modulaire utilisée par des groupes sinophones (pas un sigle)"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "From EAGERBEE to PhantomNet 2026: tracing the links between backdoors and the HelloNet campaign in attacks on Russia",
+          "site": "Securelist (Kaspersky)",
+          "url": "https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/",
+          "date": "2026-12-03",
+          "image": "https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02205342/eagerbee-phantomnet-backdoors-hellonet_securelist-featured_1200x600_x2.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
       "id": "2026-12-03-bred-banque-populaire-fuite-donnees",
       "title": "BRED Banque Populaire : une cyberattaque entraîne une fuite de données et la suspension de la banque en ligne",
       "created": "2026-12-03T06:10:00+00:00",
@@ -58531,110 +58673,6 @@
           "url": "https://www.securityweek.com/cikabika-bot-rat-uses-discord-for-cc/",
           "date": "2026-10-15",
           "image": "https://www.securityweek.com/wp-content/uploads/2025/11/malware.jpeg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-15-hirudo-android-banque-indonesie",
-      "title": "Hirudo : cheval de Troie Android qui remplace des applications bancaires indonésiennes par des copies modifiées",
-      "created": "2026-10-15T11:07:17+00:00",
-      "updated": "2026-10-15T11:07:17+00:00",
-      "version": 1,
-      "resume": "Le logiciel malveillant Hirudo, analysé par ThreatFabric, combine cheval de Troie bancaire et contrôle à distance du téléphone Android. Il cible huit applications bancaires indonésiennes [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Un dropper caché dans une fausse application (shopping, vidéos pour adultes ou courts métrages) annoncée sur les réseaux sociaux → installation de Hirudo [1]."
-        },
-        {
-          "etape": "Remplacement de l'application bancaire",
-          "texte": "Fausse invite de mise à jour, désinstallation de la vraie application, téléchargement d'une version modifiée → contrôles de sécurité de l'application contournés [1]."
-        },
-        {
-          "etape": "Neutralisation des contrôles",
-          "texte": "Un moteur de hooking falsifie la vérification de signature, masque les services d'accessibilité et contourne les contrôles de capture d'écran et de Play Integrity [1]."
-        },
-        {
-          "etape": "Vol de données",
-          "texte": "Identifiants saisis dans l'application bancaire dérobés, messages SMS des 90 derniers jours analysés, expéditeurs de banques et portefeuilles électroniques collectés [1]."
-        },
-        {
-          "etape": "Contrôle à distance",
-          "texte": "Via WebRTC : écran visible en direct, accès aux caméras, interaction à distance par les services d'accessibilité Android [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "tel",
-            "type": "poste",
-            "zone": "victime",
-            "nom": "Téléphone Android de la victime",
-            "note": "Application modifiée"
-          },
-          {
-            "id": "bk",
-            "type": "application",
-            "zone": "victime",
-            "nom": "Application bancaire indonésienne",
-            "note": "Remplacée"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "tel",
-            "etape": 1,
-            "texte": "Dropper dans une fausse application"
-          },
-          {
-            "de": "tel",
-            "vers": "bk",
-            "etape": 2,
-            "texte": "Vraie application remplacée par une copie modifiée"
-          },
-          {
-            "de": "att",
-            "vers": "tel",
-            "etape": 5,
-            "texte": "Écran et caméras contrôlés à distance"
-          }
-        ]
-      },
-      "limites": "Les sources ne nomment aucun acteur et ne donnent pas de date de première détection ni le nombre de victimes [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Non nommé par la source [1]"
-      ],
-      "cibles": [
-        "Utilisateurs de huit applications bancaires indonésiennes ; banques de Chine, Inde, Mexique, Maroc et Thaïlande visées dans le code [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "WebRTC",
-          "definition": "Technologie de communication en temps réel (flux vidéo) utilisée pour voir l'écran à distance"
-        },
-        {
-          "sigle": "SMS",
-          "definition": "Message texte envoyé par le réseau téléphonique"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "Novel Android RAT ‘Hirudo’ Replaces Banking Apps With Trojanized Copies",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/novel-android-banking-rat-hirudo-replaces-banking-apps-with-trojanized-copies/",
-          "date": "2026-10-15",
-          "image": "https://www.securityweek.com/wp-content/uploads/2024/11/android-banking-malware.png"
         }
       ]
     }

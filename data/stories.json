@@ -2,6 +2,137 @@
   "stories": [
     {
       "schema": 3,
+      "id": "2026-12-03-shadowcloud-historique-github-kmt",
+      "title": "Opération ShadowCloud : l'historique GitHub révèle deux ans d'ordres d'espionnage et des attaques contre le parti taïwanais KMT",
+      "created": "2026-12-03T16:08:11+00:00",
+      "updated": "2026-12-03T16:08:11+00:00",
+      "version": 1,
+      "resume": "Selon Apiiro, l'historique de dépôts GitHub publics révèle plus de 80 000 commandes envoyées par un groupe d'espionnage sinophone, qui aurait touché des organisations dans 23 pays, dont le parti taïwanais KMT [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1]."
+        },
+        {
+          "etape": "Commande et contrôle",
+          "texte": "Ordres déposés dans un dépôt GitHub, résultats renvoyés dans un autre → trafic de pilotage dissimulé, aussi via SharePoint et Ably [1]."
+        },
+        {
+          "etape": "Suppression des commandes",
+          "texte": "Commandes supprimées quelques heures après leur envoi, mais conservées dans l'historique public des modifications des dépôts [1]."
+        },
+        {
+          "etape": "Déploiement chez le KMT",
+          "texte": "Chargeurs et pilotes installés via des tâches de stratégie de groupe, puis un proxy déployé sur une machine [1]."
+        },
+        {
+          "etape": "Session sur machine KMT",
+          "texte": "Le 23 novembre, ouverture d'une session sur une machine du KMT contenant les dossiers du site web et du site de paiement [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant (Bronze Sandcastle)",
+            "note": ""
+          },
+          {
+            "id": "gh",
+            "type": "cloud",
+            "zone": "internet",
+            "nom": "Dépôts GitHub publics",
+            "note": "Ordres et résultats"
+          },
+          {
+            "id": "pc",
+            "type": "postes",
+            "zone": "victime",
+            "nom": "Machines des victimes",
+            "note": ""
+          },
+          {
+            "id": "web",
+            "type": "poste",
+            "zone": "victime",
+            "nom": "Machine du KMT",
+            "note": "Dossiers des sites"
+          },
+          {
+            "id": "kmt",
+            "type": "postes",
+            "zone": "victime",
+            "nom": "Machines du KMT",
+            "note": "Chargeurs, pilotes, proxy"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "gh",
+            "etape": 2,
+            "texte": "Dépôt des ordres dans un dépôt GitHub"
+          },
+          {
+            "de": "gh",
+            "vers": "pc",
+            "etape": 2,
+            "texte": "Implant GitDoor : ordres lus, résultats renvoyés"
+          },
+          {
+            "de": "att",
+            "vers": "kmt",
+            "etape": 4,
+            "texte": "Chargeurs et pilotes via tâches de stratégie de groupe"
+          },
+          {
+            "de": "att",
+            "vers": "web",
+            "etape": 5,
+            "texte": "Ouverture d'une session le 23 novembre"
+          }
+        ]
+      },
+      "limites": "Les sources ne décrivent pas l'accès initial. Une commande ne prouve pas son exécution, et les résultats envoyés vers des dépôts privés n'ont pas été consultés. L'usage de l'exploit noyau Windows déposé reste inconnu [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Groupe sinophone suivi par Sophos sous le nom Bronze Sandcastle, avec des recoupements avec FamousSparrow et CopperTurtle selon Kaspersky [1]"
+      ],
+      "cibles": [
+        "Taïwan : partis DPP, KMT et TPP, armée via ses fournisseurs [1]",
+        "Philippines : garde-côtes, bureau de la cybercriminalité du ministère de la Justice et une autre entité gouvernementale [1]",
+        "États-Unis : un créateur de sites web, un grand syndicat industriel, un prestataire fédéral [1]",
+        "Autres : groupe de réflexion italien, ministère argentin des Affaires étrangères, centre de données national d'Eswatini [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "KMT",
+          "definition": "Kuomintang, grand parti politique de Taïwan"
+        },
+        {
+          "sigle": "DPP",
+          "definition": "Parti démocrate progressiste, parti politique taïwanais"
+        },
+        {
+          "sigle": "TPP",
+          "definition": "Parti populaire de Taïwan, parti politique taïwanais"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "GitHub History Exposes Two Years of Chinese Espionage Orders",
+          "site": "SecurityWeek",
+          "url": "https://www.securityweek.com/github-history-exposes-two-years-of-chinese-espionage-orders/",
+          "date": "2026-12-03",
+          "image": "https://www.securityweek.com/wp-content/uploads/2025/07/China-Chinese-hacker.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
       "id": "2026-12-03-lunex-extension-google-translate-hotellerie",
       "title": "Lunex : une fausse extension Google Translate vole les données d'entreprises hôtelières européennes",
       "created": "2026-12-03T15:20:00+00:00",
@@ -253,6 +384,116 @@
           "url": "https://www.bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants/",
           "date": "2026-12-03",
           "image": "https://www.bleepstatic.com/content/hl-images/2026/12/03/microsoft365.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-12-02-accenture-inc-ransom",
+      "title": "Accenture : le groupe de rançongiciel INC revendique le vol de 35 gigaoctets de données",
+      "created": "2026-12-02T20:10:00+00:00",
+      "updated": "2026-12-03T12:20:00+00:00",
+      "version": 2,
+      "resume": "Le groupe de rançongiciel INC revendique le vol de plus de 35 gigaoctets de données d'Accenture ; l'entreprise dit l'incident limité à l'environnement de prestation d'un seul client [1, 2].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources ; Accenture dit l'incident limité à l'environnement de prestation d'un seul client [1, 2]."
+        },
+        {
+          "etape": "Vol de données",
+          "texte": "Vol revendiqué de plus de 35 gigaoctets, dont des données d'employés et d'infrastructure réseau [1] et des fichiers liés aux clients [2]."
+        },
+        {
+          "etape": "Extorsion",
+          "texte": "Captures de documents présentés comme volés publiées sur le site de fuite, menace de diffuser des identifiants S3 d'un espace Accenture [2]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant (INC)",
+            "note": ""
+          },
+          {
+            "id": "env",
+            "type": "inconnu",
+            "zone": "victime",
+            "nom": "Environnement d'un client",
+            "note": "Un seul touché"
+          },
+          {
+            "id": "data",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Documents internes et clients",
+            "note": "Vol revendiqué"
+          },
+          {
+            "id": "fuite",
+            "type": "application",
+            "zone": "internet",
+            "nom": "Site de fuite d'INC",
+            "note": "Captures publiées"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "env",
+            "etape": 1,
+            "texte": "Accès non précisé"
+          },
+          {
+            "de": "env",
+            "vers": "data",
+            "etape": 2,
+            "texte": "Vol revendiqué de plus de 35 gigaoctets"
+          },
+          {
+            "de": "att",
+            "vers": "fuite",
+            "etape": 3,
+            "texte": "Captures publiées, menace sur identifiants S3"
+          }
+        ]
+      },
+      "limites": "Les sources ne disent pas comment INC est entré, si des systèmes ont été chiffrés ni si des données personnelles ont été touchées [1, 2].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "INC, groupe de rançongiciel apparu en 2023 revendiquant plus de 1 000 victimes [2], qui vise de grandes organisations depuis 2024 [1]"
+      ],
+      "cibles": [
+        "Accenture, entreprise de conseil en technologies [1], et un de ses clients non identifié [2]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "INC",
+          "definition": "Nom du groupe de rançongiciel, aussi appelé INC Ransom"
+        },
+        {
+          "sigle": "S3",
+          "definition": "Simple Storage Service : service de stockage de fichiers en ligne d'Amazon"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Accenture, Foxconn confirm breaches after ransomware groups claim attacks",
+          "site": "The Record",
+          "url": "https://therecord.media/accenture-foxconn-ransomware-cyber",
+          "date": "2026-12-02",
+          "image": "https://cms.therecord.media/uploads/Fox_Conn_0ad03977a3.jpg"
+        },
+        {
+          "titre": "Accenture Responds to INC Ransomware Group’s Data Theft Claims",
+          "site": "SecurityWeek",
+          "url": "https://www.securityweek.com/accenture-responds-to-inc-ransomware-groups-data-theft-claims/",
+          "date": "2026-12-03",
+          "image": "https://www.securityweek.com/wp-content/uploads/2026/07/Accenture-Data-breach.jpg"
         }
       ]
     },
@@ -679,6 +920,96 @@
     },
     {
       "schema": 3,
+      "id": "2026-11-30-ghana-banques-cyberattaques",
+      "title": "Ghana : la banque centrale confirme des cyberattaques, des dizaines de banques perturbées",
+      "created": "2026-11-30T22:20:00+00:00",
+      "updated": "2026-12-03T09:20:00+00:00",
+      "version": 2,
+      "resume": "La Banque du Ghana confirme des cyberattaques récentes contre plusieurs secteurs de l'économie, dont la finance, et des perturbations signalées de certains services bancaires et de paiement numérique ; des pannes d'une semaine ont touché plusieurs banques [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1]."
+        },
+        {
+          "etape": "Perturbation des services",
+          "texte": "La banque centrale confirme des cyberattaques contre plusieurs secteurs, dont des entités financières, et des signalements de perturbations de certains services bancaires et de paiement numérique [1]."
+        },
+        {
+          "etape": "Mesures de restriction",
+          "texte": "Selon le gouvernement, les banques abaissent les plafonds quotidiens des comptes et portefeuilles mobiles ; certaines applications ou options de banque en ligne sont mises hors ligne [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": ""
+          },
+          {
+            "id": "bq",
+            "type": "serveur",
+            "zone": "victime",
+            "nom": "Banques ghanéennes",
+            "note": "Perturbations signalées"
+          },
+          {
+            "id": "app",
+            "type": "application",
+            "zone": "victime",
+            "nom": "Banque en ligne, paiement mobile",
+            "note": "Coupés ou plafonnés"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "bq",
+            "etape": 2,
+            "texte": "Cyberattaques, méthode non précisée"
+          },
+          {
+            "de": "bq",
+            "vers": "app",
+            "etape": 3,
+            "texte": "Plafonds réduits ; applications mises hors ligne"
+          }
+        ]
+      },
+      "limites": "Ni la nature des attaques ni leurs auteurs ne sont précisés ; la banque centrale dit n'avoir aucun indice de dépôts compromis [1]. Les déclarations officielles restent vagues et des rapports non confirmés circulent [2].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [],
+      "cibles": [
+        "Fidelity Bank, First Atlantic Bank, GCB Bank, Access Bank et plusieurs autres établissements [1]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "GCB",
+          "definition": "Nom d'une banque ghanéenne, GCB Bank"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Ghana warns of cyberattacks on financial system amid banking disruptions",
+          "site": "The Record",
+          "url": "https://therecord.media/ghana-cyberattack-financial-system",
+          "date": "2026-11-30",
+          "image": "https://cms.therecord.media/uploads/Ghana_banks_394bef972a.jpg"
+        },
+        {
+          "titre": "Cyberattacks on Ghanaian Banks Spark Fears of 'AI Swarms'",
+          "site": "Dark Reading",
+          "url": "https://www.darkreading.com/cyberattacks-data-breaches/cyberattacks-ghanaian-bank-ai-swarms",
+          "date": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "schema": 3,
       "id": "2026-12-03-eagerbee-phantomnet-hellonet-russie",
       "title": "EAGERBEE, PhantomNet et ShadowRelay : des portes dérobées de groupes sinophones liées à la campagne HelloNet contre la Russie",
       "created": "2026-12-03T08:09:19+00:00",
@@ -913,6 +1244,527 @@
           "url": "https://www.zataz.com/cyberattaque-a-la-bred-une-fuite-de-donnees-confirmee/",
           "date": "2026-12-03",
           "image": "https://www.zataz.com/wp-content/uploads/Bred_alerte1.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-11-30-cyberav3ngers-automates-eau-energie",
+      "title": "CyberAv3ngers : des automates industriels exposés sur Internet manipulés dans les secteurs de l'eau et de l'énergie",
+      "created": "2026-11-30T22:20:00+00:00",
+      "updated": "2026-12-03T06:10:00+00:00",
+      "version": 2,
+      "resume": "Unit 42 décrit une campagne soutenue du groupe TGR-STA-1128, alias CyberAv3ngers, contre des systèmes de contrôle industriels exposés sur Internet d'organisations de l'eau, des eaux usées et de l'énergie aux États-Unis et au Royaume-Uni [1, 2].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Connexion à des automates programmables laissés ouverts sur Internet par une mauvaise configuration réseau, via des protocoles industriels légitimes pour passer inaperçu [1, 2]."
+        },
+        {
+          "etape": "Accès aux projets",
+          "texte": "Une fois connecté, l'attaquant pouvait extraire les fichiers de projet des équipements, modifier et supprimer la logique de projet, y compris des instructions complémentaires (AOI) [1, 2]."
+        },
+        {
+          "etape": "Sabotage de la logique",
+          "texte": "Selon l'avis de la CISA, modification et réécriture de la logique de contrôle et de sécurité → alarmes dégradées, perte de visibilité et de contrôle [1]."
+        },
+        {
+          "etape": "Affichages falsifiés",
+          "texte": "L'attaquant pouvait manipuler les valeurs présentées sur les interfaces opérateur et les écrans de supervision [1, 2]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant (CyberAv3ngers)",
+            "note": ""
+          },
+          {
+            "id": "aut",
+            "type": "serveur",
+            "zone": "expose",
+            "nom": "Automates programmables",
+            "note": "Ouverts sur Internet"
+          },
+          {
+            "id": "ecr",
+            "type": "poste",
+            "zone": "victime",
+            "nom": "Écrans de supervision",
+            "note": "Valeurs manipulables"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "aut",
+            "etape": 1,
+            "texte": "Accès aux automates ouverts sur Internet"
+          },
+          {
+            "de": "aut",
+            "vers": "att",
+            "etape": 2,
+            "texte": "Extraction possible des fichiers de projet"
+          },
+          {
+            "de": "att",
+            "vers": "aut",
+            "etape": 3,
+            "texte": "Logique de contrôle modifiée et réécrite"
+          },
+          {
+            "de": "att",
+            "vers": "ecr",
+            "etape": 4,
+            "texte": "Manipulation possible des valeurs affichées"
+          }
+        ]
+      },
+      "limites": "Les sources ne nomment pas les fabricants d'automates visés ni le nombre de victimes dans l'eau et l'énergie ; l'ordre des actions sur les automates n'est pas précisé [1, 2].",
+      "cves": [],
+      "mitre": [
+        "T0883 : cité pour le ciblage d'équipements industriels exposés sur Internet [1]"
+      ],
+      "acteurs": [
+        "TGR-STA-1128, aussi appelé CyberAv3ngers ou Storm-0784 ; activité analysée sur 18 mois, jusqu'en août 2026 [1]",
+        "Autres noms cités : Bauxite, GreenJuliett, Hydro Kitten, Shahid Kaveh Group [2]",
+        "Selon DomainTools, le Shahid Kaveh Cyber Group opère sous les Gardiens de la révolution iraniens [2]",
+        "Selon Recorded Future, GreenJuliett se sert de l'IA pour repérer des appareils exposés, tester des identifiants et écrire des scripts [2]"
+      ],
+      "cibles": [
+        "Systèmes d'eau et d'eaux usées aux États-Unis, secteur de l'énergie au Royaume-Uni [1]",
+        "Balayage du 24 novembre 2025 visant 16 organisations : États et collectivités américains, santé, enseignement supérieur [1]",
+        "Centaines de supermarchés en France en octobre 2026, via leurs contrôleurs de réfrigération mal sécurisés [2]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "CISA",
+          "definition": "Cybersecurity and Infrastructure Security Agency : agence américaine de cybersécurité"
+        },
+        {
+          "sigle": "AOI",
+          "definition": "Add-On Instructions : blocs de logique réutilisables intégrés au programme d'un automate"
+        },
+        {
+          "sigle": "IA",
+          "definition": "Intelligence artificielle"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "The Evolution of CyberAv3ngers Water and Wastewater Systems Targeting",
+          "site": "Unit 42 (Palo Alto Networks)",
+          "url": "https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/",
+          "date": "2026-11-30",
+          "image": "https://unit42.paloaltonetworks.com/wp-content/uploads/2026/11/08_Cybercrime_Category_1920x900-1.jpg"
+        },
+        {
+          "titre": "Iran-Linked Hackers Escalate Campaign Targeting U.S. and U.K. Water and Energy Systems",
+          "site": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/iran-linked-hackers-escalate-campaign.html",
+          "date": "2026-12-03",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi04wGsOJTMIwKTOmQH5by1t0x9TzcdnaQ6X6eYV332OTXq7HI5GbANSatMxd73imbuFQsIFFY0epLe4_3ePSzAYbTM6WoAHWrgBJs5kAMuHWua3M-HcD_N21k5KcC2xB_wAwP15R9WV4KEGasR5SYKxOyUPmhcqBpuEAexCTg4FyngLQSXov-ajiwVufKk/s1700-nu-rw-lo-l85-e365/iran-hackers.png"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-11-27-softwareok-q-dir-desktopok-pieges",
+      "title": "SoftwareOK : les installateurs officiels de Q-Dir et DesktopOK piégés pour installer un logiciel de contrôle à distance",
+      "created": "2026-11-27T12:07:35+00:00",
+      "updated": "2026-12-03T03:07:00+00:00",
+      "version": 3,
+      "resume": "Les programmes d'installation et de mise à jour de Q-Dir et DesktopOK diffusés par le site officiel SoftwareOK ont été piégés pour installer un cheval de Troie de contrôle à distance écrit en Python, ainsi qu'une porte dérobée native [1, 2, 3].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Installateurs et mises à jour piégés sur le canal officiel, seul le vrai logiciel intégré étant signé → exécution chez l'utilisateur, y compris lors de mises à jour normales [1, 2, 3]."
+        },
+        {
+          "etape": "Installation",
+          "texte": "Vrai logiciel lancé comme couverture, téléchargement de 7zr.exe et d'une archive depuis mail.c1a2[.]top → cheval de Troie Python DeviceSync installé [1, 3]."
+        },
+        {
+          "etape": "Persistance",
+          "texte": "Tâche planifiée se faisant passer pour Microsoft Edge et valeur Run DeviceSyncUpdate_b2 → cheval de Troie relancé, même après suppression de Q-Dir ou DesktopOK [1, 3]."
+        },
+        {
+          "etape": "Contrôle à distance",
+          "texte": "Connexion au serveur de commande 8.210.69[.]51 → commandes, code Python, transferts de fichiers et captures d'écran [1, 3]."
+        },
+        {
+          "etape": "Repérage",
+          "texte": "Processus comparés à une liste de produits de sécurité [1, 2, 3], commandes whoami et ipconfig, recherche d'outils d'intelligence artificielle comme ollama ou langchain [3]."
+        },
+        {
+          "etape": "Porte dérobée native",
+          "texte": "Lancement de winhost.exe et backgroundTask.exe, qui exécutent une charge en mémoire → connexion à d'autres serveurs de commande et modules complémentaires exécutés [3]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": ""
+          },
+          {
+            "id": "site",
+            "type": "application",
+            "zone": "internet",
+            "nom": "Site officiel SoftwareOK",
+            "note": "Installateurs piégés"
+          },
+          {
+            "id": "dl",
+            "type": "serveur",
+            "zone": "internet",
+            "nom": "Serveur mail.c1a2[.]top",
+            "note": "Héberge l'archive"
+          },
+          {
+            "id": "c2",
+            "type": "serveur",
+            "zone": "internet",
+            "nom": "Serveur de commande",
+            "note": "8.210.69[.]51"
+          },
+          {
+            "id": "pc",
+            "type": "poste",
+            "zone": "victime",
+            "nom": "Machine de l'utilisateur",
+            "note": "Tâche planifiée"
+          },
+          {
+            "id": "c2b",
+            "type": "serveur",
+            "zone": "internet",
+            "nom": "Autres serveurs de commande",
+            "note": "Porte dérobée native"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "site",
+            "etape": 1,
+            "texte": "Installateurs remplacés par des versions piégées"
+          },
+          {
+            "de": "site",
+            "vers": "pc",
+            "etape": 1,
+            "texte": "Téléchargement ou mise à jour piégée"
+          },
+          {
+            "de": "dl",
+            "vers": "pc",
+            "etape": 2,
+            "texte": "Envoi de 7zr.exe et de l'archive"
+          },
+          {
+            "de": "c2",
+            "vers": "pc",
+            "etape": 5,
+            "texte": "Commandes, fichiers, captures d'écran"
+          },
+          {
+            "de": "pc",
+            "vers": "c2",
+            "etape": 5,
+            "texte": "Inventaire des produits de sécurité envoyé"
+          },
+          {
+            "de": "pc",
+            "vers": "c2b",
+            "etape": 6,
+            "texte": "Connexion de la porte dérobée native"
+          }
+        ]
+      },
+      "limites": "Les sources ne disent pas comment les installateurs ont été remplacés ni combien d'utilisateurs sont touchés [1, 2, 3]. Selon Microsoft, l'usage des transferts de fichiers et tout déplacement dans le réseau ne sont pas établis [3].",
+      "cves": [],
+      "mitre": [
+        "T1195.002 : Compromise Software Supply Chain, logiciel piégé chez son éditeur [3].",
+        "T1059.006 : Python, exécution de scripts Python [3].",
+        "T1059.001 : PowerShell, exécution de commandes PowerShell [3].",
+        "T1059.003 : Windows Command Shell, exécution de commandes cmd.exe [3].",
+        "T1547.001 : Registry Run Keys / Startup Folder, lancement automatique au démarrage [3].",
+        "T1053.005 : Scheduled Task, tâche planifiée pour se relancer [3].",
+        "T1518 : Software Discovery, inventaire des logiciels installés [3].",
+        "T1057 : Process Discovery, liste des processus en cours [3].",
+        "T1071.001 : Web Protocols, communications de commande par protocoles web [3].",
+        "T1105 : Ingress Tool Transfer, téléchargement d'outils sur la machine [3].",
+        "T1559 : Inter-Process Communication, échanges entre processus [3]."
+      ],
+      "acteurs": [
+        "Non attribué à un acteur nommé [3] ; AhnLab relève des commentaires en chinois dans le code [1]"
+      ],
+      "cibles": [
+        "Utilisateurs de Q-Dir 12.83.0.0, 12.84.0.0, 12.85.0.0 et DesktopOK 12.82.0.0, 12.85.0.0 [1, 2]",
+        "Professionnels de l'informatique, utilisateurs avancés et administrateurs système [2]",
+        "Utilisateurs mettant à jour via un gestionnaire de paquets ou l'outil de mise à jour intégré [3]"
+      ],
+      "abreviations": [],
+      "sources": [
+        {
+          "titre": "Hackers Trojanize Official Q-Dir and DesktopOK Downloads to Deliver Remote Access Malware",
+          "site": "The Hacker News",
+          "url": "https://thehackernews.com/2026/11/hackers-trojanize-official-q-dir-and.html",
+          "date": "2026-11-27",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhSXVfewkMqSKHEHRrAVXFHFOsMisOpBVnJ_sWbNNQQXuSWTHU5Y8AZW18gdQq7eI5N4l1dXoeBXVuqGGNClEK0U55LHgLYUxmopN9JHaMrYtrt4QrtWmk3uIvX8FzE2jL7Rf-oOG2fiDzj4g99wYn1Ih9uAOmyD0DtWN7ZqkG5UTd3xRYSRnIurQuT437O/s1700-nu-rw-lo-l85-e365/trojan.jpg"
+        },
+        {
+          "titre": "Q-Dir and DesktopOK Windows utilities compromised to push Python RAT",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/",
+          "date": "2026-11-28",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/11/27/malware.jpg"
+        },
+        {
+          "titre": "Unpacking the SoftwareOK attack chain: A Python RAT and native backdoor",
+          "site": "Microsoft Threat Intelligence",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/",
+          "date": "2026-12-02",
+          "image": "https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/04/MS_Actional-Insights_Access.png"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-12-02-osaic-wealth-fuite-clients",
+      "title": "Osaic Wealth : des pirates accèdent aux données de 3,3 millions de clients du courtier américain",
+      "created": "2026-12-02T09:20:00+00:00",
+      "updated": "2026-12-02T23:20:00+00:00",
+      "version": 2,
+      "resume": "Des pirates ont accédé aux systèmes d'Osaic Wealth, courtier et conseiller en investissement américain, du 1er au 9 novembre, touchant 3 336 120 personnes [1, 2].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1, 2]."
+        },
+        {
+          "etape": "Accès aux données",
+          "texte": "Présence dans les systèmes du 1er au 9 novembre → accès aux noms, numéros de sécurité sociale, numéros de compte et autres informations de clients [1, 2]."
+        },
+        {
+          "etape": "Remise en état",
+          "texte": "Période d'accès confirmée le 11 novembre avec l'aide d'un expert externe ; systèmes concernés remis en état [2]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": ""
+          },
+          {
+            "id": "sys",
+            "type": "inconnu",
+            "zone": "victime",
+            "nom": "Systèmes d'Osaic Wealth",
+            "note": "Accès 1er-9 novembre"
+          },
+          {
+            "id": "data",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Données de clients",
+            "note": "3,3 millions de personnes"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "sys",
+            "etape": 1,
+            "texte": "Accès initial non précisé"
+          },
+          {
+            "de": "sys",
+            "vers": "data",
+            "etape": 2,
+            "texte": "Accès aux données personnelles et de comptes"
+          },
+          {
+            "de": "att",
+            "vers": "sys",
+            "etape": 3,
+            "texte": "Période d'accès confirmée, systèmes remis en état"
+          }
+        ]
+      },
+      "limites": "Les sources ne précisent ni le vecteur d'entrée, ni les étapes de l'intrusion, ni si les données ont été copiées ; aucune revendication d'un groupe connu ou de rançongiciel [1, 2].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Non identifié ; aucun groupe de rançongiciel n'a revendiqué l'attaque [2] et SecurityWeek n'a vu aucune revendication d'un groupe connu [1]"
+      ],
+      "cibles": [
+        "Osaic Wealth, courtier et conseiller en investissement de Scottsdale (Arizona), qui fait partie d'Osaic [1]",
+        "3 336 120 personnes, selon la notification au ministère de la Justice de l'Oregon [1]",
+        "Numéros de cartes de crédit ou de débit également exposés, selon le portail du procureur général du Texas [2]"
+      ],
+      "abreviations": [],
+      "sources": [
+        {
+          "titre": "Osaic Wealth Data Breach Affects 3.3 Million Individuals",
+          "site": "SecurityWeek",
+          "url": "https://www.securityweek.com/osaic-wealth-data-breach-affects-3-3-million-individuals/",
+          "date": "2026-12-02",
+          "image": "https://www.securityweek.com/wp-content/uploads/2026/07/data-tracking-report.jpeg"
+        },
+        {
+          "titre": "Osaic Wealth data breach impacts personal info of 3.3 million people",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/osaic-wealth-data-breach-impacts-personal-info-of-33-million-people/",
+          "date": "2026-12-02",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/12/02/osaic.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-12-01-faux-cheats-hugging-face-github",
+      "title": "Hugging Face et GitHub : des milliers de fausses pages de triche de jeux mènent à un voleur de mots de passe",
+      "created": "2026-12-01T14:20:00+00:00",
+      "updated": "2026-12-02T23:20:00+00:00",
+      "version": 2,
+      "resume": "Selon JFrog, 3 501 pages Hugging Face Spaces liées à 1 559 dépôts GitHub proposent de fausses triches de jeux menant à un voleur de mots de passe sous Windows [1] ; Hugging Face a supprimé 3 500 pages [2].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Page Hugging Face Spaces de fausse triche → dépôt GitHub, dont le fichier de téléchargement renvoie vers une page externe déguisée en téléchargement Windows vérifié [1]."
+        },
+        {
+          "etape": "Exécution par la victime",
+          "texte": "La page fait copier une commande d'installation à coller après Win+R ; sinon, une archive protégée par un code contient un installateur [1]."
+        },
+        {
+          "etape": "Lancement du voleur",
+          "texte": "L'installateur, écrit en Go, décode un exécutable Windows caché → exécution en mémoire [1]."
+        },
+        {
+          "etape": "Collecte de données",
+          "texte": "Le voleur est conçu pour collecter mots de passe, cookies, historique et données d'extensions des navigateurs, sessions Roblox et Steam, texte du presse-papiers et captures d'écran [1]."
+        },
+        {
+          "etape": "Serveur de contrôle",
+          "texte": "Adresse du serveur lue dans un contrat stocké sur la chaîne de blocs Ethereum, méthode appelée EtherHiding [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": "Non identifié"
+          },
+          {
+            "id": "hf",
+            "type": "application",
+            "zone": "internet",
+            "nom": "Pages Hugging Face Spaces",
+            "note": "3 501 pages"
+          },
+          {
+            "id": "gh",
+            "type": "application",
+            "zone": "internet",
+            "nom": "Dépôts GitHub",
+            "note": "1 559 dépôts"
+          },
+          {
+            "id": "dl",
+            "type": "application",
+            "zone": "internet",
+            "nom": "Fausse page de téléchargement",
+            "note": ""
+          },
+          {
+            "id": "pc",
+            "type": "poste",
+            "zone": "victime",
+            "nom": "Ordinateur Windows du joueur",
+            "note": "Voleur de données"
+          },
+          {
+            "id": "eth",
+            "type": "cloud",
+            "zone": "internet",
+            "nom": "Contrat Ethereum",
+            "note": "Adresse du serveur"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "hf",
+            "etape": 1,
+            "texte": "Fausses pages de triche de jeux"
+          },
+          {
+            "de": "hf",
+            "vers": "gh",
+            "etape": 1,
+            "texte": "Renvoi vers un dépôt"
+          },
+          {
+            "de": "gh",
+            "vers": "dl",
+            "etape": 1,
+            "texte": "Fichier renvoyant vers la fausse page"
+          },
+          {
+            "de": "dl",
+            "vers": "pc",
+            "etape": 2,
+            "texte": "Commande à coller ou archive avec installateur"
+          },
+          {
+            "de": "pc",
+            "vers": "eth",
+            "etape": 5,
+            "texte": "Lecture de l'adresse du serveur de contrôle"
+          }
+        ]
+      },
+      "limites": "JFrog n'a pas observé ce qui se passe sur la machine d'une victime réelle, ni récupéré de seconde charge par la voie de la commande ; on ignore qui exploite le réseau [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [
+        "Non identifié : on ignore qui exploite le réseau actuel [1]"
+      ],
+      "cibles": [
+        "Joueurs attirés par de fausses triches, robots et outils pour jeux populaires [1, 2] ; le voleur vise notamment les sessions Roblox et Steam [1]"
+      ],
+      "abreviations": [],
+      "sources": [
+        {
+          "titre": "Hackers Flood Hugging Face and GitHub With 5,000+ Fake Game Cheat Malware Lures",
+          "site": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-flood-hugging-face-and-github.html",
+          "date": "2026-12-01",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi5hSqO-gBKfO7KCmp4i33pQvmhaceN8D3w_jEj9K9QEwkfYmgBBcPf2PXpQgFTT6zwi1voex8hyphenhyphenMbm3mBRFG7BcXTPnrOFlDEvXgx_p80tja-oMxnkJ8Rt4zUJoex5NWCjiF-SQL4OzLHigDMLvK0X0-l_aKUXIdTSYY9hUas4VlKCfWhT_0sG7pledzY/s1700-nu-rw-lo-l85-e365/hugging.jpg"
+        },
+        {
+          "titre": "Hugging Face Kills 3,500 Pages Pushing Fake Game Cheats",
+          "site": "Dark Reading",
+          "url": "https://www.darkreading.com/cyber-risk/hugging-face-kills-3500-pages-fake-game-cheats",
+          "date": "2026-12-02",
+          "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/bltda0bd4d289b9aab1/6b1088925ba44d3eafda3174/vieo_dotshock_shutterstock.jpg?disable=upscale&width=1200&height=630&fit=crop"
         }
       ]
     },
@@ -1539,116 +2391,6 @@
           "url": "https://www.bleepingcomputer.com/news/security/foxconn-confirms-security-breach-after-hackers-demand-15-million/",
           "date": "2026-12-02",
           "image": "https://www.bleepstatic.com/content/hl-images/2026/05/13/Foxconn-headpic.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-12-02-accenture-inc-ransom",
-      "title": "Accenture : le groupe de rançongiciel INC revendique le vol de 35 gigaoctets de données",
-      "created": "2026-12-02T20:10:00+00:00",
-      "updated": "2026-12-03T12:20:00+00:00",
-      "version": 2,
-      "resume": "Le groupe de rançongiciel INC revendique le vol de plus de 35 gigaoctets de données d'Accenture ; l'entreprise dit l'incident limité à l'environnement de prestation d'un seul client [1, 2].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Non précisé par les sources ; Accenture dit l'incident limité à l'environnement de prestation d'un seul client [1, 2]."
-        },
-        {
-          "etape": "Vol de données",
-          "texte": "Vol revendiqué de plus de 35 gigaoctets, dont des données d'employés et d'infrastructure réseau [1] et des fichiers liés aux clients [2]."
-        },
-        {
-          "etape": "Extorsion",
-          "texte": "Captures de documents présentés comme volés publiées sur le site de fuite, menace de diffuser des identifiants S3 d'un espace Accenture [2]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant (INC)",
-            "note": ""
-          },
-          {
-            "id": "env",
-            "type": "inconnu",
-            "zone": "victime",
-            "nom": "Environnement d'un client",
-            "note": "Un seul touché"
-          },
-          {
-            "id": "data",
-            "type": "donnees",
-            "zone": "victime",
-            "nom": "Documents internes et clients",
-            "note": "Vol revendiqué"
-          },
-          {
-            "id": "fuite",
-            "type": "application",
-            "zone": "internet",
-            "nom": "Site de fuite d'INC",
-            "note": "Captures publiées"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "env",
-            "etape": 1,
-            "texte": "Accès non précisé"
-          },
-          {
-            "de": "env",
-            "vers": "data",
-            "etape": 2,
-            "texte": "Vol revendiqué de plus de 35 gigaoctets"
-          },
-          {
-            "de": "att",
-            "vers": "fuite",
-            "etape": 3,
-            "texte": "Captures publiées, menace sur identifiants S3"
-          }
-        ]
-      },
-      "limites": "Les sources ne disent pas comment INC est entré, si des systèmes ont été chiffrés ni si des données personnelles ont été touchées [1, 2].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "INC, groupe de rançongiciel apparu en 2023 revendiquant plus de 1 000 victimes [2], qui vise de grandes organisations depuis 2024 [1]"
-      ],
-      "cibles": [
-        "Accenture, entreprise de conseil en technologies [1], et un de ses clients non identifié [2]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "INC",
-          "definition": "Nom du groupe de rançongiciel, aussi appelé INC Ransom"
-        },
-        {
-          "sigle": "S3",
-          "definition": "Simple Storage Service : service de stockage de fichiers en ligne d'Amazon"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "Accenture, Foxconn confirm breaches after ransomware groups claim attacks",
-          "site": "The Record",
-          "url": "https://therecord.media/accenture-foxconn-ransomware-cyber",
-          "date": "2026-12-02",
-          "image": "https://cms.therecord.media/uploads/Fox_Conn_0ad03977a3.jpg"
-        },
-        {
-          "titre": "Accenture Responds to INC Ransomware Group’s Data Theft Claims",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/accenture-responds-to-inc-ransomware-groups-data-theft-claims/",
-          "date": "2026-12-03",
-          "image": "https://www.securityweek.com/wp-content/uploads/2026/07/Accenture-Data-breach.jpg"
         }
       ]
     },
@@ -3408,102 +4150,6 @@
     },
     {
       "schema": 3,
-      "id": "2026-12-02-osaic-wealth-fuite-clients",
-      "title": "Osaic Wealth : des pirates accèdent aux données de 3,3 millions de clients du courtier américain",
-      "created": "2026-12-02T09:20:00+00:00",
-      "updated": "2026-12-02T23:20:00+00:00",
-      "version": 2,
-      "resume": "Des pirates ont accédé aux systèmes d'Osaic Wealth, courtier et conseiller en investissement américain, du 1er au 9 novembre, touchant 3 336 120 personnes [1, 2].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Non précisé par les sources [1, 2]."
-        },
-        {
-          "etape": "Accès aux données",
-          "texte": "Présence dans les systèmes du 1er au 9 novembre → accès aux noms, numéros de sécurité sociale, numéros de compte et autres informations de clients [1, 2]."
-        },
-        {
-          "etape": "Remise en état",
-          "texte": "Période d'accès confirmée le 11 novembre avec l'aide d'un expert externe ; systèmes concernés remis en état [2]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "sys",
-            "type": "inconnu",
-            "zone": "victime",
-            "nom": "Systèmes d'Osaic Wealth",
-            "note": "Accès 1er-9 novembre"
-          },
-          {
-            "id": "data",
-            "type": "donnees",
-            "zone": "victime",
-            "nom": "Données de clients",
-            "note": "3,3 millions de personnes"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "sys",
-            "etape": 1,
-            "texte": "Accès initial non précisé"
-          },
-          {
-            "de": "sys",
-            "vers": "data",
-            "etape": 2,
-            "texte": "Accès aux données personnelles et de comptes"
-          },
-          {
-            "de": "att",
-            "vers": "sys",
-            "etape": 3,
-            "texte": "Période d'accès confirmée, systèmes remis en état"
-          }
-        ]
-      },
-      "limites": "Les sources ne précisent ni le vecteur d'entrée, ni les étapes de l'intrusion, ni si les données ont été copiées ; aucune revendication d'un groupe connu ou de rançongiciel [1, 2].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Non identifié ; aucun groupe de rançongiciel n'a revendiqué l'attaque [2] et SecurityWeek n'a vu aucune revendication d'un groupe connu [1]"
-      ],
-      "cibles": [
-        "Osaic Wealth, courtier et conseiller en investissement de Scottsdale (Arizona), qui fait partie d'Osaic [1]",
-        "3 336 120 personnes, selon la notification au ministère de la Justice de l'Oregon [1]",
-        "Numéros de cartes de crédit ou de débit également exposés, selon le portail du procureur général du Texas [2]"
-      ],
-      "abreviations": [],
-      "sources": [
-        {
-          "titre": "Osaic Wealth Data Breach Affects 3.3 Million Individuals",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/osaic-wealth-data-breach-affects-3-3-million-individuals/",
-          "date": "2026-12-02",
-          "image": "https://www.securityweek.com/wp-content/uploads/2026/07/data-tracking-report.jpeg"
-        },
-        {
-          "titre": "Osaic Wealth data breach impacts personal info of 3.3 million people",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/osaic-wealth-data-breach-impacts-personal-info-of-33-million-people/",
-          "date": "2026-12-02",
-          "image": "https://www.bleepstatic.com/content/hl-images/2026/12/02/osaic.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
       "id": "2026-12-02-afrique-du-sud-fraude-allocations-api",
       "title": "Afrique du Sud : des fraudeurs exploitent les faiblesses d'une API pour détourner des allocations sociales",
       "created": "2026-12-02T07:30:00+00:00",
@@ -4734,141 +5380,6 @@
     },
     {
       "schema": 3,
-      "id": "2026-12-01-faux-cheats-hugging-face-github",
-      "title": "Hugging Face et GitHub : des milliers de fausses pages de triche de jeux mènent à un voleur de mots de passe",
-      "created": "2026-12-01T14:20:00+00:00",
-      "updated": "2026-12-02T23:20:00+00:00",
-      "version": 2,
-      "resume": "Selon JFrog, 3 501 pages Hugging Face Spaces liées à 1 559 dépôts GitHub proposent de fausses triches de jeux menant à un voleur de mots de passe sous Windows [1] ; Hugging Face a supprimé 3 500 pages [2].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Page Hugging Face Spaces de fausse triche → dépôt GitHub, dont le fichier de téléchargement renvoie vers une page externe déguisée en téléchargement Windows vérifié [1]."
-        },
-        {
-          "etape": "Exécution par la victime",
-          "texte": "La page fait copier une commande d'installation à coller après Win+R ; sinon, une archive protégée par un code contient un installateur [1]."
-        },
-        {
-          "etape": "Lancement du voleur",
-          "texte": "L'installateur, écrit en Go, décode un exécutable Windows caché → exécution en mémoire [1]."
-        },
-        {
-          "etape": "Collecte de données",
-          "texte": "Le voleur est conçu pour collecter mots de passe, cookies, historique et données d'extensions des navigateurs, sessions Roblox et Steam, texte du presse-papiers et captures d'écran [1]."
-        },
-        {
-          "etape": "Serveur de contrôle",
-          "texte": "Adresse du serveur lue dans un contrat stocké sur la chaîne de blocs Ethereum, méthode appelée EtherHiding [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": "Non identifié"
-          },
-          {
-            "id": "hf",
-            "type": "application",
-            "zone": "internet",
-            "nom": "Pages Hugging Face Spaces",
-            "note": "3 501 pages"
-          },
-          {
-            "id": "gh",
-            "type": "application",
-            "zone": "internet",
-            "nom": "Dépôts GitHub",
-            "note": "1 559 dépôts"
-          },
-          {
-            "id": "dl",
-            "type": "application",
-            "zone": "internet",
-            "nom": "Fausse page de téléchargement",
-            "note": ""
-          },
-          {
-            "id": "pc",
-            "type": "poste",
-            "zone": "victime",
-            "nom": "Ordinateur Windows du joueur",
-            "note": "Voleur de données"
-          },
-          {
-            "id": "eth",
-            "type": "cloud",
-            "zone": "internet",
-            "nom": "Contrat Ethereum",
-            "note": "Adresse du serveur"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "hf",
-            "etape": 1,
-            "texte": "Fausses pages de triche de jeux"
-          },
-          {
-            "de": "hf",
-            "vers": "gh",
-            "etape": 1,
-            "texte": "Renvoi vers un dépôt"
-          },
-          {
-            "de": "gh",
-            "vers": "dl",
-            "etape": 1,
-            "texte": "Fichier renvoyant vers la fausse page"
-          },
-          {
-            "de": "dl",
-            "vers": "pc",
-            "etape": 2,
-            "texte": "Commande à coller ou archive avec installateur"
-          },
-          {
-            "de": "pc",
-            "vers": "eth",
-            "etape": 5,
-            "texte": "Lecture de l'adresse du serveur de contrôle"
-          }
-        ]
-      },
-      "limites": "JFrog n'a pas observé ce qui se passe sur la machine d'une victime réelle, ni récupéré de seconde charge par la voie de la commande ; on ignore qui exploite le réseau [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Non identifié : on ignore qui exploite le réseau actuel [1]"
-      ],
-      "cibles": [
-        "Joueurs attirés par de fausses triches, robots et outils pour jeux populaires [1, 2] ; le voleur vise notamment les sessions Roblox et Steam [1]"
-      ],
-      "abreviations": [],
-      "sources": [
-        {
-          "titre": "Hackers Flood Hugging Face and GitHub With 5,000+ Fake Game Cheat Malware Lures",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/12/hackers-flood-hugging-face-and-github.html",
-          "date": "2026-12-01",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi5hSqO-gBKfO7KCmp4i33pQvmhaceN8D3w_jEj9K9QEwkfYmgBBcPf2PXpQgFTT6zwi1voex8hyphenhyphenMbm3mBRFG7BcXTPnrOFlDEvXgx_p80tja-oMxnkJ8Rt4zUJoex5NWCjiF-SQL4OzLHigDMLvK0X0-l_aKUXIdTSYY9hUas4VlKCfWhT_0sG7pledzY/s1700-nu-rw-lo-l85-e365/hugging.jpg"
-        },
-        {
-          "titre": "Hugging Face Kills 3,500 Pages Pushing Fake Game Cheats",
-          "site": "Dark Reading",
-          "url": "https://www.darkreading.com/cyber-risk/hugging-face-kills-3500-pages-fake-game-cheats",
-          "date": "2026-12-02",
-          "image": "https://eu-images.contentstack.com/v3/assets/blt6d90778a997de1cd/bltda0bd4d289b9aab1/6b1088925ba44d3eafda3174/vieo_dotshock_shutterstock.jpg?disable=upscale&width=1200&height=630&fit=crop"
-        }
-      ]
-    },
-    {
-      "schema": 3,
       "id": "2026-11-30-react2keys-react2shell-vol-identifiants",
       "title": "React2Keys : la faille React2Shell de Next.js exploitée pour voler plus de 50 000 clés et identifiants",
       "created": "2026-11-30T13:30:00+00:00",
@@ -5615,220 +6126,6 @@
           "titre": "Fiche NVD CVE-2026-72898",
           "site": "NVD (NIST)",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-72898"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-11-30-cyberav3ngers-automates-eau-energie",
-      "title": "CyberAv3ngers : des automates industriels exposés sur Internet manipulés dans les secteurs de l'eau et de l'énergie",
-      "created": "2026-11-30T22:20:00+00:00",
-      "updated": "2026-12-03T06:10:00+00:00",
-      "version": 2,
-      "resume": "Unit 42 décrit une campagne soutenue du groupe TGR-STA-1128, alias CyberAv3ngers, contre des systèmes de contrôle industriels exposés sur Internet d'organisations de l'eau, des eaux usées et de l'énergie aux États-Unis et au Royaume-Uni [1, 2].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Connexion à des automates programmables laissés ouverts sur Internet par une mauvaise configuration réseau, via des protocoles industriels légitimes pour passer inaperçu [1, 2]."
-        },
-        {
-          "etape": "Accès aux projets",
-          "texte": "Une fois connecté, l'attaquant pouvait extraire les fichiers de projet des équipements, modifier et supprimer la logique de projet, y compris des instructions complémentaires (AOI) [1, 2]."
-        },
-        {
-          "etape": "Sabotage de la logique",
-          "texte": "Selon l'avis de la CISA, modification et réécriture de la logique de contrôle et de sécurité → alarmes dégradées, perte de visibilité et de contrôle [1]."
-        },
-        {
-          "etape": "Affichages falsifiés",
-          "texte": "L'attaquant pouvait manipuler les valeurs présentées sur les interfaces opérateur et les écrans de supervision [1, 2]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant (CyberAv3ngers)",
-            "note": ""
-          },
-          {
-            "id": "aut",
-            "type": "serveur",
-            "zone": "expose",
-            "nom": "Automates programmables",
-            "note": "Ouverts sur Internet"
-          },
-          {
-            "id": "ecr",
-            "type": "poste",
-            "zone": "victime",
-            "nom": "Écrans de supervision",
-            "note": "Valeurs manipulables"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "aut",
-            "etape": 1,
-            "texte": "Accès aux automates ouverts sur Internet"
-          },
-          {
-            "de": "aut",
-            "vers": "att",
-            "etape": 2,
-            "texte": "Extraction possible des fichiers de projet"
-          },
-          {
-            "de": "att",
-            "vers": "aut",
-            "etape": 3,
-            "texte": "Logique de contrôle modifiée et réécrite"
-          },
-          {
-            "de": "att",
-            "vers": "ecr",
-            "etape": 4,
-            "texte": "Manipulation possible des valeurs affichées"
-          }
-        ]
-      },
-      "limites": "Les sources ne nomment pas les fabricants d'automates visés ni le nombre de victimes dans l'eau et l'énergie ; l'ordre des actions sur les automates n'est pas précisé [1, 2].",
-      "cves": [],
-      "mitre": [
-        "T0883 : cité pour le ciblage d'équipements industriels exposés sur Internet [1]"
-      ],
-      "acteurs": [
-        "TGR-STA-1128, aussi appelé CyberAv3ngers ou Storm-0784 ; activité analysée sur 18 mois, jusqu'en août 2026 [1]",
-        "Autres noms cités : Bauxite, GreenJuliett, Hydro Kitten, Shahid Kaveh Group [2]",
-        "Selon DomainTools, le Shahid Kaveh Cyber Group opère sous les Gardiens de la révolution iraniens [2]",
-        "Selon Recorded Future, GreenJuliett se sert de l'IA pour repérer des appareils exposés, tester des identifiants et écrire des scripts [2]"
-      ],
-      "cibles": [
-        "Systèmes d'eau et d'eaux usées aux États-Unis, secteur de l'énergie au Royaume-Uni [1]",
-        "Balayage du 24 novembre 2025 visant 16 organisations : États et collectivités américains, santé, enseignement supérieur [1]",
-        "Centaines de supermarchés en France en octobre 2026, via leurs contrôleurs de réfrigération mal sécurisés [2]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "CISA",
-          "definition": "Cybersecurity and Infrastructure Security Agency : agence américaine de cybersécurité"
-        },
-        {
-          "sigle": "AOI",
-          "definition": "Add-On Instructions : blocs de logique réutilisables intégrés au programme d'un automate"
-        },
-        {
-          "sigle": "IA",
-          "definition": "Intelligence artificielle"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "The Evolution of CyberAv3ngers Water and Wastewater Systems Targeting",
-          "site": "Unit 42 (Palo Alto Networks)",
-          "url": "https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/",
-          "date": "2026-11-30",
-          "image": "https://unit42.paloaltonetworks.com/wp-content/uploads/2026/11/08_Cybercrime_Category_1920x900-1.jpg"
-        },
-        {
-          "titre": "Iran-Linked Hackers Escalate Campaign Targeting U.S. and U.K. Water and Energy Systems",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/12/iran-linked-hackers-escalate-campaign.html",
-          "date": "2026-12-03",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi04wGsOJTMIwKTOmQH5by1t0x9TzcdnaQ6X6eYV332OTXq7HI5GbANSatMxd73imbuFQsIFFY0epLe4_3ePSzAYbTM6WoAHWrgBJs5kAMuHWua3M-HcD_N21k5KcC2xB_wAwP15R9WV4KEGasR5SYKxOyUPmhcqBpuEAexCTg4FyngLQSXov-ajiwVufKk/s1700-nu-rw-lo-l85-e365/iran-hackers.png"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-11-30-ghana-banques-cyberattaques",
-      "title": "Ghana : la banque centrale confirme des cyberattaques, des dizaines de banques perturbées",
-      "created": "2026-11-30T22:20:00+00:00",
-      "updated": "2026-12-03T09:20:00+00:00",
-      "version": 2,
-      "resume": "La Banque du Ghana confirme des cyberattaques récentes contre plusieurs secteurs de l'économie, dont la finance, et des perturbations signalées de certains services bancaires et de paiement numérique ; des pannes d'une semaine ont touché plusieurs banques [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Non précisé par les sources [1]."
-        },
-        {
-          "etape": "Perturbation des services",
-          "texte": "La banque centrale confirme des cyberattaques contre plusieurs secteurs, dont des entités financières, et des signalements de perturbations de certains services bancaires et de paiement numérique [1]."
-        },
-        {
-          "etape": "Mesures de restriction",
-          "texte": "Selon le gouvernement, les banques abaissent les plafonds quotidiens des comptes et portefeuilles mobiles ; certaines applications ou options de banque en ligne sont mises hors ligne [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "bq",
-            "type": "serveur",
-            "zone": "victime",
-            "nom": "Banques ghanéennes",
-            "note": "Perturbations signalées"
-          },
-          {
-            "id": "app",
-            "type": "application",
-            "zone": "victime",
-            "nom": "Banque en ligne, paiement mobile",
-            "note": "Coupés ou plafonnés"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "bq",
-            "etape": 2,
-            "texte": "Cyberattaques, méthode non précisée"
-          },
-          {
-            "de": "bq",
-            "vers": "app",
-            "etape": 3,
-            "texte": "Plafonds réduits ; applications mises hors ligne"
-          }
-        ]
-      },
-      "limites": "Ni la nature des attaques ni leurs auteurs ne sont précisés ; la banque centrale dit n'avoir aucun indice de dépôts compromis [1]. Les déclarations officielles restent vagues et des rapports non confirmés circulent [2].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [],
-      "cibles": [
-        "Fidelity Bank, First Atlantic Bank, GCB Bank, Access Bank et plusieurs autres établissements [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "GCB",
-          "definition": "Nom d'une banque ghanéenne, GCB Bank"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "Ghana warns of cyberattacks on financial system amid banking disruptions",
-          "site": "The Record",
-          "url": "https://therecord.media/ghana-cyberattack-financial-system",
-          "date": "2026-11-30",
-          "image": "https://cms.therecord.media/uploads/Ghana_banks_394bef972a.jpg"
-        },
-        {
-          "titre": "Cyberattacks on Ghanaian Banks Spark Fears of 'AI Swarms'",
-          "site": "Dark Reading",
-          "url": "https://www.darkreading.com/cyberattacks-data-breaches/cyberattacks-ghanaian-bank-ai-swarms",
-          "date": "2026-12-03"
         }
       ]
     },
@@ -7692,172 +7989,6 @@
           "url": "https://www.securityweek.com/hackers-got-into-the-air-force-cloud-computing-system-but-critical-parts-not-impacted/",
           "date": "2026-11-29",
           "image": "https://www.securityweek.com/wp-content/uploads/2024/03/Pentagon.jpeg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-11-27-softwareok-q-dir-desktopok-pieges",
-      "title": "SoftwareOK : les installateurs officiels de Q-Dir et DesktopOK piégés pour installer un logiciel de contrôle à distance",
-      "created": "2026-11-27T12:07:35+00:00",
-      "updated": "2026-12-03T03:07:00+00:00",
-      "version": 3,
-      "resume": "Les programmes d'installation et de mise à jour de Q-Dir et DesktopOK diffusés par le site officiel SoftwareOK ont été piégés pour installer un cheval de Troie de contrôle à distance écrit en Python, ainsi qu'une porte dérobée native [1, 2, 3].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Installateurs et mises à jour piégés sur le canal officiel, seul le vrai logiciel intégré étant signé → exécution chez l'utilisateur, y compris lors de mises à jour normales [1, 2, 3]."
-        },
-        {
-          "etape": "Installation",
-          "texte": "Vrai logiciel lancé comme couverture, téléchargement de 7zr.exe et d'une archive depuis mail.c1a2[.]top → cheval de Troie Python DeviceSync installé [1, 3]."
-        },
-        {
-          "etape": "Persistance",
-          "texte": "Tâche planifiée se faisant passer pour Microsoft Edge et valeur Run DeviceSyncUpdate_b2 → cheval de Troie relancé, même après suppression de Q-Dir ou DesktopOK [1, 3]."
-        },
-        {
-          "etape": "Contrôle à distance",
-          "texte": "Connexion au serveur de commande 8.210.69[.]51 → commandes, code Python, transferts de fichiers et captures d'écran [1, 3]."
-        },
-        {
-          "etape": "Repérage",
-          "texte": "Processus comparés à une liste de produits de sécurité [1, 2, 3], commandes whoami et ipconfig, recherche d'outils d'intelligence artificielle comme ollama ou langchain [3]."
-        },
-        {
-          "etape": "Porte dérobée native",
-          "texte": "Lancement de winhost.exe et backgroundTask.exe, qui exécutent une charge en mémoire → connexion à d'autres serveurs de commande et modules complémentaires exécutés [3]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "site",
-            "type": "application",
-            "zone": "internet",
-            "nom": "Site officiel SoftwareOK",
-            "note": "Installateurs piégés"
-          },
-          {
-            "id": "dl",
-            "type": "serveur",
-            "zone": "internet",
-            "nom": "Serveur mail.c1a2[.]top",
-            "note": "Héberge l'archive"
-          },
-          {
-            "id": "c2",
-            "type": "serveur",
-            "zone": "internet",
-            "nom": "Serveur de commande",
-            "note": "8.210.69[.]51"
-          },
-          {
-            "id": "pc",
-            "type": "poste",
-            "zone": "victime",
-            "nom": "Machine de l'utilisateur",
-            "note": "Tâche planifiée"
-          },
-          {
-            "id": "c2b",
-            "type": "serveur",
-            "zone": "internet",
-            "nom": "Autres serveurs de commande",
-            "note": "Porte dérobée native"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "site",
-            "etape": 1,
-            "texte": "Installateurs remplacés par des versions piégées"
-          },
-          {
-            "de": "site",
-            "vers": "pc",
-            "etape": 1,
-            "texte": "Téléchargement ou mise à jour piégée"
-          },
-          {
-            "de": "dl",
-            "vers": "pc",
-            "etape": 2,
-            "texte": "Envoi de 7zr.exe et de l'archive"
-          },
-          {
-            "de": "c2",
-            "vers": "pc",
-            "etape": 5,
-            "texte": "Commandes, fichiers, captures d'écran"
-          },
-          {
-            "de": "pc",
-            "vers": "c2",
-            "etape": 5,
-            "texte": "Inventaire des produits de sécurité envoyé"
-          },
-          {
-            "de": "pc",
-            "vers": "c2b",
-            "etape": 6,
-            "texte": "Connexion de la porte dérobée native"
-          }
-        ]
-      },
-      "limites": "Les sources ne disent pas comment les installateurs ont été remplacés ni combien d'utilisateurs sont touchés [1, 2, 3]. Selon Microsoft, l'usage des transferts de fichiers et tout déplacement dans le réseau ne sont pas établis [3].",
-      "cves": [],
-      "mitre": [
-        "T1195.002 : Compromise Software Supply Chain, logiciel piégé chez son éditeur [3].",
-        "T1059.006 : Python, exécution de scripts Python [3].",
-        "T1059.001 : PowerShell, exécution de commandes PowerShell [3].",
-        "T1059.003 : Windows Command Shell, exécution de commandes cmd.exe [3].",
-        "T1547.001 : Registry Run Keys / Startup Folder, lancement automatique au démarrage [3].",
-        "T1053.005 : Scheduled Task, tâche planifiée pour se relancer [3].",
-        "T1518 : Software Discovery, inventaire des logiciels installés [3].",
-        "T1057 : Process Discovery, liste des processus en cours [3].",
-        "T1071.001 : Web Protocols, communications de commande par protocoles web [3].",
-        "T1105 : Ingress Tool Transfer, téléchargement d'outils sur la machine [3].",
-        "T1559 : Inter-Process Communication, échanges entre processus [3]."
-      ],
-      "acteurs": [
-        "Non attribué à un acteur nommé [3] ; AhnLab relève des commentaires en chinois dans le code [1]"
-      ],
-      "cibles": [
-        "Utilisateurs de Q-Dir 12.83.0.0, 12.84.0.0, 12.85.0.0 et DesktopOK 12.82.0.0, 12.85.0.0 [1, 2]",
-        "Professionnels de l'informatique, utilisateurs avancés et administrateurs système [2]",
-        "Utilisateurs mettant à jour via un gestionnaire de paquets ou l'outil de mise à jour intégré [3]"
-      ],
-      "abreviations": [],
-      "sources": [
-        {
-          "titre": "Hackers Trojanize Official Q-Dir and DesktopOK Downloads to Deliver Remote Access Malware",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/11/hackers-trojanize-official-q-dir-and.html",
-          "date": "2026-11-27",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhSXVfewkMqSKHEHRrAVXFHFOsMisOpBVnJ_sWbNNQQXuSWTHU5Y8AZW18gdQq7eI5N4l1dXoeBXVuqGGNClEK0U55LHgLYUxmopN9JHaMrYtrt4QrtWmk3uIvX8FzE2jL7Rf-oOG2fiDzj4g99wYn1Ih9uAOmyD0DtWN7ZqkG5UTd3xRYSRnIurQuT437O/s1700-nu-rw-lo-l85-e365/trojan.jpg"
-        },
-        {
-          "titre": "Q-Dir and DesktopOK Windows utilities compromised to push Python RAT",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/",
-          "date": "2026-11-28",
-          "image": "https://www.bleepstatic.com/content/hl-images/2026/11/27/malware.jpg"
-        },
-        {
-          "titre": "Unpacking the SoftwareOK attack chain: A Python RAT and native backdoor",
-          "site": "Microsoft Threat Intelligence",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/",
-          "date": "2026-12-02",
-          "image": "https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/04/MS_Actional-Insights_Access.png"
         }
       ]
     },
@@ -58612,101 +58743,6 @@
           "url": "https://www.lemagit.fr/actualites/366652314/Ivanti-Connect-Secure-avancez-a-la-case-patch",
           "date": "2026-10-15",
           "image": "https://www.lemagit.fr/visuals/German/article/HERO-Netzwerk-Tawanboonnak-Adobe-Stock-05.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-15-arch-aur-yay-paru",
-      "title": "Arch Linux : faux paquets yay et paru dans l'AUR exécutant un script en root",
-      "created": "2026-10-15T18:20:00+00:00",
-      "updated": "2026-10-15T18:20:00+00:00",
-      "version": 1,
-      "resume": "Un utilisateur nommé marchos1as a déposé dans l'AUR des paquets imitant les outils yay et paru. Leur script d'installation exécute un script distant avec les droits root [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Paquets AUR aux noms imitant yay et paru, installés par des utilisateurs → script d'installation malveillant exécuté [1]."
-        },
-        {
-          "etape": "Prise de contrôle",
-          "texte": "Le script d'installation lance un script shell distant, récupéré via une adresse Wayback Machine pointant vers GitFlic → exécution avec les droits root [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant (marchos1as)",
-            "note": ""
-          },
-          {
-            "id": "aur",
-            "type": "application",
-            "zone": "internet",
-            "nom": "Dépôt communautaire AUR",
-            "note": "Paquets imités"
-          },
-          {
-            "id": "git",
-            "type": "serveur",
-            "zone": "internet",
-            "nom": "Dépôt GitFlic",
-            "note": "Script distant"
-          },
-          {
-            "id": "pc",
-            "type": "postes",
-            "zone": "victime",
-            "nom": "Machines Arch Linux",
-            "note": "Exécution en root"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "aur",
-            "etape": 1,
-            "texte": "Dépôt de paquets imitant yay et paru"
-          },
-          {
-            "de": "aur",
-            "vers": "pc",
-            "etape": 1,
-            "texte": "Installation du paquet par l'utilisateur"
-          },
-          {
-            "de": "git",
-            "vers": "pc",
-            "etape": 2,
-            "texte": "Script shell récupéré et exécuté en root"
-          }
-        ]
-      },
-      "limites": "Les sources ne précisent ni le comportement du script après son exécution, ni le nombre de victimes. Un lien avec la campagne DirtyBlanket n'est pas confirmé [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Compte marchos1as, sans autre attribution [1]"
-      ],
-      "cibles": [
-        "Utilisateurs d'Arch Linux ayant installé les paquets [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "AUR",
-          "definition": "Arch User Repository : dépôt de paquets proposés par la communauté Arch Linux"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "Fake Arch Linux packages push malware with root privileges",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/fake-arch-linux-packages-push-malware-with-root-privileges/",
-          "date": "2026-10-15",
-          "image": "https://www.bleepstatic.com/content/hl-images/2025/07/18/arch-linux-white.jpg"
         }
       ]
     }

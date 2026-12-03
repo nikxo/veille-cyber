@@ -2,6 +2,131 @@
   "stories": [
     {
       "schema": 3,
+      "id": "2026-12-03-hameconnage-code-appareil-entra-id",
+      "title": "Microsoft 365 : une campagne d'hameçonnage par code d'appareil enregistre des centaines d'appareils frauduleux dans Entra ID",
+      "created": "2026-12-03T14:20:00+00:00",
+      "updated": "2026-12-03T14:20:00+00:00",
+      "version": 1,
+      "resume": "En novembre 2026, une campagne d'hameçonnage par code d'appareil a enregistré 468 appareils frauduleux dans Entra ID, touchant 326 identités dans 305 organisations clientes de Microsoft 365 [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Leurre se faisant passer pour un accord de confidentialité protégé par Adobe, la victime approuve une connexion par code d'appareil → jetons d'accès et de rafraîchissement obtenus [1]."
+        },
+        {
+          "etape": "Rejeu du jeton",
+          "texte": "Jeton rejoué par un script Python depuis une nouvelle adresse IP vers le service d'enregistrement d'appareils [1]."
+        },
+        {
+          "etape": "Persistance",
+          "texte": "Appareil au nom commençant par « MH- » enregistré, avec ROADtools selon Huntress → jeton principal d'actualisation (PRT) qui survit à une réinitialisation du mot de passe [1]."
+        },
+        {
+          "etape": "Accès aux ressources",
+          "texte": "Jeton principal utilisé pour se connecter aux services Microsoft → accès à OneDrive, SharePoint ou Exchange [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": "ROADtools selon Huntress"
+          },
+          {
+            "id": "user",
+            "type": "utilisateur",
+            "zone": "victime",
+            "nom": "Utilisateur Microsoft 365",
+            "note": "Code d'appareil approuvé"
+          },
+          {
+            "id": "entra",
+            "type": "annuaire",
+            "zone": "victime",
+            "nom": "Annuaire Entra ID",
+            "note": "Appareil frauduleux enregistré"
+          },
+          {
+            "id": "m365",
+            "type": "cloud",
+            "zone": "victime",
+            "nom": "OneDrive, SharePoint, Exchange",
+            "note": ""
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "user",
+            "etape": 1,
+            "texte": "Leurre et connexion par code d'appareil"
+          },
+          {
+            "de": "att",
+            "vers": "entra",
+            "etape": 2,
+            "texte": "Jeton volé rejoué par script"
+          },
+          {
+            "de": "att",
+            "vers": "entra",
+            "etape": 3,
+            "texte": "Appareil au nom en « MH- » enregistré, jeton principal obtenu"
+          },
+          {
+            "de": "entra",
+            "vers": "m365",
+            "etape": 4,
+            "texte": "Jeton principal ouvre les services Microsoft"
+          }
+        ]
+      },
+      "limites": "La source ne nomme aucun acteur et ne précise pas quelles données ont été consultées ni si des données ont été volées [1].",
+      "cves": [],
+      "mitre": [
+        "T1566 : Phishing, hameçonnage pour obtenir l'approbation de la victime [1].",
+        "T1528 : Steal Application Access Token, vol de jetons d'accès d'application [1].",
+        "T1550.001 : Application Access Token, réutilisation d'un jeton d'accès volé [1].",
+        "T1098.005 : Device Registration, enregistrement d'un appareil frauduleux [1].",
+        "T1078.004 : Cloud Accounts, utilisation de comptes cloud légitimes [1].",
+        "T1090.002 : External Proxy, connexions passant par des relais externes [1].",
+        "T1588.002 : Tool, outil public ROADtools dont Huntress estime l'usage [1]."
+      ],
+      "acteurs": [
+        "Aucun acteur nommé ; la source évoque Storm-2372 pour des méthodes similaires, sans lien établi [1]."
+      ],
+      "cibles": [
+        "326 identités dans 305 organisations utilisant Microsoft 365, en novembre 2026 [1]."
+      ],
+      "abreviations": [
+        {
+          "sigle": "IP",
+          "definition": "Internet Protocol : adresse identifiant une machine sur le réseau"
+        },
+        {
+          "sigle": "PRT",
+          "definition": "Primary Refresh Token : jeton d'authentification unique lié à un appareil enregistré"
+        },
+        {
+          "sigle": "ID",
+          "definition": "Identifiant ; Entra ID est le service d'identités cloud de Microsoft"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "M365 Device Code Phishing Campaign Leads to Hundreds of Rogue Entra ID Registrations",
+          "site": "Huntress",
+          "url": "https://www.huntress.com/blog/device-code-phishing-m365-registrations",
+          "date": "2026-12-03",
+          "image": "https://images.huntress.com/asset/file/52a6a88fc07e4726a5df7dd32d3d0cd3"
+        }
+      ]
+    },
+    {
+      "schema": 3,
       "id": "2026-12-03-uat-10147-ia-arcgis-vietnam",
       "title": "UAT-10147 : scans massifs assistés par IA en Asie-Pacifique et attaque d'un serveur ArcGIS gouvernemental vietnamien",
       "created": "2026-12-03T11:20:00+00:00",
@@ -58599,140 +58724,6 @@
           "url": "https://thehackernews.com/2026/10/silent-lynx-exploits-winrar-flaw-to.html",
           "date": "2026-10-15",
           "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjX-Vi04Qyk2-RKyXrnolcZ8TTBRKY43kIB_B7l-1Na3Xta_ed00DJtXclvIdp65s6Sdf3ksabzWKXmYTmKwx9xAlROi6eas704naXFtyx93xru04krAQ9kViM9rjKSgKhdMR0weIs4xOd7htm_gI_7CLg-N16wjCKt59vAoC-3UpMFJf8QawlMkfpRh745/s1700-nu-rw-lo-l85-e365/winrar-hacker.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-15-help-tds-hotejka",
-      "title": "Help TDS et Hotejka : faux supports techniques via des sites compromis",
-      "created": "2026-10-15T15:08:30+00:00",
-      "updated": "2026-10-15T15:08:30+00:00",
-      "version": 1,
-      "resume": "Le système de redirection Help TDS, lié au programme d'affiliation Hotejka, dirige les visiteurs de sites compromis vers de fausses alertes Windows et des faux supports techniques ; plus de 20 000 domaines Cloudflare Pages ont été détectés [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Affiliés injectant un plugin ou un bloc HTML malveillant dans des sites compromis, notamment WordPress → trafic redirigé vers Help TDS [1]."
-        },
-        {
-          "etape": "Tri du trafic",
-          "texte": "Analyse de l'empreinte du navigateur, de la localisation et de la réputation IP → victime dirigée vers une arnaque, un verrouillage de navigateur ou un malware [1]."
-        },
-        {
-          "etape": "Leurre",
-          "texte": "Fausse mise à jour Windows puis faux message Microsoft de machine désactivée, en plein écran → page difficile à quitter [1]."
-        },
-        {
-          "etape": "Faux support technique",
-          "texte": "La victime appelle un faux support Windows → installation d'un outil de bureau à distance, contrôle total de la machine [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant (affiliés Hotejka)",
-            "note": ""
-          },
-          {
-            "id": "site",
-            "type": "application",
-            "zone": "internet",
-            "nom": "Sites compromis",
-            "note": "WordPress notamment"
-          },
-          {
-            "id": "tds",
-            "type": "serveur",
-            "zone": "internet",
-            "nom": "Système Help TDS",
-            "note": "Tri du trafic"
-          },
-          {
-            "id": "pc",
-            "type": "poste",
-            "zone": "victime",
-            "nom": "Poste de la victime",
-            "note": ""
-          },
-          {
-            "id": "sup",
-            "type": "inconnu",
-            "zone": "internet",
-            "nom": "Faux support technique",
-            "note": ""
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "site",
-            "etape": 1,
-            "texte": "Plugin ou bloc HTML malveillant injecté"
-          },
-          {
-            "de": "site",
-            "vers": "tds",
-            "etape": 2,
-            "texte": "Visiteur envoyé au système de tri"
-          },
-          {
-            "de": "tds",
-            "vers": "pc",
-            "etape": 3,
-            "texte": "Fausses alertes Windows affichées"
-          },
-          {
-            "de": "pc",
-            "vers": "sup",
-            "etape": 4,
-            "texte": "La victime appelle le faux support"
-          },
-          {
-            "de": "sup",
-            "vers": "pc",
-            "etape": 4,
-            "texte": "Outil de bureau à distance installé"
-          }
-        ]
-      },
-      "limites": "Le nombre de victimes réelles et d'appels n'est pas précisé [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Hotejka, programme d'affiliation russophone présenté comme une évolution de ROI777 ; environ 20 affiliés envoient du trafic [1]"
-      ],
-      "cibles": [
-        "Utilisateurs Windows redirigés depuis des sites compromis, notamment WordPress [1]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "TDS",
-          "definition": "Traffic Distribution System : système qui répartit les visiteurs vers différentes destinations"
-        },
-        {
-          "sigle": "HTML",
-          "definition": "Langage de description des pages web"
-        },
-        {
-          "sigle": "IP",
-          "definition": "Adresse réseau d'une machine sur Internet"
-        },
-        {
-          "sigle": "ROI777",
-          "definition": "Opération de monétisation de trafic dont Hotejka serait une évolution"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "Help TDS Linked to Hotejka as 20,000+ Cloudflare Pages Domains Host Tech Support Scams",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/10/help-tds-linked-to-hotejka-as-20000.html",
-          "date": "2026-10-15",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgp2enQeK-5xZuEo_rLQje9W_odynVLALJCEvTyaMSolIfwVonZGMceQWA8yq9xPMD-C_RkIp-V03EqEBVTM5yMq9IHWRRfSHxWWDS6kCJVcVAsmlFXt5wD2pK7Bk-A6iBIDFS2o811n8e48B1Psni_qvrkJ0HMXtJlhaLwx7jkxEG-e0XDgtcAMUMLiNFV/s1700-nu-rw-lo-l85-e365/hot.jpg"
         }
       ]
     }

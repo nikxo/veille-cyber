@@ -1155,21 +1155,21 @@
       "id": "2026-12-03-bred-banque-populaire-fuite-donnees",
       "title": "BRED Banque Populaire : une cyberattaque entraîne une fuite de données et la suspension de la banque en ligne",
       "created": "2026-12-03T06:10:00+00:00",
-      "updated": "2026-12-03T06:10:00+00:00",
-      "version": 1,
-      "resume": "La BRED Banque Populaire a détecté le 1er décembre 2026 une cyberattaque à l'origine d'une fuite de données touchant moins de 3 % de ses clients ; aucune transaction frauduleuse n'a été relevée [1].",
+      "updated": "2026-12-03T17:06:40+00:00",
+      "version": 2,
+      "resume": "La BRED Banque Populaire a subi une cyberattaque exposant des données personnelles et bancaires de moins de 3 % de ses clients ; aucune transaction frauduleuse n'a été relevée [1, 2].",
       "chaine": [
         {
           "etape": "Accès initial",
-          "texte": "Non précisé par les sources [1]."
+          "texte": "Non précisé par les sources [1, 2]."
         },
         {
           "etape": "Vol de données",
-          "texte": "Fuite de données concernant moins de 3 % des clients, dont la nature reste inconnue [1]."
+          "texte": "Intrusion dans les systèmes → données d'identité et numéros IBAN de certains clients compromis [2]."
         },
         {
           "etape": "Réaction de la banque",
-          "texte": "Suspension du portail, de l'application et d'une partie des transactions pendant les vérifications, puis plainte et signalement aux autorités [1]."
+          "texte": "Site et application suspendus, certaines transactions restreintes pour prévenir la fraude ; plainte et signalement aux autorités [1, 2]."
         }
       ],
       "parcours": {
@@ -1185,15 +1185,15 @@
             "id": "inc",
             "type": "inconnu",
             "zone": "victime",
-            "nom": "Point d'entrée inconnu",
-            "note": ""
+            "nom": "Systèmes de la banque",
+            "note": "Entrée non précisée"
           },
           {
             "id": "don",
             "type": "donnees",
             "zone": "victime",
             "nom": "Données de clients",
-            "note": "Moins de 3 %"
+            "note": "Identité et IBAN"
           },
           {
             "id": "app",
@@ -1220,21 +1220,25 @@
             "de": "don",
             "vers": "app",
             "etape": 3,
-            "texte": "Accès suspendu pendant les vérifications"
+            "texte": "Accès suspendu, transactions restreintes"
           }
         ]
       },
-      "limites": "La banque ne précise ni le point d'entrée, ni si ses systèmes ou ceux d'un prestataire sont en cause ; la nature des données compromises et l'auteur restent inconnus [1].",
+      "limites": "La banque ne précise ni le point d'entrée, ni l'auteur de l'attaque, ni le nombre exact de clients touchés [1, 2].",
       "cves": [],
       "mitre": [],
       "acteurs": [],
       "cibles": [
-        "BRED Banque Populaire, qui revendique environ 1,7 million de clients [1]"
+        "BRED Banque Populaire, banque coopérative française d'environ 1,7 million de clients [1, 2]"
       ],
       "abreviations": [
         {
           "sigle": "BRED",
           "definition": "Banque régionale d'escompte et de dépôts, membre des Banques Populaires"
+        },
+        {
+          "sigle": "IBAN",
+          "definition": "Numéro international de compte bancaire, utilisé pour les virements"
         }
       ],
       "sources": [
@@ -1244,6 +1248,13 @@
           "url": "https://www.zataz.com/cyberattaque-a-la-bred-une-fuite-de-donnees-confirmee/",
           "date": "2026-12-03",
           "image": "https://www.zataz.com/wp-content/uploads/Bred_alerte1.jpg"
+        },
+        {
+          "titre": "Cyberattack on French bank BRED exposes customer data, disrupts transactions",
+          "site": "The Record",
+          "url": "https://therecord.media/france-cyberattack-bred-breach",
+          "date": "2026-12-03",
+          "image": "https://cms.therecord.media/uploads/BRED_France_69208d5ec9.jpg"
         }
       ]
     },
@@ -2298,21 +2309,25 @@
       "id": "2026-12-02-foxconn-whitearmor-rancon",
       "title": "Foxconn : le groupe WhiteArmor revendique un vol de données et réclame 15 millions de dollars",
       "created": "2026-12-02T20:10:00+00:00",
-      "updated": "2026-12-02T20:10:00+00:00",
-      "version": 1,
-      "resume": "Foxconn a confirmé une intrusion après la revendication du groupe WhiteArmor, qui affirme avoir volé des données et réclame une rançon de 15 millions de dollars [1, 2].",
+      "updated": "2026-12-03T17:06:40+00:00",
+      "version": 2,
+      "resume": "Foxconn a confirmé une intrusion après la revendication du groupe WhiteArmor, qui affirme avoir volé des données et réclame une rançon de 15 millions de dollars [1, 2, 3].",
       "chaine": [
         {
           "etape": "Accès initial",
-          "texte": "Non précisé par les sources [1, 2]."
+          "texte": "Non précisé par les sources [1, 2, 3]."
+        },
+        {
+          "etape": "Compromission de serveurs",
+          "texte": "Des serveurs de Foxconn compromis, sécurisés ensuite et vulnérabilités corrigées selon l'entreprise [3]."
         },
         {
           "etape": "Vol de données",
-          "texte": "Vol revendiqué de 12 gigaoctets de données sur les employés, fournisseurs et usines [1], ou de 55 gigaoctets selon une autre source [2]."
+          "texte": "Vol revendiqué de 12 gigaoctets [1], puis 55 gigaoctets [2, 3] : candidats à l'emploi, fournisseurs, badges d'accès aux usines [3]."
         },
         {
           "etape": "Extorsion",
-          "texte": "Foxconn affiché sur le site de fuite du groupe → rançon de 15 millions de dollars exigée [1, 2]."
+          "texte": "Foxconn affiché le 29 novembre sur le site de fuite → rançon de 15 millions de dollars en bitcoins exigée [1, 3]."
         }
       ],
       "parcours": {
@@ -2326,10 +2341,10 @@
           },
           {
             "id": "inc",
-            "type": "inconnu",
+            "type": "serveur",
             "zone": "victime",
-            "nom": "Point d'entrée non précisé",
-            "note": ""
+            "nom": "Serveurs compromis",
+            "note": "Entrée non précisée"
           },
           {
             "id": "data",
@@ -2356,18 +2371,18 @@
           {
             "de": "inc",
             "vers": "data",
-            "etape": 2,
+            "etape": 3,
             "texte": "Vol de données revendiqué"
           },
           {
             "de": "att",
             "vers": "fuite",
-            "etape": 3,
+            "etape": 4,
             "texte": "Foxconn affiché, 15 millions de dollars exigés"
           }
         ]
       },
-      "limites": "Foxconn dit avoir sécurisé des serveurs compromis, corrigé des vulnérabilités non identifiées et n'avoir détecté aucun chiffrement ; le vecteur d'entrée n'est pas décrit [1].",
+      "limites": "Le vecteur d'entrée et les vulnérabilités corrigées ne sont pas décrits ; Foxconn ne dit pas si des données ont été volées et n'a détecté aucun chiffrement [1, 3].",
       "cves": [],
       "mitre": [],
       "acteurs": [
@@ -2391,6 +2406,13 @@
           "url": "https://www.bleepingcomputer.com/news/security/foxconn-confirms-security-breach-after-hackers-demand-15-million/",
           "date": "2026-12-02",
           "image": "https://www.bleepstatic.com/content/hl-images/2026/05/13/Foxconn-headpic.jpg"
+        },
+        {
+          "titre": "Foxconn Confirms Server Hack Amid $15 Million Extortion Attempt",
+          "site": "SecurityWeek",
+          "url": "https://www.securityweek.com/foxconn-confirms-server-hack-amid-15-million-extortion-attempt/",
+          "date": "2026-12-03",
+          "image": "https://www.securityweek.com/wp-content/uploads/2026/05/Foxconn.jpeg"
         }
       ]
     },

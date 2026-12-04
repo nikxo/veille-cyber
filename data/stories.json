@@ -350,17 +350,21 @@
       "id": "2026-12-04-doordash-fuite-donnees-ia",
       "title": "DoorDash : une fuite de données clients après une intrusion menée avec des outils automatisés d'intelligence artificielle",
       "created": "2026-12-04T02:20:00+00:00",
-      "updated": "2026-12-04T02:20:00+00:00",
-      "version": 1,
-      "resume": "DoorDash informe ses utilisateurs d'une fuite de données : des attaquants ont utilisé des outils automatisés d'intelligence artificielle pour pénétrer ses systèmes et voler des informations de clients [1].",
+      "updated": "2026-12-04T12:10:00+00:00",
+      "version": 2,
+      "resume": "DoorDash signale une fuite de données d'utilisateurs, dont des livreurs, après une intrusion menée avec des outils automatisés d'intelligence artificielle [1, 2]. Les attaquants, non identifiés, ont eu accès aux systèmes du 22 octobre au 25 novembre 2026 [2].",
       "chaine": [
         {
           "etape": "Accès initial",
-          "texte": "Outils automatisés d'intelligence artificielle employés par les attaquants → intrusion dans les systèmes de l'entreprise ; méthode précise non décrite [1]."
+          "texte": "Outils automatisés d'intelligence artificielle employés par les attaquants → accès aux systèmes de l'entreprise ; méthode précise non décrite [1, 2]."
         },
         {
           "etape": "Vol de données",
-          "texte": "Vol d'informations de clients ; DoorDash a ensuite informé ses utilisateurs de la fuite [1]."
+          "texte": "Accès aux noms, e-mails, téléphones et adresses de livraison des utilisateurs, ainsi qu'aux livraisons et bonus de parrainage des livreurs [2]."
+        },
+        {
+          "etape": "Réaction de l'entreprise",
+          "texte": "Intrusion découverte en novembre → systèmes touchés corrigés, forces de l'ordre prévenues et société de cybersécurité mandatée [2]."
         }
       ],
       "parcours": {
@@ -377,14 +381,14 @@
             "type": "inconnu",
             "zone": "victime",
             "nom": "Systèmes de DoorDash",
-            "note": "Pénétrés"
+            "note": "Corrigés après découverte"
           },
           {
             "id": "data",
             "type": "donnees",
             "zone": "victime",
-            "nom": "Informations de clients",
-            "note": "Volées"
+            "nom": "Données clients et livreurs",
+            "note": "Contacts, adresses de livraison"
           }
         ],
         "liens": [
@@ -392,28 +396,22 @@
             "de": "att",
             "vers": "sys",
             "etape": 1,
-            "texte": "Intrusion avec des outils automatisés d'intelligence artificielle"
+            "texte": "Accès avec des outils automatisés d'intelligence artificielle"
           },
           {
             "de": "sys",
-            "vers": "att",
+            "vers": "data",
             "etape": 2,
-            "texte": "Informations de clients volées"
-          },
-          {
-            "de": "data",
-            "vers": "sys",
-            "etape": 2,
-            "texte": "Données stockées dans les systèmes"
+            "texte": "Accès aux données des utilisateurs et livreurs"
           }
         ]
       },
-      "limites": "Le résumé disponible ne précise ni la faille ou méthode d'entrée, ni la nature exacte des données volées, ni le nombre de clients touchés [1].",
+      "limites": "Les sources ne décrivent ni la faille ou méthode d'entrée, ni le rôle précis des outils d'intelligence artificielle, ni le nombre de personnes touchées [1, 2].",
       "cves": [],
       "mitre": [],
       "acteurs": [],
       "cibles": [
-        "DoorDash et ses clients [1]"
+        "Utilisateurs de DoorDash, dont des livreurs, aux États-Unis, en Australie, au Canada et en Nouvelle-Zélande [2]"
       ],
       "abreviations": [
         {
@@ -428,6 +426,13 @@
           "url": "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/",
           "date": "2026-12-03",
           "image": "https://www.bleepstatic.com/content/hl-images/2026/12/03/doordash.jpg"
+        },
+        {
+          "titre": "DoorDash User Information Compromised in AI-Assisted Attack",
+          "site": "SecurityWeek",
+          "url": "https://www.securityweek.com/doordash-user-information-compromised-in-ai-assisted-attack/",
+          "date": "2026-12-04",
+          "image": "https://www.securityweek.com/wp-content/uploads/2025/11/Doordash.jpeg"
         }
       ]
     },
@@ -58505,6 +58510,91 @@
           "url": "https://www.securityweek.com/israeli-ad-firm-doubled-as-candirus-zero-click-spyware-delivery-channel/",
           "date": "2026-10-17",
           "image": "https://www.securityweek.com/wp-content/uploads/2026/01/spyware-predator.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-12-04-acquia-identifiants-clients",
+      "title": "Acquia : des attaquants ciblent les identifiants et secrets stockés dans les environnements cloud des clients",
+      "created": "2026-12-04T12:10:00+00:00",
+      "updated": "2026-12-04T12:10:00+00:00",
+      "version": 1,
+      "resume": "Des attaquants non identifiés ont pénétré des systèmes d'Acquia, fournisseur cloud pour Drupal, et ciblé les secrets de ses clients [1]. L'entreprise demande à ses clients de révoquer et réémettre les identifiants stockés dans leurs environnements [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1]."
+        },
+        {
+          "etape": "Récolte d'identifiants",
+          "texte": "Ciblage d'identifiants dans des fichiers de secrets, configurations et bases de données → configurations des clients possiblement copiées, pouvant contenir des identifiants [1]."
+        },
+        {
+          "etape": "Nouvelle activité suspecte",
+          "texte": "Violation découverte le 21 novembre ; nouvelle activité suspecte le 27 novembre → remise en service suspendue pour confinement [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": "Non identifié"
+          },
+          {
+            "id": "plat",
+            "type": "cloud",
+            "zone": "victime",
+            "nom": "Plateforme cloud d'Acquia",
+            "note": "Services coupés puis restaurés"
+          },
+          {
+            "id": "data",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Secrets des environnements clients",
+            "note": "Identifiants, configurations"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "plat",
+            "etape": 1,
+            "texte": "Entrée non décrite"
+          },
+          {
+            "de": "plat",
+            "vers": "data",
+            "etape": 2,
+            "texte": "Fichiers de secrets et configurations ciblés"
+          },
+          {
+            "de": "att",
+            "vers": "plat",
+            "etape": 3,
+            "texte": "Nouvelle activité suspecte le 27 novembre"
+          }
+        ]
+      },
+      "limites": "La source ne précise ni le vecteur d'entrée, ni l'auteur, ni le nombre de clients touchés, ni une réutilisation des identifiants volés [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [],
+      "cibles": [
+        "Clients d'Acquia utilisant ses environnements cloud et pipelines [1]"
+      ],
+      "abreviations": [],
+      "sources": [
+        {
+          "titre": "Acquia Data Breach Puts Customer Credentials at Risk",
+          "site": "SecurityWeek",
+          "url": "https://www.securityweek.com/acquia-data-breach-puts-customer-credentials-at-risk/",
+          "date": "2026-12-04",
+          "image": "https://www.securityweek.com/wp-content/uploads/2025/11/website-system-security-hacked.jpeg"
         }
       ]
     }

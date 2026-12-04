@@ -265,17 +265,17 @@
       "id": "2026-12-03-acronis-backup-cve-2026-87887-kev",
       "title": "Acronis Backup : une faille d'autorisation des modules pour cPanel et Plesk exploitée activement, selon la CISA",
       "created": "2026-12-03T21:20:00+00:00",
-      "updated": "2026-12-04T05:06:28+00:00",
-      "version": 2,
-      "resume": "La CISA a ajouté le 3 décembre 2026 CVE-2026-87887, une faille d'autorisation des modules Acronis Backup pour cPanel & WHM et Plesk, à son catalogue des failles activement exploitées [1, 2]. Acronis parle d'attaques limitées et ciblées [3].",
+      "updated": "2026-12-04T08:07:08+00:00",
+      "version": 3,
+      "resume": "La CISA a ajouté le 3 décembre 2026 CVE-2026-87887, une faille d'autorisation des modules Acronis Backup pour cPanel & WHM et Plesk, à son catalogue des failles activement exploitées [1, 2, 5]. C'est la deuxième faille zero-day corrigée dans ce module en trois mois [4].",
       "chaine": [
         {
           "etape": "Accès initial",
-          "texte": "Non précisé : la CISA constate une exploitation active, Acronis évoque des attaques limitées et ciblées [1, 3]."
+          "texte": "Non précisé : la CISA constate une exploitation active, Acronis évoque des attaques limitées et ciblées [1, 3, 5]."
         },
         {
           "etape": "Vol d'informations",
-          "texte": "D'après la fiche de la faille, requête réseau sans privilège ni interaction d'un utilisateur → divulgation d'informations sensibles via un contrôle d'autorisation défaillant [2]."
+          "texte": "Requête à distance sans privilège ni interaction d'un utilisateur → divulgation d'informations sensibles via un contrôle d'autorisation défaillant [2, 4]."
         }
       ],
       "parcours": {
@@ -304,11 +304,15 @@
           }
         ]
       },
-      "limites": "Les sources ne décrivent ni le déroulé des attaques, ni les attaquants, ni les victimes, ni la date de début d'exploitation [1, 3].",
+      "limites": "Ni le déroulé des attaques, ni les attaquants, ni les victimes ne sont décrits [1, 3, 4, 5]. Acronis recommande de vérifier les plans de protection modifiés et les commandes inconnues des options de sauvegarde [4, 5].",
       "cves": [
         {
           "id": "CVE-2026-87887",
-          "explication": "Modules Acronis Backup pour cPanel & WHM (avant 1.9.3.1031, et 1.9.4 jusqu'à 1.9.4.1022) et Plesk (avant 1.8.12.659) : autorisation incorrecte divulguant des informations sensibles, gravité haute 7,5 [2]."
+          "explication": "Modules Acronis Backup pour cPanel & WHM (avant 1.9.3.1031, et 1.9.4 jusqu'à 1.9.4.1022) et Plesk (avant 1.8.12.659) : autorisation incorrecte divulguant des informations sensibles, gravité haute 7,5 [2, 4]."
+        },
+        {
+          "id": "CVE-2026-87886",
+          "explication": "Module Acronis Backup pour cPanel : permissions de fichiers non sécurisées menant à une élévation de privilèges locale, corrigée en septembre et exploitée dans la nature [4, 5]."
         }
       ],
       "mitre": [],
@@ -344,6 +348,20 @@
           "url": "https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html",
           "date": "2026-12-04",
           "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjDD6BdNH7e2q5jexDQ9WE-T-hPAQsYtBrNnGBKgXv1ycsAAiVN-z_nnAZBbB-nMR5ZUKg5eBqjjWFZVNdh9EGuXwZ4Ejte0DXrW4eaVNoCjZlV49XWsu51RIvWi7HtviL7amVWF4kLk8ZfxZmH0g3HoZ0d3E0lgGwHLgCrmxHGFpY31BnSvxQo3C0bImTF/s1700-nu-rw-lo-l85-e365/ACRONIS-CPANEL.jpg"
+        },
+        {
+          "titre": "Another Acronis Backup Plugin Zero-Day Exploited in Attacks",
+          "site": "SecurityWeek",
+          "url": "https://www.securityweek.com/another-acronis-backup-plugin-zero-day-exploited-in-attacks/",
+          "date": "2026-12-04",
+          "image": "https://www.securityweek.com/wp-content/uploads/2024/07/Acronis.jpeg"
+        },
+        {
+          "titre": "Hackers exploit new Acronis Backup vulnerability in the wild",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/",
+          "date": "2026-12-04",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/12/04/Acronis.jpg"
         }
       ]
     },

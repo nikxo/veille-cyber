@@ -2,6 +2,190 @@
   "stories": [
     {
       "schema": 3,
+      "id": "2026-12-04-woolworths-base-clients-14-millions",
+      "title": "Woolworths : des attaquants accèdent à une base de données de 14 millions de fiches de clients australiens",
+      "created": "2026-12-04T09:20:00+00:00",
+      "updated": "2026-12-04T09:20:00+00:00",
+      "version": 1,
+      "resume": "Des attaquants ont accédé à une base de données de Woolworths, première chaîne de supermarchés d'Australie et de Nouvelle-Zélande, contenant environ 14 millions de fiches de membres et clients australiens [1].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé par les sources [1]."
+        },
+        {
+          "etape": "Accès aux données",
+          "texte": "Accès à une base clients → noms, dates de naissance, adresses, emails, téléphones et numéros de carte de fidélité Everyday Rewards exposés [1]."
+        },
+        {
+          "etape": "Réponse de l'entreprise",
+          "texte": "Système isolé et maintenu hors ligne, accès au site et à l'application Everyday Rewards restreint temporairement [1]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": "Non identifié"
+          },
+          {
+            "id": "ent",
+            "type": "inconnu",
+            "zone": "victime",
+            "nom": "Point d'entrée inconnu",
+            "note": ""
+          },
+          {
+            "id": "db",
+            "type": "donnees",
+            "zone": "victime",
+            "nom": "Base de données clients",
+            "note": "14 millions de fiches"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "ent",
+            "etape": 1,
+            "texte": "Accès initial non précisé"
+          },
+          {
+            "de": "ent",
+            "vers": "db",
+            "etape": 2,
+            "texte": "Accès à la base clients"
+          }
+        ]
+      },
+      "limites": "La source ne précise ni le vecteur d'entrée, ni la date de l'intrusion, ni l'auteur, ni si les données ont été copiées ; le nombre réel de personnes touchées reste à évaluer [1].",
+      "cves": [],
+      "mitre": [],
+      "acteurs": [],
+      "cibles": [
+        "Woolworths Group et ses membres et clients australiens ; les clients néo-zélandais ne sont pas concernés selon l'entreprise [1]"
+      ],
+      "abreviations": [],
+      "sources": [
+        {
+          "titre": "Woolworths discloses data breach affecting 14 million Australians",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians/",
+          "date": "2026-12-04",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/12/04/Woolworths-store.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
+      "id": "2026-12-03-acronis-backup-cve-2026-87887-kev",
+      "title": "Acronis Backup : une faille d'autorisation des modules pour cPanel et Plesk exploitée activement, selon la CISA",
+      "created": "2026-12-03T21:20:00+00:00",
+      "updated": "2026-12-04T08:07:08+00:00",
+      "version": 3,
+      "resume": "La CISA a ajouté le 3 décembre 2026 CVE-2026-87887, une faille d'autorisation des modules Acronis Backup pour cPanel & WHM et Plesk, à son catalogue des failles activement exploitées [1, 2, 5]. C'est la deuxième faille zero-day corrigée dans ce module en trois mois [4].",
+      "chaine": [
+        {
+          "etape": "Accès initial",
+          "texte": "Non précisé : la CISA constate une exploitation active, Acronis évoque des attaques limitées et ciblées [1, 3, 5]."
+        },
+        {
+          "etape": "Vol d'informations",
+          "texte": "Requête à distance sans privilège ni interaction d'un utilisateur → divulgation d'informations sensibles via un contrôle d'autorisation défaillant [2, 4]."
+        }
+      ],
+      "parcours": {
+        "noeuds": [
+          {
+            "id": "att",
+            "type": "attaquant",
+            "zone": "internet",
+            "nom": "Attaquant",
+            "note": ""
+          },
+          {
+            "id": "srv",
+            "type": "serveur",
+            "zone": "victime",
+            "nom": "Serveur cPanel, WHM ou Plesk",
+            "note": "Module Acronis Backup"
+          }
+        ],
+        "liens": [
+          {
+            "de": "att",
+            "vers": "srv",
+            "etape": 2,
+            "texte": "Faille d'autorisation, informations sensibles divulguées"
+          }
+        ]
+      },
+      "limites": "Ni le déroulé des attaques, ni les attaquants, ni les victimes ne sont décrits [1, 3, 4, 5]. Acronis recommande de vérifier les plans de protection modifiés et les commandes inconnues des options de sauvegarde [4, 5].",
+      "cves": [
+        {
+          "id": "CVE-2026-87887",
+          "explication": "Modules Acronis Backup pour cPanel & WHM (avant 1.9.3.1031, et 1.9.4 jusqu'à 1.9.4.1022) et Plesk (avant 1.8.12.659) : autorisation incorrecte divulguant des informations sensibles, gravité haute 7,5 [2, 4]."
+        },
+        {
+          "id": "CVE-2026-87886",
+          "explication": "Module Acronis Backup pour cPanel : permissions de fichiers non sécurisées menant à une élévation de privilèges locale, corrigée en septembre et exploitée dans la nature [4, 5]."
+        }
+      ],
+      "mitre": [],
+      "acteurs": [],
+      "cibles": [
+        "Serveurs Linux utilisant le module Acronis Backup pour cPanel & WHM ou Plesk [2]"
+      ],
+      "abreviations": [
+        {
+          "sigle": "CISA",
+          "definition": "Cybersecurity and Infrastructure Security Agency : agence américaine de cybersécurité"
+        },
+        {
+          "sigle": "WHM",
+          "definition": "WebHost Manager : interface d'administration des serveurs d'hébergement associée à cPanel"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "CISA Adds One Known Exploited Vulnerability to Catalog",
+          "site": "CISA",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog",
+          "date": "2026-12-03"
+        },
+        {
+          "titre": "Fiche NVD CVE-2026-87887",
+          "site": "NVD (NIST)",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87887"
+        },
+        {
+          "titre": "Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign",
+          "site": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html",
+          "date": "2026-12-04",
+          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjDD6BdNH7e2q5jexDQ9WE-T-hPAQsYtBrNnGBKgXv1ycsAAiVN-z_nnAZBbB-nMR5ZUKg5eBqjjWFZVNdh9EGuXwZ4Ejte0DXrW4eaVNoCjZlV49XWsu51RIvWi7HtviL7amVWF4kLk8ZfxZmH0g3HoZ0d3E0lgGwHLgCrmxHGFpY31BnSvxQo3C0bImTF/s1700-nu-rw-lo-l85-e365/ACRONIS-CPANEL.jpg"
+        },
+        {
+          "titre": "Another Acronis Backup Plugin Zero-Day Exploited in Attacks",
+          "site": "SecurityWeek",
+          "url": "https://www.securityweek.com/another-acronis-backup-plugin-zero-day-exploited-in-attacks/",
+          "date": "2026-12-04",
+          "image": "https://www.securityweek.com/wp-content/uploads/2024/07/Acronis.jpeg"
+        },
+        {
+          "titre": "Hackers exploit new Acronis Backup vulnerability in the wild",
+          "site": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/",
+          "date": "2026-12-04",
+          "image": "https://www.bleepstatic.com/content/hl-images/2026/12/04/Acronis.jpg"
+        }
+      ]
+    },
+    {
+      "schema": 3,
       "id": "2026-12-04-doordash-fuite-donnees-ia",
       "title": "DoorDash : une fuite de données clients après une intrusion menée avec des outils automatisés d'intelligence artificielle",
       "created": "2026-12-04T02:20:00+00:00",
@@ -257,111 +441,6 @@
           "url": "https://www.bleepingcomputer.com/news/security/american-bar-association-battles-ai-powered-cyberattack/",
           "date": "2026-12-03",
           "image": "https://www.bleepstatic.com/content/hl-images/2026/12/03/aba-attack.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-12-03-acronis-backup-cve-2026-87887-kev",
-      "title": "Acronis Backup : une faille d'autorisation des modules pour cPanel et Plesk exploitée activement, selon la CISA",
-      "created": "2026-12-03T21:20:00+00:00",
-      "updated": "2026-12-04T08:07:08+00:00",
-      "version": 3,
-      "resume": "La CISA a ajouté le 3 décembre 2026 CVE-2026-87887, une faille d'autorisation des modules Acronis Backup pour cPanel & WHM et Plesk, à son catalogue des failles activement exploitées [1, 2, 5]. C'est la deuxième faille zero-day corrigée dans ce module en trois mois [4].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Non précisé : la CISA constate une exploitation active, Acronis évoque des attaques limitées et ciblées [1, 3, 5]."
-        },
-        {
-          "etape": "Vol d'informations",
-          "texte": "Requête à distance sans privilège ni interaction d'un utilisateur → divulgation d'informations sensibles via un contrôle d'autorisation défaillant [2, 4]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant",
-            "note": ""
-          },
-          {
-            "id": "srv",
-            "type": "serveur",
-            "zone": "victime",
-            "nom": "Serveur cPanel, WHM ou Plesk",
-            "note": "Module Acronis Backup"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "srv",
-            "etape": 2,
-            "texte": "Faille d'autorisation, informations sensibles divulguées"
-          }
-        ]
-      },
-      "limites": "Ni le déroulé des attaques, ni les attaquants, ni les victimes ne sont décrits [1, 3, 4, 5]. Acronis recommande de vérifier les plans de protection modifiés et les commandes inconnues des options de sauvegarde [4, 5].",
-      "cves": [
-        {
-          "id": "CVE-2026-87887",
-          "explication": "Modules Acronis Backup pour cPanel & WHM (avant 1.9.3.1031, et 1.9.4 jusqu'à 1.9.4.1022) et Plesk (avant 1.8.12.659) : autorisation incorrecte divulguant des informations sensibles, gravité haute 7,5 [2, 4]."
-        },
-        {
-          "id": "CVE-2026-87886",
-          "explication": "Module Acronis Backup pour cPanel : permissions de fichiers non sécurisées menant à une élévation de privilèges locale, corrigée en septembre et exploitée dans la nature [4, 5]."
-        }
-      ],
-      "mitre": [],
-      "acteurs": [],
-      "cibles": [
-        "Serveurs Linux utilisant le module Acronis Backup pour cPanel & WHM ou Plesk [2]"
-      ],
-      "abreviations": [
-        {
-          "sigle": "CISA",
-          "definition": "Cybersecurity and Infrastructure Security Agency : agence américaine de cybersécurité"
-        },
-        {
-          "sigle": "WHM",
-          "definition": "WebHost Manager : interface d'administration des serveurs d'hébergement associée à cPanel"
-        }
-      ],
-      "sources": [
-        {
-          "titre": "CISA Adds One Known Exploited Vulnerability to Catalog",
-          "site": "CISA",
-          "url": "https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog",
-          "date": "2026-12-03"
-        },
-        {
-          "titre": "Fiche NVD CVE-2026-87887",
-          "site": "NVD (NIST)",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87887"
-        },
-        {
-          "titre": "Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign",
-          "site": "The Hacker News",
-          "url": "https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html",
-          "date": "2026-12-04",
-          "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjDD6BdNH7e2q5jexDQ9WE-T-hPAQsYtBrNnGBKgXv1ycsAAiVN-z_nnAZBbB-nMR5ZUKg5eBqjjWFZVNdh9EGuXwZ4Ejte0DXrW4eaVNoCjZlV49XWsu51RIvWi7HtviL7amVWF4kLk8ZfxZmH0g3HoZ0d3E0lgGwHLgCrmxHGFpY31BnSvxQo3C0bImTF/s1700-nu-rw-lo-l85-e365/ACRONIS-CPANEL.jpg"
-        },
-        {
-          "titre": "Another Acronis Backup Plugin Zero-Day Exploited in Attacks",
-          "site": "SecurityWeek",
-          "url": "https://www.securityweek.com/another-acronis-backup-plugin-zero-day-exploited-in-attacks/",
-          "date": "2026-12-04",
-          "image": "https://www.securityweek.com/wp-content/uploads/2024/07/Acronis.jpeg"
-        },
-        {
-          "titre": "Hackers exploit new Acronis Backup vulnerability in the wild",
-          "site": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/",
-          "date": "2026-12-04",
-          "image": "https://www.bleepstatic.com/content/hl-images/2026/12/04/Acronis.jpg"
         }
       ]
     },
@@ -58513,93 +58592,6 @@
           "url": "https://thehackernews.com/2026/10/openai-research-model-spent-3rd-party.html",
           "date": "2026-10-16",
           "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjhkqmj8WR1EBIXlf0-PIfEmv-3uEk-0FU-SrKAaQyn33syLPFRar-jwks7o70PVBvmNd05CwdNSVPXRq3bN6ED0jREr__oFnSFjS1emRZoEfvsfw8UlSspGcSWLLKJcgUhDuzV814VaFSecnEzNhvhTbemuVizjA46o3g-d7hZj1F-Fmn6sqssQyMeayXC/s1700-nu-rw-lo-l85-e365/openai-smart.jpg"
-        }
-      ]
-    },
-    {
-      "schema": 3,
-      "id": "2026-10-16-anne-arundel-rhysida",
-      "title": "Comté d'Anne Arundel (Maryland) : fichiers volés, extorsion revendiquée par Rhysida",
-      "created": "2026-10-16T14:10:00+00:00",
-      "updated": "2026-10-16T14:10:00+00:00",
-      "version": 1,
-      "resume": "Un acteur non autorisé a copié des fichiers de systèmes du comté d'Anne Arundel en août 2026. Le groupe Rhysida a revendiqué l'attaque et menace de publier des documents [1].",
-      "chaine": [
-        {
-          "etape": "Accès initial",
-          "texte": "Non précisé par les sources [1]."
-        },
-        {
-          "etape": "Vol de fichiers",
-          "texte": "Accès non autorisé à un nombre limité de systèmes du comté en août → fichiers copiés [1]."
-        },
-        {
-          "etape": "Extorsion",
-          "texte": "Rhysida menace de publier 2,6 téraoctets de documents → rançon de 2 millions de dollars exigée [1]."
-        }
-      ],
-      "parcours": {
-        "noeuds": [
-          {
-            "id": "att",
-            "type": "attaquant",
-            "zone": "internet",
-            "nom": "Attaquant (Rhysida revendique)",
-            "note": ""
-          },
-          {
-            "id": "sys",
-            "type": "serveur",
-            "zone": "victime",
-            "nom": "Systèmes du comté",
-            "note": "Nombre limité"
-          },
-          {
-            "id": "dat",
-            "type": "donnees",
-            "zone": "victime",
-            "nom": "Fichiers du comté",
-            "note": "Copiés"
-          }
-        ],
-        "liens": [
-          {
-            "de": "att",
-            "vers": "sys",
-            "etape": 2,
-            "texte": "Accès non autorisé, méthode non précisée"
-          },
-          {
-            "de": "sys",
-            "vers": "dat",
-            "etape": 2,
-            "texte": "Fichiers copiés"
-          },
-          {
-            "de": "att",
-            "vers": "dat",
-            "etape": 3,
-            "texte": "Menace de publication contre rançon"
-          }
-        ]
-      },
-      "limites": "Date d'accès initial, vecteur et nature des données volées non précisés ; le comté évalue encore si des informations de résidents sont touchées [1].",
-      "cves": [],
-      "mitre": [],
-      "acteurs": [
-        "Groupe de rançongiciel Rhysida, qui a revendiqué l'attaque [1]"
-      ],
-      "cibles": [
-        "Comté d'Anne Arundel, Maryland, plus de 600 000 habitants [1]"
-      ],
-      "abreviations": [],
-      "sources": [
-        {
-          "titre": "Baltimore suburb confirms August data breach after ransomware claims",
-          "site": "The Record",
-          "url": "https://therecord.media/anne-arundel-county-maryland-confirms-data-breach",
-          "date": "2026-10-16",
-          "image": "https://cms.therecord.media/uploads/Arundel_Center_6199da95a1.jpg"
         }
       ]
     }
